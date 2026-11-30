@@ -99,16 +99,19 @@ Page 69742 "Functional Planning Line"
                 {
                     ApplicationArea = Basic;
                     ToolTip = 'Specifies the value of the Planned Employment Start Date field.';
+                    Visible = false;
                 }
                 field("Planned Employment End Date"; Rec."Planned Employment End Date")
                 {
                     ApplicationArea = Basic;
                     ToolTip = 'Specifies the value of the Planned Employment End Date field.';
+                    Visible = false;
                 }
                 field("Direct Hire Unit Cost"; Rec."Direct Hire Unit Cost")
                 {
                     ApplicationArea = Basic;
                     ToolTip = 'Specifies the value of the Direct Hire Unit Cost field.';
+                    Visible = false;
                 }
                 field("Average Monthly Salary (LCY)"; Rec."Average Monthly Salary (LCY)")
                 {
