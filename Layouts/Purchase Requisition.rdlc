@@ -11,7 +11,7 @@
       <am:Name>MSRB</am:Name>
       <am:Version>15.1.30001.02</am:Version>
     </am:UpdatedBy>
-    <am:LastModifiedTimestamp>2026-11-30T16:36:05.3459216Z</am:LastModifiedTimestamp>
+    <am:LastModifiedTimestamp>2026-11-30T16:59:07.2488665Z</am:LastModifiedTimestamp>
   </am:AuthoringMetadata>
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
@@ -960,6 +960,7 @@
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
+                        <rd:Selected>true</rd:Selected>
                         <Rectangle Name="list1_Contents">
                           <ReportItems>
                             <Tablix Name="table11">
@@ -1185,6 +1186,14 @@ Cstr(Fields!DocDate_PurchHeader.Value)
                                                 <TextRuns>
                                                   <TextRun>
                                                     <Value>=Fields!Desc_PurchLineCaption.Value</Value>
+                                                    <Style>
+                                                      <FontFamily>MAIandra GD</FontFamily>
+                                                      <FontSize>8pt</FontSize>
+                                                      <FontWeight>Bold</FontWeight>
+                                                    </Style>
+                                                  </TextRun>
+                                                  <TextRun>
+                                                    <Value> Item Complete Description (including notes &amp; buyer notes)/ specifications</Value>
                                                     <Style>
                                                       <FontFamily>MAIandra GD</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -6113,7 +6122,6 @@ Cstr(Fields!DocDate_PurchHeader.Value)
                                       </TablixCell>
                                       <TablixCell>
                                         <CellContents>
-                                          <rd:Selected>true</rd:Selected>
                                           <Textbox Name="Textbox29">
                                             <rd:DefaultName>Textbox29</rd:DefaultName>
                                             <CanGrow>true</CanGrow>
@@ -6682,6 +6690,7 @@ Cstr(Fields!DocDate_PurchHeader.Value)
                                       <Value>Capex</Value>
                                       <Style>
                                         <FontFamily>Segoe UI</FontFamily>
+                                        <FontSize>9pt</FontSize>
                                         <FontWeight>Bold</FontWeight>
                                         <Format>n2</Format>
                                       </Style>
@@ -6695,7 +6704,7 @@ Cstr(Fields!DocDate_PurchHeader.Value)
                               <Top>4.73675cm</Top>
                               <Left>3.18201cm</Left>
                               <Height>10pt</Height>
-                              <Width>2.84697cm</Width>
+                              <Width>2.24432cm</Width>
                               <ZIndex>18</ZIndex>
                               <Style>
                                 <Border>
@@ -7091,6 +7100,7 @@ Cstr(Fields!DocDate_PurchHeader.Value)
                                     <TextRun>
                                       <Value>Opex</Value>
                                       <Style>
+                                        <FontSize>9pt</FontSize>
                                         <FontWeight>Bold</FontWeight>
                                       </Style>
                                     </TextRun>
@@ -7098,10 +7108,10 @@ Cstr(Fields!DocDate_PurchHeader.Value)
                                   <Style />
                                 </Paragraph>
                               </Paragraphs>
-                              <Top>4.73675cm</Top>
-                              <Left>6.09954cm</Left>
+                              <Top>4.70147cm</Top>
+                              <Left>5.42633cm</Left>
                               <Height>0.37566cm</Height>
-                              <Width>2.93602cm</Width>
+                              <Width>3.60923cm</Width>
                               <ZIndex>25</ZIndex>
                               <Style>
                                 <Border>
