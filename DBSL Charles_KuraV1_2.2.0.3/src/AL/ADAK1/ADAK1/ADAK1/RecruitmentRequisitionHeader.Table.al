@@ -312,8 +312,8 @@ Table 69619 "Recruitment Requisition Header"
         field(42; "Employment Type"; Option)
         {
             DataClassification = ToBeClassified;
-            OptionCaption = 'Permanent,Temporary,Contract,Casual,Internship,Attachment';
-            OptionMembers = Permanent,"Temporary",Contract,Casual,Internship,Attachment;
+            OptionCaption = 'Open Ended,Fixed-term Contract,Casual,Internship,Attachment,Volunteer';
+            OptionMembers = "Open Ended","Fixed-term Contract",Casual,Internship,Attachment,Volunteer;
         }
         field(43; "Dimension Set ID"; Code[30])
         {

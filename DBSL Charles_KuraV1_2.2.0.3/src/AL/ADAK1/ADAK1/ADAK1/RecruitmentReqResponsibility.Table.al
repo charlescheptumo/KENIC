@@ -21,7 +21,7 @@ Table 69623 "Recruitment Req Responsibility"
             AutoIncrement = true;
             DataClassification = ToBeClassified;
         }
-        field(4; Description; Text[300])
+        field(4; Description; Text[2048])
         {
             DataClassification = ToBeClassified;
         }
