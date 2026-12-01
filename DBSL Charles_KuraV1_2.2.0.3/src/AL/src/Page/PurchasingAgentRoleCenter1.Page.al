@@ -1090,6 +1090,7 @@ Page 70119 "Purchasing Agent Role Center1"
                     ApplicationArea = Basic;
                     RunObject = Page "Consolidated Preliminary List";
                     ToolTip = 'Executes the Consolidated1 Preliminary Evaluation action.';
+                    visible = false;
                 }
             }
             group("Reports&Analysis1")
