@@ -10,6 +10,7 @@ Page 80380 "Approved Directors PC Card"
     SourceTableView = where("Document Type" = const("Individual Scorecard"),
                             "Approval Status" = filter(Released));
     ApplicationArea = All;
+    Caption = 'Approved HODs PC Card';
 
     layout
     {
