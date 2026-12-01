@@ -375,7 +375,7 @@ Page 59059 "M&E Role Center"
                 {
                     ApplicationArea = Basic, Suite;
                     // Caption = 'Consolidated Annual Work Plans';
-                    Caption = 'Consolidated KICD Annual Workplan';
+                    Caption = 'Consolidated Annual Workplan';
                     RunObject = Page "Annual Strategy Workplans";
                     ToolTip = 'Combine various financial data sources to find out when a cash surplus or deficit might happen or whether you should pay down debt, or borrow to meet upcoming expenses.';
                 }
