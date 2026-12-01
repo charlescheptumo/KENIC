@@ -11,7 +11,7 @@
       <am:Name>MSRB</am:Name>
       <am:Version>15.1.30001.02</am:Version>
     </am:UpdatedBy>
-    <am:LastModifiedTimestamp>2026-12-01T06:00:03.1631679Z</am:LastModifiedTimestamp>
+    <am:LastModifiedTimestamp>2026-12-01T06:26:46.4979893Z</am:LastModifiedTimestamp>
   </am:AuthoringMetadata>
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
@@ -24,6 +24,211 @@
       <rd:DataSourceID>54df2b1c-9825-4abe-8470-0fb72100114c</rd:DataSourceID>
     </DataSource>
   </DataSources>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+      <Fields>
+        <Field Name="CompanyLogo">
+          <DataField>CompanyLogo</DataField>
+        </Field>
+        <Field Name="CompanyName">
+          <DataField>CompanyName</DataField>
+        </Field>
+        <Field Name="CompanyAddress">
+          <DataField>CompanyAddress</DataField>
+        </Field>
+        <Field Name="CompanyAddress2">
+          <DataField>CompanyAddress2</DataField>
+        </Field>
+        <Field Name="CompanyPostCode">
+          <DataField>CompanyPostCode</DataField>
+        </Field>
+        <Field Name="CompanyCity">
+          <DataField>CompanyCity</DataField>
+        </Field>
+        <Field Name="CompanyPhone">
+          <DataField>CompanyPhone</DataField>
+        </Field>
+        <Field Name="CompanyFax">
+          <DataField>CompanyFax</DataField>
+        </Field>
+        <Field Name="CompanyEmail">
+          <DataField>CompanyEmail</DataField>
+        </Field>
+        <Field Name="CompanyWebsite">
+          <DataField>CompanyWebsite</DataField>
+        </Field>
+        <Field Name="InspectionNo">
+          <DataField>InspectionNo</DataField>
+        </Field>
+        <Field Name="ContractOrderNo">
+          <DataField>ContractOrderNo</DataField>
+        </Field>
+        <Field Name="CommiteeAppointmentNo">
+          <DataField>CommiteeAppointmentNo</DataField>
+        </Field>
+        <Field Name="InspectionDate">
+          <DataField>InspectionDate</DataField>
+        </Field>
+        <Field Name="SupplierName">
+          <DataField>SupplierName</DataField>
+        </Field>
+        <Field Name="NoSeries">
+          <DataField>NoSeries</DataField>
+        </Field>
+        <Field Name="Status">
+          <DataField>Status</DataField>
+        </Field>
+        <Field Name="Amount">
+          <DataField>Amount</DataField>
+        </Field>
+        <Field Name="AmountFormat">
+          <DataField>AmountFormat</DataField>
+        </Field>
+        <Field Name="AmountInvoiced">
+          <DataField>AmountInvoiced</DataField>
+        </Field>
+        <Field Name="AmountInvoicedFormat">
+          <DataField>AmountInvoicedFormat</DataField>
+        </Field>
+        <Field Name="TempAmount">
+          <DataField>TempAmount</DataField>
+        </Field>
+        <Field Name="TempAmountFormat">
+          <DataField>TempAmountFormat</DataField>
+        </Field>
+        <Field Name="TenderQuotationNo">
+          <DataField>TenderQuotationNo</DataField>
+        </Field>
+        <Field Name="Type">
+          <DataField>Type</DataField>
+        </Field>
+        <Field Name="Description">
+          <DataField>Description</DataField>
+        </Field>
+        <Field Name="GeneralCommitteRemarks">
+          <DataField>GeneralCommitteRemarks</DataField>
+        </Field>
+        <Field Name="ResponsibilityCenter">
+          <DataField>ResponsibilityCenter</DataField>
+        </Field>
+        <Field Name="ClauseNo">
+          <DataField>ClauseNo</DataField>
+        </Field>
+        <Field Name="CreatedBy">
+          <DataField>CreatedBy</DataField>
+        </Field>
+        <Field Name="CreatedOn">
+          <DataField>CreatedOn</DataField>
+        </Field>
+        <Field Name="CreationTime">
+          <DataField>CreationTime</DataField>
+        </Field>
+        <Field Name="ApprovedPurchaseRequisition_InspectionHeader1">
+          <DataField>ApprovedPurchaseRequisition_InspectionHeader1</DataField>
+        </Field>
+        <Field Name="DeliveryNote_InspectionHeader1">
+          <DataField>DeliveryNote_InspectionHeader1</DataField>
+        </Field>
+        <Field Name="ETRReceipt_InspectionHeader1">
+          <DataField>ETRReceipt_InspectionHeader1</DataField>
+        </Field>
+        <Field Name="Invoice_InspectionHeader1">
+          <DataField>Invoice_InspectionHeader1</DataField>
+        </Field>
+        <Field Name="LPO_InspectionHeader1">
+          <DataField>LPO_InspectionHeader1</DataField>
+        </Field>
+        <Field Name="DeliveryNoteDate_InspectionHeader1">
+          <DataField>DeliveryNoteDate_InspectionHeader1</DataField>
+        </Field>
+        <Field Name="ETRReceiptDate_InspectionHeader1">
+          <DataField>ETRReceiptDate_InspectionHeader1</DataField>
+        </Field>
+        <Field Name="Inspection_No">
+          <DataField>Inspection_No</DataField>
+        </Field>
+        <Field Name="Description_InspectionLines1">
+          <DataField>Description_InspectionLines1</DataField>
+        </Field>
+        <Field Name="InspectionDecision_InspectionLines1">
+          <DataField>InspectionDecision_InspectionLines1</DataField>
+        </Field>
+        <Field Name="ItemNo_InspectionLines1">
+          <DataField>ItemNo_InspectionLines1</DataField>
+        </Field>
+        <Field Name="LineNo_InspectionLines1">
+          <DataField>LineNo_InspectionLines1</DataField>
+        </Field>
+        <Field Name="QuantityOrdered_InspectionLines1">
+          <DataField>QuantityOrdered_InspectionLines1</DataField>
+        </Field>
+        <Field Name="QuantityOrdered_InspectionLines1Format">
+          <DataField>QuantityOrdered_InspectionLines1Format</DataField>
+        </Field>
+        <Field Name="QuantityReceived_InspectionLines1">
+          <DataField>QuantityReceived_InspectionLines1</DataField>
+        </Field>
+        <Field Name="QuantityReceived_InspectionLines1Format">
+          <DataField>QuantityReceived_InspectionLines1Format</DataField>
+        </Field>
+        <Field Name="ReasonsforRejection_InspectionLines1">
+          <DataField>ReasonsforRejection_InspectionLines1</DataField>
+        </Field>
+        <Field Name="ReceivedQty_InspectionLines1">
+          <DataField>ReceivedQty_InspectionLines1</DataField>
+        </Field>
+        <Field Name="ReceivedQty_InspectionLines1Format">
+          <DataField>ReceivedQty_InspectionLines1Format</DataField>
+        </Field>
+        <Field Name="RejectedQuantity_InspectionLines1">
+          <DataField>RejectedQuantity_InspectionLines1</DataField>
+        </Field>
+        <Field Name="RejectedQuantity_InspectionLines1Format">
+          <DataField>RejectedQuantity_InspectionLines1Format</DataField>
+        </Field>
+        <Field Name="ReturnReasons_InspectionLines1">
+          <DataField>ReturnReasons_InspectionLines1</DataField>
+        </Field>
+        <Field Name="UnitofMeasure_InspectionLines1">
+          <DataField>UnitofMeasure_InspectionLines1</DataField>
+        </Field>
+        <Field Name="LineNo_IFSTenderCommitteeMember">
+          <DataField>LineNo_IFSTenderCommitteeMember</DataField>
+        </Field>
+        <Field Name="MemberEmail_IFSTenderCommitteeMember">
+          <DataField>MemberEmail_IFSTenderCommitteeMember</DataField>
+        </Field>
+        <Field Name="MemberName_IFSTenderCommitteeMember">
+          <DataField>MemberName_IFSTenderCommitteeMember</DataField>
+        </Field>
+        <Field Name="MemberNo_IFSTenderCommitteeMember">
+          <DataField>MemberNo_IFSTenderCommitteeMember</DataField>
+        </Field>
+        <Field Name="Designation_IFSTenderCommitteeMember">
+          <DataField>Designation_IFSTenderCommitteeMember</DataField>
+        </Field>
+        <Field Name="Role_IFSTenderCommitteeMember">
+          <DataField>Role_IFSTenderCommitteeMember</DataField>
+        </Field>
+        <Field Name="StaffNo_IFSTenderCommitteeMember">
+          <DataField>StaffNo_IFSTenderCommitteeMember</DataField>
+        </Field>
+        <Field Name="Signature_IFSTenderCommitteeMember">
+          <DataField>Signature_IFSTenderCommitteeMember</DataField>
+        </Field>
+        <Field Name="Datereceived_PurchaseRequisition">
+          <DataField>Datereceived_PurchaseRequisition</DataField>
+        </Field>
+        <Field Name="Datereceived_LPO">
+          <DataField>Datereceived_LPO</DataField>
+        </Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
   <ReportSections>
     <ReportSection>
       <Body>
@@ -958,8 +1163,201 @@
               <PaddingBottom>2pt</PaddingBottom>
             </Style>
           </Textbox>
+          <Textbox Name="Textbox3">
+            <rd:DefaultName>Textbox3</rd:DefaultName>
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Inspectors Name</Value>
+                    <Style>
+                      <FontStyle>Normal</FontStyle>
+                      <FontFamily>Gill Sans MT</FontFamily>
+                      <FontSize>11pt</FontSize>
+                      <FontWeight>Normal</FontWeight>
+                      <TextDecoration>None</TextDecoration>
+                      <Color>#000000</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value />
+                    <Style>
+                      <FontStyle>Normal</FontStyle>
+                      <FontFamily>Gill Sans MT</FontFamily>
+                      <FontSize>11pt</FontSize>
+                      <FontWeight>Normal</FontWeight>
+                      <TextDecoration>None</TextDecoration>
+                      <Color>#000000</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Signature</Value>
+                    <Style>
+                      <FontStyle>Normal</FontStyle>
+                      <FontFamily>Gill Sans MT</FontFamily>
+                      <FontSize>11pt</FontSize>
+                      <FontWeight>Normal</FontWeight>
+                      <TextDecoration>None</TextDecoration>
+                      <Color>#000000</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value />
+                    <Style>
+                      <FontStyle>Normal</FontStyle>
+                      <FontFamily>Gill Sans MT</FontFamily>
+                      <FontSize>11pt</FontSize>
+                      <FontWeight>Normal</FontWeight>
+                      <TextDecoration>None</TextDecoration>
+                      <Color>#000000</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Date</Value>
+                    <Style>
+                      <FontStyle>Normal</FontStyle>
+                      <FontFamily>Gill Sans MT</FontFamily>
+                      <FontSize>11pt</FontSize>
+                      <FontWeight>Normal</FontWeight>
+                      <TextDecoration>None</TextDecoration>
+                      <Color>#000000</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value xml:space="preserve">      </Value>
+                    <Style>
+                      <FontStyle>Normal</FontStyle>
+                      <FontFamily>Gill Sans MT</FontFamily>
+                      <FontSize>11pt</FontSize>
+                      <FontWeight>Normal</FontWeight>
+                      <TextDecoration>None</TextDecoration>
+                      <Color>#000000</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Left</TextAlign>
+                  <LineHeight>12pt</LineHeight>
+                </Style>
+              </Paragraph>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value />
+                    <Style>
+                      <FontStyle>Normal</FontStyle>
+                      <FontFamily>Gill Sans MT</FontFamily>
+                      <FontSize>11pt</FontSize>
+                      <FontWeight>Normal</FontWeight>
+                      <TextDecoration>None</TextDecoration>
+                      <Color>#000000</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Left</TextAlign>
+                  <LineHeight>12pt</LineHeight>
+                </Style>
+              </Paragraph>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>ii. Claire Karrey</Value>
+                    <Style>
+                      <FontStyle>Normal</FontStyle>
+                      <FontFamily>Gill Sans MT</FontFamily>
+                      <FontSize>11pt</FontSize>
+                      <FontWeight>Normal</FontWeight>
+                      <TextDecoration>None</TextDecoration>
+                      <Color>#000000</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Left</TextAlign>
+                  <LineHeight>12pt</LineHeight>
+                </Style>
+              </Paragraph>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value />
+                    <Style>
+                      <FontStyle>Normal</FontStyle>
+                      <FontFamily>Gill Sans MT</FontFamily>
+                      <FontSize>11pt</FontSize>
+                      <FontWeight>Normal</FontWeight>
+                      <TextDecoration>None</TextDecoration>
+                      <Color>#000000</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Left</TextAlign>
+                  <LineHeight>12pt</LineHeight>
+                </Style>
+              </Paragraph>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>iii.</Value>
+                    <Style>
+                      <FontStyle>Normal</FontStyle>
+                      <FontFamily>Gill Sans MT</FontFamily>
+                      <FontSize>11pt</FontSize>
+                      <FontWeight>Normal</FontWeight>
+                      <TextDecoration>None</TextDecoration>
+                      <Color>#000000</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>3.78in</Top>
+            <Left>0.25917in</Left>
+            <Height>0.60417in</Height>
+            <Width>6.23845in</Width>
+            <ZIndex>5</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
         </ReportItems>
-        <Height>3.64111in</Height>
+        <Height>4.83555in</Height>
         <Style />
       </Body>
       <Width>8.22917in</Width>
@@ -968,6 +1366,12 @@
       </Page>
     </ReportSection>
   </ReportSections>
+  <ReportParametersLayout>
+    <GridLayoutDefinition>
+      <NumberOfColumns>4</NumberOfColumns>
+      <NumberOfRows>2</NumberOfRows>
+    </GridLayoutDefinition>
+  </ReportParametersLayout>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
         Return ""
@@ -1005,209 +1409,4 @@ End Function
 </Code>
   <Language>=User!Language</Language>
   <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
-  <DataSets>
-    <DataSet Name="DataSet_Result">
-      <Fields>
-        <Field Name="CompanyLogo">
-          <DataField>CompanyLogo</DataField>
-        </Field>
-        <Field Name="CompanyName">
-          <DataField>CompanyName</DataField>
-        </Field>
-        <Field Name="CompanyAddress">
-          <DataField>CompanyAddress</DataField>
-        </Field>
-        <Field Name="CompanyAddress2">
-          <DataField>CompanyAddress2</DataField>
-        </Field>
-        <Field Name="CompanyPostCode">
-          <DataField>CompanyPostCode</DataField>
-        </Field>
-        <Field Name="CompanyCity">
-          <DataField>CompanyCity</DataField>
-        </Field>
-        <Field Name="CompanyPhone">
-          <DataField>CompanyPhone</DataField>
-        </Field>
-        <Field Name="CompanyFax">
-          <DataField>CompanyFax</DataField>
-        </Field>
-        <Field Name="CompanyEmail">
-          <DataField>CompanyEmail</DataField>
-        </Field>
-        <Field Name="CompanyWebsite">
-          <DataField>CompanyWebsite</DataField>
-        </Field>
-        <Field Name="InspectionNo">
-          <DataField>InspectionNo</DataField>
-        </Field>
-        <Field Name="ContractOrderNo">
-          <DataField>ContractOrderNo</DataField>
-        </Field>
-        <Field Name="CommiteeAppointmentNo">
-          <DataField>CommiteeAppointmentNo</DataField>
-        </Field>
-        <Field Name="InspectionDate">
-          <DataField>InspectionDate</DataField>
-        </Field>
-        <Field Name="SupplierName">
-          <DataField>SupplierName</DataField>
-        </Field>
-        <Field Name="NoSeries">
-          <DataField>NoSeries</DataField>
-        </Field>
-        <Field Name="Status">
-          <DataField>Status</DataField>
-        </Field>
-        <Field Name="Amount">
-          <DataField>Amount</DataField>
-        </Field>
-        <Field Name="AmountFormat">
-          <DataField>AmountFormat</DataField>
-        </Field>
-        <Field Name="AmountInvoiced">
-          <DataField>AmountInvoiced</DataField>
-        </Field>
-        <Field Name="AmountInvoicedFormat">
-          <DataField>AmountInvoicedFormat</DataField>
-        </Field>
-        <Field Name="TempAmount">
-          <DataField>TempAmount</DataField>
-        </Field>
-        <Field Name="TempAmountFormat">
-          <DataField>TempAmountFormat</DataField>
-        </Field>
-        <Field Name="TenderQuotationNo">
-          <DataField>TenderQuotationNo</DataField>
-        </Field>
-        <Field Name="Type">
-          <DataField>Type</DataField>
-        </Field>
-        <Field Name="Description">
-          <DataField>Description</DataField>
-        </Field>
-        <Field Name="GeneralCommitteRemarks">
-          <DataField>GeneralCommitteRemarks</DataField>
-        </Field>
-        <Field Name="ResponsibilityCenter">
-          <DataField>ResponsibilityCenter</DataField>
-        </Field>
-        <Field Name="ClauseNo">
-          <DataField>ClauseNo</DataField>
-        </Field>
-        <Field Name="CreatedBy">
-          <DataField>CreatedBy</DataField>
-        </Field>
-        <Field Name="CreatedOn">
-          <DataField>CreatedOn</DataField>
-        </Field>
-        <Field Name="CreationTime">
-          <DataField>CreationTime</DataField>
-        </Field>
-        <Field Name="ApprovedPurchaseRequisition_InspectionHeader1">
-          <DataField>ApprovedPurchaseRequisition_InspectionHeader1</DataField>
-        </Field>
-        <Field Name="DeliveryNote_InspectionHeader1">
-          <DataField>DeliveryNote_InspectionHeader1</DataField>
-        </Field>
-        <Field Name="ETRReceipt_InspectionHeader1">
-          <DataField>ETRReceipt_InspectionHeader1</DataField>
-        </Field>
-        <Field Name="Invoice_InspectionHeader1">
-          <DataField>Invoice_InspectionHeader1</DataField>
-        </Field>
-        <Field Name="LPO_InspectionHeader1">
-          <DataField>LPO_InspectionHeader1</DataField>
-        </Field>
-        <Field Name="DeliveryNoteDate_InspectionHeader1">
-          <DataField>DeliveryNoteDate_InspectionHeader1</DataField>
-        </Field>
-        <Field Name="ETRReceiptDate_InspectionHeader1">
-          <DataField>ETRReceiptDate_InspectionHeader1</DataField>
-        </Field>
-        <Field Name="Inspection_No">
-          <DataField>Inspection_No</DataField>
-        </Field>
-        <Field Name="Description_InspectionLines1">
-          <DataField>Description_InspectionLines1</DataField>
-        </Field>
-        <Field Name="InspectionDecision_InspectionLines1">
-          <DataField>InspectionDecision_InspectionLines1</DataField>
-        </Field>
-        <Field Name="ItemNo_InspectionLines1">
-          <DataField>ItemNo_InspectionLines1</DataField>
-        </Field>
-        <Field Name="LineNo_InspectionLines1">
-          <DataField>LineNo_InspectionLines1</DataField>
-        </Field>
-        <Field Name="QuantityOrdered_InspectionLines1">
-          <DataField>QuantityOrdered_InspectionLines1</DataField>
-        </Field>
-        <Field Name="QuantityOrdered_InspectionLines1Format">
-          <DataField>QuantityOrdered_InspectionLines1Format</DataField>
-        </Field>
-        <Field Name="QuantityReceived_InspectionLines1">
-          <DataField>QuantityReceived_InspectionLines1</DataField>
-        </Field>
-        <Field Name="QuantityReceived_InspectionLines1Format">
-          <DataField>QuantityReceived_InspectionLines1Format</DataField>
-        </Field>
-        <Field Name="ReasonsforRejection_InspectionLines1">
-          <DataField>ReasonsforRejection_InspectionLines1</DataField>
-        </Field>
-        <Field Name="ReceivedQty_InspectionLines1">
-          <DataField>ReceivedQty_InspectionLines1</DataField>
-        </Field>
-        <Field Name="ReceivedQty_InspectionLines1Format">
-          <DataField>ReceivedQty_InspectionLines1Format</DataField>
-        </Field>
-        <Field Name="RejectedQuantity_InspectionLines1">
-          <DataField>RejectedQuantity_InspectionLines1</DataField>
-        </Field>
-        <Field Name="RejectedQuantity_InspectionLines1Format">
-          <DataField>RejectedQuantity_InspectionLines1Format</DataField>
-        </Field>
-        <Field Name="ReturnReasons_InspectionLines1">
-          <DataField>ReturnReasons_InspectionLines1</DataField>
-        </Field>
-        <Field Name="UnitofMeasure_InspectionLines1">
-          <DataField>UnitofMeasure_InspectionLines1</DataField>
-        </Field>
-        <Field Name="LineNo_IFSTenderCommitteeMember">
-          <DataField>LineNo_IFSTenderCommitteeMember</DataField>
-        </Field>
-        <Field Name="MemberEmail_IFSTenderCommitteeMember">
-          <DataField>MemberEmail_IFSTenderCommitteeMember</DataField>
-        </Field>
-        <Field Name="MemberName_IFSTenderCommitteeMember">
-          <DataField>MemberName_IFSTenderCommitteeMember</DataField>
-        </Field>
-        <Field Name="MemberNo_IFSTenderCommitteeMember">
-          <DataField>MemberNo_IFSTenderCommitteeMember</DataField>
-        </Field>
-        <Field Name="Designation_IFSTenderCommitteeMember">
-          <DataField>Designation_IFSTenderCommitteeMember</DataField>
-        </Field>
-        <Field Name="Role_IFSTenderCommitteeMember">
-          <DataField>Role_IFSTenderCommitteeMember</DataField>
-        </Field>
-        <Field Name="StaffNo_IFSTenderCommitteeMember">
-          <DataField>StaffNo_IFSTenderCommitteeMember</DataField>
-        </Field>
-        <Field Name="Signature_IFSTenderCommitteeMember">
-          <DataField>Signature_IFSTenderCommitteeMember</DataField>
-        </Field>
-        <Field Name="Datereceived_PurchaseRequisition">
-          <DataField>Datereceived_PurchaseRequisition</DataField>
-        </Field>
-        <Field Name="Datereceived_LPO">
-          <DataField>Datereceived_LPO</DataField>
-        </Field>
-      </Fields>
-      <Query>
-        <DataSourceName>DataSource</DataSourceName>
-        <CommandText />
-      </Query>
-    </DataSet>
-  </DataSets>
 </Report>
