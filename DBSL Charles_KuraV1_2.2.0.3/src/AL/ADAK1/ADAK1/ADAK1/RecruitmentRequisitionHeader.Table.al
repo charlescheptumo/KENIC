@@ -63,7 +63,7 @@ Table 69619 "Recruitment Requisition Header"
                     // "Primary Recruitment Reason" := PlanningLine."Primary Recruitment Reason";
                     // "Recruitment Cycle Type" := PlanningLine."Recruitment Cycle Type";
                     // "Recruitment Justification" := PlanningLine."Recruitment Justification";
-                    // "Recruitment Lead Time" := PlanningLine."Recruitment Lead Time";
+                    //"Recruitment Lead Time" := PlanningLine."Recruitment Lead Time";
                     // "Recruitment Line Budget Cost" := PlanningLine."Recruitment Line Budget Cost";
                     // "Planned Recruitment Start Date" := PlanningLine."Planned Start Date";
                     // "Average Cost/Hire" := PlanningLine."Average Cost/Hire";
@@ -78,6 +78,7 @@ Table 69619 "Recruitment Requisition Header"
                     // "Job No." := PlanningLine."Job No.";
                     // "Job Task No." := PlanningLine."Job Task No.";
                     // "Funding Source ID" := PlanningLine."Funding Source ID";
+                    "Contract Duration" := PlanningLine."Contract Duration";
 
                 end;
 
