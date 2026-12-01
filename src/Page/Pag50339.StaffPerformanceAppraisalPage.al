@@ -39,7 +39,7 @@ Page 50339 "Staff Performance Appraisal"
                 field("Do you have a senior?"; Rec."Do you have a senior?")
                 {
                     ApplicationArea = Basic;
-
+                    Visible = false;
                     trigger OnValidate()
                     begin
                         if Rec."Do you have a senior?" then begin
@@ -55,6 +55,7 @@ Page 50339 "Staff Performance Appraisal"
                 {
                     ApplicationArea = Basic;
                     Enabled = IsSenior;
+                    Visible = false;
                 }
                 field("Department PC ID"; Rec."Directors PC ID")
                 {
