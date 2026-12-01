@@ -179,6 +179,7 @@ Page 75237 "Standard Purchase Requisition"
                 field("Job Task No."; Rec."Job Task No.")
                 {
                     ApplicationArea = Basic;
+                    Caption = 'Vote';
                     ShowMandatory = true;
                     ToolTip = 'Specifies the value of the Job Task No. field.';
                 }
@@ -770,11 +771,11 @@ Page 75237 "Standard Purchase Requisition"
                         prnlines.Reset();
                         prnlines.SetRange("Document No.", rec."No.");
                         if prnlines.findset then begin
-                           // prnlines.testfield("Gen. Bus. Posting Group");
+                            // prnlines.testfield("Gen. Bus. Posting Group");
                             prnlines.testfield("Unit of Measure");
-                           // prnlines.testfield("Location Code");
+                            // prnlines.testfield("Location Code");
 
-                           // prnlines.testfield("Gen. Prod. Posting Group");
+                            // prnlines.testfield("Gen. Prod. Posting Group");
                         end;
                         //check Budget Control
                         ProcSetup.Get;

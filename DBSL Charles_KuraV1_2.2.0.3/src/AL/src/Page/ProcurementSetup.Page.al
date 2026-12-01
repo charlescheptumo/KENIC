@@ -31,6 +31,7 @@ Page 75000 "Procurement Setup"
                 field("Default IFP Bid Charge Code"; Rec."Default IFP Bid Charge Code")
                 {
                     ApplicationArea = Basic;
+                    caption = 'Default Prequalification Bid Charge Code';
                     ToolTip = 'Specifies the value of the Default IFP Bid Charge Code field.';
                 }
                 field("Effective Procurement Plan"; Rec."Effective Procurement Plan")
@@ -62,6 +63,7 @@ Page 75000 "Procurement Setup"
                 field("Default Tender Addendum Type"; Rec."Default Tender Addendum Type")
                 {
                     ApplicationArea = Basic;
+                    visible = false;
                     ToolTip = 'Specifies the value of the Default Tender Addendum Type field.';
                 }
                 field("Default PRN Conversion Proc"; Rec."Default PRN Conversion Proc")
@@ -72,6 +74,7 @@ Page 75000 "Procurement Setup"
                 field("Default IFS Bid Charge Code"; Rec."Default IFS Bid Charge Code")
                 {
                     ApplicationArea = Basic;
+                    visible = false;
                     ToolTip = 'Specifies the value of the Default IFS Bid Charge Code field.';
                 }
                 field("Default Single Stage Tender"; Rec."Default Single Stage Tender")
@@ -102,11 +105,13 @@ Page 75000 "Procurement Setup"
                 field("Min. Contract Holding Duration"; Rec."Min. Contract Holding Duration")
                 {
                     ApplicationArea = Basic;
+                    visible = false;
                     ToolTip = 'Specifies the value of the Min. Contract Holding/Standstill Duration field.';
                 }
                 field("Procurement Appeal Review"; Rec."Procurement Appeal Review")
                 {
                     ApplicationArea = Basic;
+                    visible = false;
                     ToolTip = 'Specifies the value of the Procurement Appeal Review Board No. field.';
                 }
                 field("Enforce Strict Proc Budget che"; Rec."Enforce Strict Proc Budget che")
@@ -235,39 +240,46 @@ Page 75000 "Procurement Setup"
                     ApplicationArea = Basic;
                     ToolTip = 'Specifies the value of the Store Req No field.';
                 }
-                field("Meals Req. Nos";Rec."Meals Req. Nos")
+                field("Meals Req. Nos"; Rec."Meals Req. Nos")
                 {
                     ApplicationArea = Basic;
+                    Visible = false;
                     ToolTip = 'Specifies the value of the Meal Req No field.';
                 }
                 field("Return to Store Nos"; Rec."Return to Store Nos")
                 {
                     ApplicationArea = Basic;
+
                     ToolTip = 'Specifies the value of the Return to Store Nos field.';
                 }
                 field("Loan Issue Req. Nos"; Rec."Loan Issue Req. Nos")
                 {
                     ApplicationArea = Basic;
+                    visible = false;
                     ToolTip = 'Specifies the value of the Loan Issue Req. Nos field.';
                 }
                 field("Loan Issue Surrender Nos"; Rec."Loan Issue Surrender Nos")
                 {
                     ApplicationArea = Basic;
+                    visible = false;
                     ToolTip = 'Specifies the value of the Loan Issue Surrender Nos field.';
                 }
                 field("Item Rejection Nos"; Rec."Item Rejection Nos")
                 {
                     ApplicationArea = Basic;
+                    visible = false;
                     ToolTip = 'Specifies the value of the Item Rejection Nos field.';
                 }
                 field("Request For Registration Nos"; Rec."Request For Registration Nos")
                 {
                     ApplicationArea = Basic;
+                    visible = false;
                     ToolTip = 'Specifies the value of the Request For Registration Nos field.';
                 }
                 field("IFT Nos"; Rec."IFT Nos")
                 {
                     ApplicationArea = Basic;
+
                     ToolTip = 'Specifies the value of the IFT Nos field.';
                 }
                 field("IFP Nos."; Rec."IFP Nos.")
@@ -294,16 +306,19 @@ Page 75000 "Procurement Setup"
                 field("Tender Clarification Nos"; Rec."Tender Clarification Nos")
                 {
                     ApplicationArea = Basic;
+                    visible = false;
                     ToolTip = 'Specifies the value of the Tender Clarification Nos field.';
                 }
                 field("EOI No. Series"; Rec."EOI No. Series")
                 {
                     ApplicationArea = Basic;
+                    visible = false;
                     ToolTip = 'Specifies the value of the EOI No. Series field.';
                 }
                 field("Low Value Purchase No. Series"; Rec."Low Value Purchase No. Series")
                 {
                     ApplicationArea = Basic;
+                    visible = false;
                     ToolTip = 'Specifies the value of the Low Value Purchase No. Series field.';
                 }
                 field("Standing Proc Committee  No."; Rec."Standing Proc Committee  No.")
@@ -314,6 +329,7 @@ Page 75000 "Procurement Setup"
                 field("Vendor Debarment No. series"; Rec."Vendor Debarment No. series")
                 {
                     ApplicationArea = Basic;
+
                     ToolTip = 'Specifies the value of the Vendor Debarment No. series field.';
                 }
                 field("Vendor Reinstatement Nos"; Rec."Vendor Reinstatement Nos")
@@ -324,11 +340,13 @@ Page 75000 "Procurement Setup"
                 field("Project Key Staff Temp Nos"; Rec."Project Key Staff Temp Nos")
                 {
                     ApplicationArea = Basic;
+                    visible = false;
                     ToolTip = 'Specifies the value of the Project Key Staff Temp Nos field.';
                 }
                 field("IFS Prebid Register"; Rec."IFS Prebid Register")
                 {
                     ApplicationArea = Basic;
+                    visible = false;
                     Caption = 'IFS Prebid Register Nos';
                     ToolTip = 'Specifies the value of the IFS Prebid Register Nos field.';
                 }
@@ -350,6 +368,7 @@ Page 75000 "Procurement Setup"
                 field("EOI Response Nos"; Rec."EOI Response Nos")
                 {
                     ApplicationArea = Basic;
+                    visible = false;
                     ToolTip = 'Specifies the value of the EOI Response Nos field.';
                 }
                 field("Prequalification Score Header"; Rec."Prequalification Score Header")
@@ -380,6 +399,7 @@ Page 75000 "Procurement Setup"
                 field("Proffesional Opinion Nos"; Rec."Proffesional Opinion Nos")
                 {
                     ApplicationArea = Basic;
+                    caption = 'Procurement Advice Nos';
                     ToolTip = 'Specifies the value of the Proffesional Opinion Nos field.';
                 }
                 field("Notice of Award"; Rec."Notice of Award")
@@ -390,6 +410,7 @@ Page 75000 "Procurement Setup"
                 field("Bid Security Claim Nos"; Rec."Bid Security Claim Nos")
                 {
                     ApplicationArea = Basic;
+                    visible = false;
                     ToolTip = 'Specifies the value of the Bid Security Claim Nos field.';
                 }
                 field("IFP Opening Register Nos"; Rec."IFP Opening Register Nos")
@@ -405,16 +426,19 @@ Page 75000 "Procurement Setup"
                 field("Bid Security Returned Nos"; Rec."Bid Security Returned Nos")
                 {
                     ApplicationArea = Basic;
+                    visible = false;
                     ToolTip = 'Specifies the value of the Bid Security Returned Nos field.';
                 }
                 field("Request for PC sum Expensing Nos"; Rec."Request for PCsumExpensing Nos")
                 {
                     ApplicationArea = Basic;
+                    visible = false;
                     ToolTip = 'Specifies the value of the Request for PCsumExpensing Nos field.';
                 }
                 field("PC Evaluation Report Nos"; Rec."PC Evaluation Report Nos")
                 {
                     ApplicationArea = All;
+                    visible = false;
                     ToolTip = 'Specifies the value of the PC Evaluation Report Nos field.';
                 }
                 field("Functional Disposal Plan Nos"; Rec."Functional Disposal Plan Nos")

@@ -977,6 +977,7 @@ Page 70119 "Purchasing Agent Role Center1"
                 action("IFS Tender Committees")
                 {
                     ApplicationArea = Basic;
+                    Caption = 'Tender Committees';
                     RunObject = Page "IFS Tender Committee";
                     ToolTip = 'Executes the IFS Tender Committees action.';
                 }
