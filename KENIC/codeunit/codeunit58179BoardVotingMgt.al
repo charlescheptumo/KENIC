@@ -27,7 +27,7 @@ codeunit 58179 "Board Voting Mgt."
         DatePoll."IP Address" := CopyStr(IpAddress, 1, MaxStrLen(DatePoll."IP Address"));
         DatePoll.Browser := CopyStr(Browser, 1, MaxStrLen(DatePoll.Browser));
         DatePoll."Operating System" := CopyStr(OperatingSystem, 1, MaxStrLen(DatePoll."Operating System"));
-        DatePoll."Device Type" := CopyStr(DeviceType, 1, MaxStrLen(DatePoll."Device Type"));
+        DatePoll."Device Type" := CopyStr(GetDeviceName(UserAgent, DeviceType), 1, MaxStrLen(DatePoll."Device Type"));
         DatePoll."User Agent" := CopyStr(UserAgent, 1, MaxStrLen(DatePoll."User Agent"));
         if not DatePoll.Modify(true) then
             exit('danger*Could not save your vote');
@@ -71,7 +71,7 @@ codeunit 58179 "Board Voting Mgt."
         DatePoll."IP Address" := CopyStr(IpAddress, 1, MaxStrLen(DatePoll."IP Address"));
         DatePoll.Browser := CopyStr(Browser, 1, MaxStrLen(DatePoll.Browser));
         DatePoll."Operating System" := CopyStr(OperatingSystem, 1, MaxStrLen(DatePoll."Operating System"));
-        DatePoll."Device Type" := CopyStr(DeviceType, 1, MaxStrLen(DatePoll."Device Type"));
+        DatePoll."Device Type" := CopyStr(GetDeviceName(UserAgent, DeviceType), 1, MaxStrLen(DatePoll."Device Type"));
         DatePoll."User Agent" := CopyStr(UserAgent, 1, MaxStrLen(DatePoll."User Agent"));
         if not DatePoll.Modify(true) then
             exit('danger*Could not save your vote');
@@ -266,8 +266,60 @@ codeunit 58179 "Board Voting Mgt."
         ResolutionVote."IP Address" := CopyStr(IpAddress, 1, MaxStrLen(ResolutionVote."IP Address"));
         ResolutionVote.Browser := CopyStr(Browser, 1, MaxStrLen(ResolutionVote.Browser));
         ResolutionVote."Operating System" := CopyStr(OperatingSystem, 1, MaxStrLen(ResolutionVote."Operating System"));
-        ResolutionVote."Device Type" := CopyStr(DeviceType, 1, MaxStrLen(ResolutionVote."Device Type"));
+        ResolutionVote."Device Type" := CopyStr(GetDeviceName(UserAgent, DeviceType), 1, MaxStrLen(ResolutionVote."Device Type"));
         ResolutionVote."User Agent" := CopyStr(UserAgent, 1, MaxStrLen(ResolutionVote."User Agent"));
+    end;
+
+    // Browsers don't expose the PC name; Android user agents may include the phone model
+    procedure GetDeviceName(UserAgent: Text; DeviceType: Text): Text
+    var
+        Parts: List of [Text];
+        Part: Text;
+        Item: Text;
+        Model: Text;
+        PlatformTxt: Text;
+        StartPos: Integer;
+        EndPos: Integer;
+        NextIsModel: Boolean;
+    begin
+        if UserAgent = '' then
+            exit(DeviceType);
+        if UserAgent.Contains('iPad') then
+            exit('iPad');
+        if UserAgent.Contains('iPhone') then
+            exit('iPhone');
+        if UserAgent.Contains('Android') then begin
+            StartPos := UserAgent.IndexOf('(');
+            EndPos := UserAgent.IndexOf(')');
+            if (StartPos > 0) and (EndPos > StartPos) then begin
+                PlatformTxt := CopyStr(UserAgent, StartPos + 1, EndPos - StartPos - 1);
+                Parts := PlatformTxt.Split(';');
+                foreach Part in Parts do begin
+                    Item := Part.Trim();
+                    if NextIsModel then begin
+                        Model := Item;
+                        NextIsModel := false;
+                    end else
+                        NextIsModel := Item.StartsWith('Android');
+                end;
+            end;
+            if Model.Contains(' Build/') then
+                Model := CopyStr(Model, 1, Model.IndexOf(' Build/') - 1);
+            if (Model <> '') and (Model <> 'K') and (Model <> 'Mobile') and (Model <> 'Tablet') and (Model <> 'wv') and not Model.StartsWith('rv:') then
+                exit(Model);
+            if UserAgent.Contains('Mobile') then
+                exit('Android Phone');
+            exit('Android Tablet');
+        end;
+        if UserAgent.Contains('Windows') then
+            exit('Windows PC');
+        if UserAgent.Contains('Macintosh') then
+            exit('Mac');
+        if UserAgent.Contains('CrOS') then
+            exit('Chromebook');
+        if UserAgent.Contains('Linux') then
+            exit('Linux PC');
+        exit(DeviceType);
     end;
 
     procedure FormatUtc(Value: DateTime): Text

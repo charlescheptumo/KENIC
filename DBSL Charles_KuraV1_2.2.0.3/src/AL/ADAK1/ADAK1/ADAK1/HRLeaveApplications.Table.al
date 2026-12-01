@@ -424,7 +424,7 @@ Table 69205 "HR Leave Applications"
         field(3958; "Job Tittle"; Text[50])
         {
         }
-        field(3959; "User ID"; Code[50])
+        field(3959; "User ID"; Code[60])
         {
         }
         field(3961; "Employee No"; Code[20])
@@ -578,7 +578,7 @@ Table 69205 "HR Leave Applications"
             FieldClass = FlowField;
             Editable = false;
         }
-        field(50019; "Requester ID"; Code[50])
+        field(50019; "Requester ID"; Code[60])
         {
             Editable = true;
             TableRelation = User."User Name";

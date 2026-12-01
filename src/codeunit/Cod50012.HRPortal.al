@@ -16073,16 +16073,21 @@ Codeunit 50012 "HRPortal"
         vendors: Record Vendor;
         portalusers: record "portalusers";
         Mapping: Record "ICT Officers Category Mapping";
+        EBoardSetup: Record "E-Board Setup";
+        LoginLink: Text;
     begin
         portalusers.Reset;
         portalusers.SetRange(Email, email);
         if portalusers.findset then begin
             ObjComInfo.Get;
+            if EBoardSetup.Get() then
+                if EBoardSetup."E-Board Portal URL" <> '' then
+                    LoginLink := StrSubstNo('<br>Login here: <a href="%1">%1</a><br>', EBoardSetup."E-Board Portal URL");
             SenderEmailAddress := ObjComInfo."Administrator Email";
             SenderName := COMPANYNAME;
             Recipient := portalusers."email";
             Subject := 'E-BOARD LOGIN - One Time Password';
-            Body := 'Dear Sir/Madam, ' + 'Your account was successfully created, your One Time Password is:<b> ' + portalusers.Password + '</b> <br>' +
+            Body := 'Dear Sir/Madam, ' + 'Your account was successfully created, your One Time Password is:<b> ' + portalusers.Password + '</b> <br>' + LoginLink +
                 '<br> Kindly use the password for your first Login, thereafter, you will be prompted to change it to your preferred passcode.<br> <br> Warm regards, <br>Kenya Network Information Centre. <br> [THIS IS AN AUTOMATED' +
             ' MESSAGE, KINDLY DO NOT REPLY TO IT]';
             SMTPMail.Create(Recipient, Subject, Body, true);
