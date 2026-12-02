@@ -50,6 +50,8 @@ pageextension 50900 "Vendor Ledger Entries Ext" extends "Vendor Ledger Entries"
                 begin
 
                     //vendLedRec.CopyFilters(Rec);
+                    CashMgt.Get();
+                    
                     vendLedRec.Reset;
                     vendLedRec.SetRange(vendLedRec.Selected, true);
                     vendLedRec.SetRange(vendLedRec.Open, true);

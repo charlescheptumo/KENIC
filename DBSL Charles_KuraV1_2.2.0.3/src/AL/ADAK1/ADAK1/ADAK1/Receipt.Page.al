@@ -2,7 +2,7 @@
 #pragma implicitwith disable
 Page 57067 "Receipt"
 {
-    DeleteAllowed = false;
+    DeleteAllowed = true;
     PageType = Card;
     SourceTable = "Receipts Header1";
     SourceTableView = where(Posted = const(false), "Direct Income Voucher" = const(false));
@@ -334,7 +334,7 @@ Page 57067 "Receipt"
                 PromotedCategory = New;
                 ToolTip = 'Executes the Post action.';
                 Caption = 'Post';
-                visible = false;
+                visible = true;
  
                 trigger OnAction()
                 begin

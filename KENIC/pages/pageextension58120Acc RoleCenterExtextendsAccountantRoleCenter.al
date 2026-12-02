@@ -124,6 +124,23 @@ pageextension 58120 "Acc RoleCenter Ext" extends "Accountant Role Center"
                 Caption = 'Payments';
                 // ToolTip = 'Manage .';
                  
+                action("PettyCash Vouchers")
+                {
+                    ApplicationArea = Basic, Suite;
+                    Caption = 'Petty Cash Voucher List';
+                    Image = Payment;
+                    RunObject = Page "Petty Cash Vouchers";
+                    ToolTip = 'Executes the Petty Cash Voucher List action.';
+                }
+                action("PettyCash Approved")
+                {
+                    ApplicationArea = Basic, Suite;
+                    Caption = 'Approved Petty Cash Voucher List';
+                    Image = Payment;
+                    RunObject = Page "Approved Petty Cash Vouchers";
+                    ToolTip = 'Executes the Approved Petty Cash Voucher List action.';
+                }
+                
                 action("Payment Vouchers List")
                 {
                     ApplicationArea = Basic, Suite;
@@ -140,14 +157,6 @@ pageextension 58120 "Acc RoleCenter Ext" extends "Accountant Role Center"
                     RunObject = Page "Approved Payment Vouchers";
                     ToolTip = 'Executes the Approved Payment Voucher List action.';
                 }
-                action("Posted EFT Vouchers")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Posted EFT Vouchers';
-                    ToolTip = 'View posted EFT Vouchers';
-                    Image = List;
-                    RunObject = page "Posted EFT Batches";
-                }
                 action("Batch EFT Vouchers")
                 {
                     ApplicationArea = All;
@@ -156,6 +165,7 @@ pageextension 58120 "Acc RoleCenter Ext" extends "Accountant Role Center"
                     Image = List;
                     RunObject = page "Batch EFT Vouchers";
                 }
+                
             }
 
         }

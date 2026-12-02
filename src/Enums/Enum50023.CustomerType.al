@@ -42,4 +42,12 @@ enum 50023 "Customer Type"
     {
         Caption = 'Athlete';
     }
+    value(10; Registrar)
+    {
+        Caption = 'Registrar';
+    }
+    value(11; Registrant)
+    {
+        Caption = 'Registrant';
+    }
 }

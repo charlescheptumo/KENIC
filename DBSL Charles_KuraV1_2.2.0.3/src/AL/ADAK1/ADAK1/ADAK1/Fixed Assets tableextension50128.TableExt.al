@@ -390,6 +390,15 @@ TableExtension 50128 "tableextension50128" extends "Fixed Asset"
             DataClassification = ToBeClassified;
             TableRelation = "Vehicle Model".Code;
         }
+        field(70025; "Previous FA No."; Code[1000])
+        {
+            DataClassification = ToBeClassified;
+            //TableRelation = "Vehicle Model".Code;
+        }
+        field(70026; "Status"; Enum "FA Status")
+        {
+            DataClassification = ToBeClassified;
+        }
 
     }
 

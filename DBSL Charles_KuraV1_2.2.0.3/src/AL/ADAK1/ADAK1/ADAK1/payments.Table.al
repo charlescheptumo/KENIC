@@ -211,14 +211,14 @@ Table 57000 "payments"
                 end;
 
 
-                //Fred Control Overdrawing of the bak Account
+                //Fred Control Overdrawing of the bank Account
                 Bank.Reset;
                 Bank.SetRange(Bank."No.", "Paying Bank Account");
                 if Bank.FindSet then begin
                     Bank.CalcFields(Balance, "Balance (LCY)", "Balance at Date", "Balance at Date (LCY)");
                     CalcFields("Total Amount");
                     if Bank.Balance - "Total Amount" < 0 then
-                        Error('Please top up your account because this transaction %1 will overdraw the bank account %2 with KES %3', "No.", "Paying Bank Account", (Bank.Balance - "Total Amount"));
+                        Message('Please top up your account because this transaction %1 will overdraw the bank account %2 with KES %3', "No.", "Paying Bank Account", (Bank.Balance - "Total Amount"));
                 end;
             end;
         }

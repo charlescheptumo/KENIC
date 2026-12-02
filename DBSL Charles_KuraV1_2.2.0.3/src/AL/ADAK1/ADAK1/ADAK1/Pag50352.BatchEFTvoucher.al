@@ -115,11 +115,12 @@ page 50384 "Batch EFT Voucher"
                         repeat
                             pvRec.Reset();
                             pvRec.Setrange(pvRec."No.", BatchEFTLines."PV No");
-                            if pvRec.Findset then begin
+                            if pvRec.Findfirst then begin
                                 PaymentsPost."Post Payment Voucher"(pvRec);
-                            end
+                            end;
                         until BatchEFTLines.next = 0;
                     end;
+                    
                     //PaymentsPost.PostBatchEFT(Rec);
                     Rec.Posted := true;
                     Rec."Posted By" := UserId;

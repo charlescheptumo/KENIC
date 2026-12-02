@@ -78,36 +78,36 @@ page 50356 "Domain Receipt List"
                     PostedCount := 0;
                     FailedCount := 0;
 
-                    ReceiptRec.Reset();
-                    ReceiptRec.SetRange(Posted, false);
-                    if ReceiptRec.FindSet() then
-                        repeat
-                            Commit();
-                            if DomainReceiptMgt.createDomainReceipt(ReceiptRec) then
-                                PostedCount += 1
-                            else begin
-                                PostingLog.Init();
+                    // ReceiptRec.Reset();
+                    // ReceiptRec.SetRange(Posted, false);
+                    // if ReceiptRec.FindSet() then
+                    //     repeat
+                    //         Commit();
+                    //         if DomainReceiptMgt.createDomainReceipt(ReceiptRec) then
+                    //             PostedCount += 1
+                    //         else begin
+                    //             PostingLog.Init();
 
-                                PostingLog."Source Table" := 'Domain Receipt';
-                                PostingLog."Source Record ID" := ReceiptRec.ReceiptId;
-                                PostingLog."Document No." := Format(ReceiptRec.ReceiptId);
-                                PostingLog."Posting Date" := DT2Date(ReceiptRec.ReceiptDate);
-                                PostingLog.Amount := ReceiptRec.Amount;
-                                PostingLog."User ID" := CopyStr(UserId, 1, 50);
-                                PostingLog.Posted := false;
-                                PostingLog."Error Description" := CopyStr(GetLastErrorText(), 1, 500);
-                                PostingLog."Log DateTime" := CurrentDateTime;
+                    //             PostingLog."Source Table" := 'Domain Receipt';
+                    //             PostingLog."Source Record ID" := ReceiptRec.ReceiptId;
+                    //             PostingLog."Document No." := Format(ReceiptRec.ReceiptId);
+                    //             PostingLog."Posting Date" := DT2Date(ReceiptRec.ReceiptDate);
+                    //             PostingLog.Amount := ReceiptRec.Amount;
+                    //             PostingLog."User ID" := CopyStr(UserId, 1, 50);
+                    //             PostingLog.Posted := false;
+                    //             PostingLog."Error Description" := CopyStr(GetLastErrorText(), 1, 500);
+                    //             PostingLog."Log DateTime" := CurrentDateTime;
 
-                                if PostingLog.FindLast() then
-                                    PostingLog."Entry No." := PostingLog."Entry No." + 1
-                                else
-                                    PostingLog."Entry No." := 1;
+                    //             if PostingLog.FindLast() then
+                    //                 PostingLog."Entry No." := PostingLog."Entry No." + 1
+                    //             else
+                    //                 PostingLog."Entry No." := 1;
 
-                                PostingLog.Insert(true);
+                    //             PostingLog.Insert(true);
 
-                                FailedCount += 1;
-                            end;
-                        until ReceiptRec.Next() = 0;
+                    //             FailedCount += 1;
+                    //         end;
+                    //     until ReceiptRec.Next() = 0;
 
                     CurrPage.Update(false);
 

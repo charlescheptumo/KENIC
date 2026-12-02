@@ -2295,6 +2295,7 @@ Codeunit 57000 "Payments-Post"
 
             PV.CALCFIELDS(PV."Total Retention Amount");
             PV.CALCFIELDS("Total Amount");
+            PV.CALCFIELDS("Total Net Amount");
             IF PV."Total Amount" = 0 THEN
                 ERROR('Amount cannot be zero');
             PVLines.RESET;
@@ -2302,6 +2303,7 @@ Codeunit 57000 "Payments-Post"
             IF NOT PVLines.FINDLAST THEN
                 ERROR('Payment voucher Lines cannot be empty');
 
+            LineNo := 0;
             CMSetup.GET();
             GenJnLine.RESET;
             GenJnLine.SETRANGE(GenJnLine."Journal Template Name", CMSetup."PV Journal Template");
@@ -2330,7 +2332,7 @@ Codeunit 57000 "Payments-Post"
 
             GenJnLine.INIT;
             IF CMSetup.GET THEN
-                GenJnLine."Journal Template Name" := CMSetup."PV Journal Template";
+            GenJnLine."Journal Template Name" := CMSetup."PV Journal Template";
             GenJnLine."Journal Batch Name" := CMSetup."PV Journal Batch Name";
             GenJnLine."Line No." := LineNo;
             GenJnLine."Account Type" := GenJnLine."Account Type"::"Bank Account";
@@ -2357,7 +2359,6 @@ Codeunit 57000 "Payments-Post"
             GenJnLine.VALIDATE(GenJnLine."Dimension Set ID");
             GenJnLine."Paying Bank Code" := PV."Paying Bank Account";
             GenJnLine."Bank Name" := PV."Bank Name";
-
             IF GenJnLine.Amount <> 0 THEN
                 GenJnLine.INSERT;
 
@@ -4191,7 +4192,7 @@ Codeunit 57000 "Payments-Post"
                     GenJnLine."Payment Method Code" := PCASH."Pay Mode";
                     //GenJnLine.Description:='Pay To:'+PCASH.Payee;
                     GenJnLine.Description := PCASH."Payment Narration";//Fred Chnaged as advised By QA
-                    GenJnLine.Amount := -(PCASH."Total Mpesa Charges");//Fred Added Mpesa Charges
+                    GenJnLine.Amount := (PCASHLines.amount);
                     GenJnLine.Validate("Currency Code");
                     GenJnLine.Validate(GenJnLine.Amount);//
                     //Commented by NZVKI for Kenic
@@ -7866,7 +7867,7 @@ Codeunit 57000 "Payments-Post"
         if ReceiptRec.Mpesa then begin
             CMSetup.TestField(Mpesa);
             NewReceipt."Pay Mode" := 'MPESA';
-            NewReceipt."Bank Code" := CMSetup.Mpesa;    
+            NewReceipt."Bank Code" := CMSetup.Mpesa;
         end else
             if ReceiptRec.IPay then begin
                 CMSetup.TestField(IPay);

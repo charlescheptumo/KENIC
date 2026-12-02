@@ -55,6 +55,7 @@ table 50171 "Domain Receipt"
         {
             Caption='Manual Entry';
         }
+      
     }
 
     keys

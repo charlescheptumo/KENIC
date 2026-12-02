@@ -36,6 +36,16 @@ PageExtension 50102 "Fixed Asset Card Ext" extends "Fixed Asset Card"
                 ToolTip = 'Specifies the value of the Financed by field.', Comment = '%';
                 Editable = true;
             }
+            field(Status; Rec.Status)
+            {
+                Editable = true;
+                ApplicationArea = All;
+            }
+            field("Previous FA No."; Rec."Previous FA No.")
+            {
+                Editable = true;
+                ApplicationArea = All;
+            }
         }
         modify("FA Location Code")
         {
@@ -137,22 +147,22 @@ PageExtension 50102 "Fixed Asset Card Ext" extends "Fixed Asset Card"
         }
         addafter(DepreciationEndingDate)
         {
-        field(DecliningBalance; FADepreciationBook."Straight-Line %")
-        {
-            ApplicationArea = FixedAssets;
-            Caption = 'Straight-Line %';
-            ShowMandatory = true;
-            ToolTip = 'Specifies Straight-Line %.';
+            field(DecliningBalance; FADepreciationBook."Straight-Line %")
+            {
+                ApplicationArea = FixedAssets;
+                Caption = 'Straight-Line %';
+                ShowMandatory = true;
+                ToolTip = 'Specifies Straight-Line %.';
 
-            trigger OnValidate()
-            begin
-                LoadFADepreciationBooks();
-                FADepreciationBook.Validate("Straight-Line %");
-                SaveSimpleDepreciationBook(xRec."No.");
-                ShowAcquisitionNotification();
-            end;
-        }
-        
+                trigger OnValidate()
+                begin
+                    LoadFADepreciationBooks();
+                    FADepreciationBook.Validate("Straight-Line %");
+                    SaveSimpleDepreciationBook(xRec."No.");
+                    ShowAcquisitionNotification();
+                end;
+            }
+
         }
         addfirst(Maintenance)
         {

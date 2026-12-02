@@ -946,6 +946,30 @@ Page 90027 "Accountant Role Center1"
                     RunObject = Page "Posted Purchase Credit Memos";
                     ToolTip = 'Open the list of posted purchase credit memos.';
                 }
+                 action("Posted EFT Vouchers")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Posted EFT Vouchers';
+                    ToolTip = 'View posted EFT Vouchers';
+                    Image = List;
+                    RunObject = page "Posted EFT Batches";
+                }
+                 action("Posted PVs")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Posted Payment Vouchers';
+                    ToolTip = 'View posted Payment Vouchers';
+                    Image = List;
+                    RunObject = page "Posted Payment Vouchers";
+                }
+                action("Posted PettyCah")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Posted PettyCash Vouchers';
+                    ToolTip = 'View posted PettyCash Vouchers';
+                    Image = List;
+                    RunObject = page "Posted Petty Cash Vouchers";
+                }
                 action("Issued Reminders")
                 {
                     ApplicationArea = Suite;

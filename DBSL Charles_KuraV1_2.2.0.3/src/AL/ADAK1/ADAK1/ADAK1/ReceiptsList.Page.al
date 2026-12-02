@@ -3,7 +3,7 @@ Page 57065 "Receipts List"
 {
     ApplicationArea = Basic;
     CardPageID = Receipt;
-    DeleteAllowed = false;
+    DeleteAllowed = True;
     Editable = false;
     PageType = List;
     SourceTable = "Receipts Header1";
