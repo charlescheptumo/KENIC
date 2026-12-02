@@ -220,6 +220,50 @@ table 50090 "Board Members"
         {
             DataClassification = ToBeClassified;
         }
+        field(34; "Member Type"; Option)
+        {
+            Caption = 'Member Type';
+            OptionMembers = "Non-Employee",Employee;
+            OptionCaption = 'Non-Employee,Employee';
+
+            trigger OnValidate()
+            begin
+                if "Member Type" <> "Member Type"::Employee then
+                    "Employee No." := '';
+            end;
+        }
+        field(35; "Employee No."; Code[20])
+        {
+            Caption = 'Employee No.';
+            TableRelation = Employee;
+
+            trigger OnValidate()
+            var
+                Employee: Record Employee;
+            begin
+                if "Employee No." = '' then
+                    exit;
+                TestField("Member Type", "Member Type"::Employee);
+                Employee.Get("Employee No.");
+                "First Name" := Employee."First Name";
+                "Middle Name" := Employee."Middle Name";
+                "Last Name" := Employee."Last Name";
+                Initials := Employee.Initials;
+                "Search Name" := SetSearchNameToFullnameAndInitials();
+                "Designation/Role" := Employee."Job Title";
+                "Phone No." := Employee."Phone No.";
+                "Mobile Phone No." := Employee."Mobile Phone No.";
+                "Company E-Mail" := Employee."Company E-Mail";
+                // Portal user is created with E-Mail
+                if Employee."E-Mail" <> '' then
+                    "E-Mail" := Employee."E-Mail"
+                else
+                    "E-Mail" := Employee."Company E-Mail";
+                "ID Number" := Employee."ID Number";
+                "P.I.N" := Employee."P.I.N";
+                "N.H.I.F No" := Employee."N.H.I.F No";
+            end;
+        }
     }
     keys
     {

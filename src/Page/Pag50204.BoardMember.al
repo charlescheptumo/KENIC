@@ -24,6 +24,22 @@ page 50204 "Board Member"
                     //     Rec.AssistEdit();
                     // end;
                 }
+                field("Member Type"; Rec."Member Type")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies whether the member is an employee.';
+
+                    trigger OnValidate()
+                    begin
+                        IsEmployee := Rec."Member Type" = Rec."Member Type"::Employee;
+                    end;
+                }
+                field("Employee No."; Rec."Employee No.")
+                {
+                    ApplicationArea = All;
+                    Editable = IsEmployee;
+                    ToolTip = 'Specifies the employee. Details are filled in from the employee card.';
+                }
                 field("First Name"; Rec."First Name")
                 {
                     ApplicationArea = BasicHR;
@@ -71,6 +87,7 @@ page 50204 "Board Member"
                 field("Phone No.2"; Rec."Phone No.")
                 {
                     ApplicationArea = BasicHR;
+                    Visible = false;
                     Caption = 'Phone No.';
                     ToolTip = 'Specifies the employee''s telephone number.';
                 }
@@ -120,6 +137,7 @@ page 50204 "Board Member"
                 field("Phone No."; Rec."Phone No.")
                 {
                     ApplicationArea = Basic, Suite;
+                    Visible = false;
                     Caption = 'Direct Phone No.';
                     Importance = Promoted;
                     ToolTip = 'Specifies the employee''s telephone number.';
@@ -279,7 +297,18 @@ page 50204 "Board Member"
         }
     }
 
+    trigger OnAfterGetRecord()
+    begin
+        IsEmployee := Rec."Member Type" = Rec."Member Type"::Employee;
+    end;
+
+    trigger OnNewRecord(BelowxRec: Boolean)
+    begin
+        IsEmployee := false;
+    end;
+
     var
         portalusers: Record portalusers;
         hrportal: Codeunit HRPortal;
+        IsEmployee: Boolean;
 }
