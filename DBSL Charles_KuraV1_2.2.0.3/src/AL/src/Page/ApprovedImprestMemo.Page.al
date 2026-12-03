@@ -16,7 +16,7 @@ Page 57039 "Approved Imprest Memo"
     {
         area(content)
         {
-            group("Imprest Request Memo")
+            group("Per Diem Request Memo")
             {
                 field("No."; Rec."No.")
                 {

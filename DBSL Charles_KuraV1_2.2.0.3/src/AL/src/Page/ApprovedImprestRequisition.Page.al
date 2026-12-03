@@ -247,7 +247,7 @@ Page 57015 "Approved Imprest Requisition"
                 field(ConvertedAmount; Rec.ConvertedAmount)
                 {
                     ApplicationArea = basic;
-                    Visible = false;
+                    Visible = true;
                     ToolTip = 'Specifies the value of the ConvertedAmount field.';
                 }
                 field("Imprest Deadline"; Rec."Imprest Deadline")

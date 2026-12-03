@@ -228,6 +228,11 @@ Page 57012 "Imprest Requisition"
                     ApplicationArea = Basic;
                     ToolTip = 'Specifies the value of the Imprest Amount field.';
                 }
+                field("Converted Amount"; Rec.ConvertedAmount)
+                {
+                    ApplicationArea = Basic;
+                    ToolTip = 'Specifies the value of the converted Amount field.';
+                }
                 field("Imprest Deadline"; Rec."Imprest Deadline")
                 {
                     ApplicationArea = Basic;
