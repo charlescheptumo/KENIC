@@ -72,7 +72,8 @@ page 58177 "Domain Zone Statistics List"
                 var
                     DomainZoneClassificationMgt: Codeunit "Domain Zone Classification Mgt";
                 begin
-                    DomainZoneClassificationMgt.RefreshStatistics(Date2DMY(Today, 3));
+                    DomainZoneClassificationMgt.RefreshAllStatistics();
+                    ApplyPeriodView();
                     CurrPage.Update(false);
                 end;
             }
@@ -91,19 +92,29 @@ page 58177 "Domain Zone Statistics List"
     }
 
     trigger OnOpenPage()
+    begin
+        ApplyPeriodView();
+    end;
+
+    // Shows rows up to the current month; re-run after refresh so new rows appear
+    local procedure ApplyPeriodView()
     var
+        Stats: Record "Domain Zone Statistics";
         CurrentYear: Integer;
         CurrentMonth: Integer;
     begin
         CurrentYear := Date2DMY(Today, 3);
         CurrentMonth := Date2DMY(Today, 2);
 
-        Rec.Reset();
-        if Rec.FindSet() then
+        Rec.MarkedOnly(false);
+        Rec.ClearMarks();
+        if Stats.FindSet() then
             repeat
-                if (Rec.Year < CurrentYear) or ((Rec.Year = CurrentYear) and (Rec."Month No." <= CurrentMonth)) then
+                if (Stats.Year < CurrentYear) or ((Stats.Year = CurrentYear) and (Stats."Month No." <= CurrentMonth)) then begin
+                    Rec := Stats;
                     Rec.Mark(true);
-            until Rec.Next() = 0;
+                end;
+            until Stats.Next() = 0;
         Rec.MarkedOnly(true);
     end;
 }

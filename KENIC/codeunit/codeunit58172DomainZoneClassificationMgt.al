@@ -129,6 +129,26 @@ codeunit 58172 "Domain Zone Classification Mgt"
         end;
     end;
 
+    // Rebuilds every year, from the earliest registration up to the current year
+    procedure RefreshAllStatistics()
+    var
+        DomainLedgerEntry: Record "Domain Ledger Entry";
+        FirstYear: Integer;
+        YearNo: Integer;
+    begin
+        FirstYear := Date2DMY(Today, 3);
+        DomainLedgerEntry.SetRange(TransType, 'Registration');
+        DomainLedgerEntry.SetFilter(Created, '<>%1', 0DT);
+        DomainLedgerEntry.SetLoadFields(Created);
+        if DomainLedgerEntry.FindSet() then
+            repeat
+                if Date2DMY(DT2Date(DomainLedgerEntry.Created), 3) < FirstYear then
+                    FirstYear := Date2DMY(DT2Date(DomainLedgerEntry.Created), 3);
+            until DomainLedgerEntry.Next() = 0;
+        for YearNo := FirstYear to Date2DMY(Today, 3) do
+            RefreshStatistics(YearNo);
+    end;
+
     local procedure GetCount(var Counts: Dictionary of [Text, Integer]; MonthNo: Integer; ZoneCode: Code[20]): Integer
     var
         CountKey: Text;
