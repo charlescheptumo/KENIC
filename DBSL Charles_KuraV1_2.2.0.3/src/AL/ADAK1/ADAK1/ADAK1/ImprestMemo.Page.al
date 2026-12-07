@@ -17,7 +17,7 @@ Page 57033 "Imprest Memo"
     {
         area(content)
         {
-            group("Imprest Request Memo")
+            group("Per Diem Request Memo")
             {
                 field("No."; Rec."No.")
                 {
@@ -279,6 +279,7 @@ Page 57033 "Imprest Memo"
                     ApplicationArea = Basic;
                     Editable = false;
                     ToolTip = 'Specifies the value of the Directorate Code field.';
+                    visible = false;
                 }
                 field(Division; Rec.Division)
                 {

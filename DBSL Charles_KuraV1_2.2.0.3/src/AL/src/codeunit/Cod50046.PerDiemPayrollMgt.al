@@ -263,17 +263,18 @@ codeunit 50650 "Per Diem Payroll Mgt."
             repeat
                 Imprest.Get(TempImprest."No.");
                 Imprest.CalcFields("Imprest Amount");
+                Imprest.CalcFields(ConvertedAmount);
                 if Imprest."Imprest Amount" > 0 then begin
                     // Placed in a later payroll by an earlier run: take it out of that payroll.
                     if Imprest."PD Payroll Period" > PeriodStart then
                         RemoveImprestLines(EmployeeNo, Imprest."PD Payroll Period", Imprest."No.");
                     TaxAmount := CalcPerDiemTax(Imprest."Imprest Amount", Imprest."PD No. of Days");
-                    InsertAssignmentLine(Employee, AssignmentMatrix.Type::Payment, PerDiemSetup."PD Non-Taxable Earning", PeriodStart, Imprest."No.", Imprest."Imprest Amount");
+                    InsertAssignmentLine(Employee, AssignmentMatrix.Type::Payment, PerDiemSetup."PD Non-Taxable Earning", PeriodStart, Imprest."No.", Imprest.ConvertedAmount);
                     InsertAssignmentLine(Employee, AssignmentMatrix.Type::Deduction, PerDiemSetup."PD Tax Deduction", PeriodStart, Imprest."No.", TaxAmount);
                     if Imprest."PD Paid Early" then begin
                         // Paid by the bank before the pay date: take it back in full.
                         PerDiemSetup.TestField("PD Advance Deduction");
-                        InsertAssignmentLine(Employee, AssignmentMatrix.Type::Deduction, PerDiemSetup."PD Advance Deduction", PeriodStart, Imprest."No.", Imprest."Imprest Amount");
+                        InsertAssignmentLine(Employee, AssignmentMatrix.Type::Deduction, PerDiemSetup."PD Advance Deduction", PeriodStart, Imprest."No.", Imprest.ConvertedAmount);
                     end;
                     Imprest."PD Payroll Period" := PeriodStart;
                     ReverseCommitment(Imprest);
@@ -553,7 +554,8 @@ codeunit 50650 "Per Diem Payroll Mgt."
         if Imprest."PD Salary Adv. Memo No." <> '' then
             CheckNotAttachedElsewhere(SalaryAdvance, Imprest."PD Salary Adv. Memo No.");
         Imprest.CalcFields("Imprest Amount");
-        if Imprest."Imprest Amount" <= 0 then
+        Imprest.CalcFields(ConvertedAmount);
+        if Imprest.ConvertedAmount <= 0 then
             Error(PerDiemNoAmountErr, Imprest."No.");
 
         GetSetup();
@@ -562,9 +564,9 @@ codeunit 50650 "Per Diem Payroll Mgt."
         SalaryAdvance."Account Name" := Imprest."Account Name";
         if Employee.Get(Imprest."Account No.") then
             SalaryAdvance."Date of Joining" := Employee."Employment Date";
-        SalaryAdvance.Validate("Salary Advance", Imprest."Imprest Amount");
+        SalaryAdvance.Validate("Salary Advance", Imprest.ConvertedAmount);
         SalaryAdvance.Validate("No of months deducted", 1);
-        SalaryAdvance."Amount Approved" := Imprest."Imprest Amount";
+        SalaryAdvance."Amount Approved" := Imprest.ConvertedAmount;
         SalaryAdvance.Purpose := CopyStr(StrSubstNo(SAMemoPurposeTxt, Imprest."No.", Imprest.Purpose), 1, MaxStrLen(SalaryAdvance.Purpose));
         SalaryAdvance."Travel Date" := Imprest."Travel Date";
         SalaryAdvance."Payroll Deduction Code" := PerDiemSetup."PD Advance Deduction";
