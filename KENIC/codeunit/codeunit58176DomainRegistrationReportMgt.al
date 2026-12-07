@@ -25,6 +25,25 @@ codeunit 58176 "Domain Registration Report Mgt"
             MonthDate := CalcDate('<1M>', MonthDate);
         end;
     end;
+
+    // Rebuilds all years, from the earliest registration up to today
+    procedure RefreshAllStatistics()
+    var
+        DomainLedgerEntry: Record "Domain Ledger Entry";
+        FirstDate: Date;
+    begin
+        FirstDate := Today;
+        DomainLedgerEntry.SetRange(TransType, 'Registration');
+        DomainLedgerEntry.SetFilter(Created, '<>%1', 0DT);
+        DomainLedgerEntry.SetLoadFields(Created);
+        if DomainLedgerEntry.FindSet() then
+            repeat
+                if DT2Date(DomainLedgerEntry.Created) < FirstDate then
+                    FirstDate := DT2Date(DomainLedgerEntry.Created);
+            until DomainLedgerEntry.Next() = 0;
+        RefreshStatistics(FirstDate, Today);
+    end;
+
         local procedure TallyRegistrations(FromDateTime: DateTime; ToDateTime: DateTime; var CountDict: Dictionary of [Text, Integer]; var RoidList: List of [Code[50]])
     var
         DomainLedgerEntry: Record "Domain Ledger Entry";

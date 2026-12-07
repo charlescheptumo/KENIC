@@ -39,7 +39,8 @@ page 58181 "Domain Registration Stat List"
                 var
                     ReportMgt: Codeunit "Domain Registration Report Mgt";
                 begin
-                    ReportMgt.RefreshStatistics(DMY2Date(1, 1, Date2DMY(Today, 3)), Today);
+                    ReportMgt.RefreshAllStatistics();
+                    ApplyPeriodView();
                     CurrPage.Update(false);
                 end;
             }
@@ -58,19 +59,29 @@ page 58181 "Domain Registration Stat List"
     }
 
     trigger OnOpenPage()
+    begin
+        ApplyPeriodView();
+    end;
+
+    // Shows rows up to the current month; re-run after refresh so new rows appear
+    local procedure ApplyPeriodView()
     var
+        Stats: Record "Domain Registration Statistics";
         CurrentYear: Integer;
         CurrentMonth: Integer;
     begin
         CurrentYear := Date2DMY(Today, 3);
         CurrentMonth := Date2DMY(Today, 2);
 
-        Rec.Reset();
-        if Rec.FindSet() then
+        Rec.MarkedOnly(false);
+        Rec.ClearMarks();
+        if Stats.FindSet() then
             repeat
-                if (Rec.Year < CurrentYear) or ((Rec.Year = CurrentYear) and (Rec."Month No." <= CurrentMonth)) then
+                if (Stats.Year < CurrentYear) or ((Stats.Year = CurrentYear) and (Stats."Month No." <= CurrentMonth)) then begin
+                    Rec := Stats;
                     Rec.Mark(true);
-            until Rec.Next() = 0;
+                end;
+            until Stats.Next() = 0;
         Rec.MarkedOnly(true);
     end;
 }
