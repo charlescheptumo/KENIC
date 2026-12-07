@@ -26,6 +26,24 @@ codeunit 58177 "Domain Renewal Report Mgt"
         end;
     end;
 
+    // Rebuilds all years, from the earliest renewal up to today
+    procedure RefreshAllStatistics()
+    var
+        DomainLedgerEntry: Record "Domain Ledger Entry";
+        FirstDate: Date;
+    begin
+        FirstDate := Today;
+        DomainLedgerEntry.SetRange(TransType, 'Renewal');
+        DomainLedgerEntry.SetFilter(Created, '<>%1', 0DT);
+        DomainLedgerEntry.SetLoadFields(Created);
+        if DomainLedgerEntry.FindSet() then
+            repeat
+                if DT2Date(DomainLedgerEntry.Created) < FirstDate then
+                    FirstDate := DT2Date(DomainLedgerEntry.Created);
+            until DomainLedgerEntry.Next() = 0;
+        RefreshStatistics(FirstDate, Today);
+    end;
+
     local procedure TallyRenewals(FromDateTime: DateTime; ToDateTime: DateTime; var CountDict: Dictionary of [Text, Integer]; var RoidList: List of [Code[50]])
     var
         DomainLedgerEntry: Record "Domain Ledger Entry";
