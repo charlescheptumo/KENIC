@@ -87,6 +87,60 @@ codeunit 58173 "Domain Acct Mgr Report Mgt"
         end;
     end;
 
+    // Rebuilds all years, from the earliest target or actual up to today
+    procedure RefreshAllStatistics(BudgetNameFilter: Code[10])
+    var
+        DomainLedgerEntry: Record "Domain Ledger Entry";
+        ItemBudgetEntry: Record "Item Budget Entry";
+        SalesInvoiceLine: Record "Sales Invoice Line";
+        SalesInvoiceHeader: Record "Sales Invoice Header";
+        SectionCodes: List of [Code[20]];
+        SectionCode: Code[20];
+        ItemFilter: Text;
+        FirstDate: Date;
+    begin
+        FirstDate := Today;
+
+        DomainLedgerEntry.SetFilter(TransType, '%1|%2', 'Registration', 'Renewal');
+        DomainLedgerEntry.SetFilter(Created, '<>%1', 0DT);
+        DomainLedgerEntry.SetLoadFields(Created);
+        if DomainLedgerEntry.FindSet() then
+            repeat
+                if DT2Date(DomainLedgerEntry.Created) < FirstDate then
+                    FirstDate := DT2Date(DomainLedgerEntry.Created);
+            until DomainLedgerEntry.Next() = 0;
+
+        GetOrderedSectionCodes(SectionCodes);
+        foreach SectionCode in SectionCodes do begin
+            ItemFilter := GetSectionItemFilter(SectionCode);
+            if ItemFilter <> '' then begin
+                ItemBudgetEntry.Reset();
+                ItemBudgetEntry.SetFilter("Item No.", ItemFilter);
+                ItemBudgetEntry.SetFilter(Date, '<>%1', 0D);
+                if BudgetNameFilter <> '' then
+                    ItemBudgetEntry.SetRange("Budget Name", BudgetNameFilter);
+                if ItemBudgetEntry.FindSet() then
+                    repeat
+                        if ItemBudgetEntry.Date < FirstDate then
+                            FirstDate := ItemBudgetEntry.Date;
+                    until ItemBudgetEntry.Next() = 0;
+            end;
+        end;
+
+        // Membership actuals come from posted sales invoices
+        ItemFilter := GetSectionItemFilter('MEMBERSHIP');
+        SalesInvoiceLine.SetRange(Type, SalesInvoiceLine.Type::Item);
+        SalesInvoiceLine.SetFilter("No.", ItemFilter);
+        if SalesInvoiceLine.FindSet() then
+            repeat
+                if SalesInvoiceHeader.Get(SalesInvoiceLine."Document No.") then
+                    if (SalesInvoiceHeader."Posting Date" <> 0D) and (SalesInvoiceHeader."Posting Date" < FirstDate) then
+                        FirstDate := SalesInvoiceHeader."Posting Date";
+            until SalesInvoiceLine.Next() = 0;
+
+        RefreshStatistics(BudgetNameFilter, FirstDate, Today);
+    end;
+
     local procedure DeleteExistingRows(StartDate: Date; EndDate: Date)
     var
         DomainAcctMgrStatistics: Record "Domain Acct Mgr Statistics";
