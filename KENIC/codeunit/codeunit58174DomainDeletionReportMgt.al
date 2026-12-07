@@ -29,6 +29,24 @@ codeunit 58174 "Domain Deletion Report Mgt"
         end;
     end;
 
+    // Rebuilds all years, from the earliest registration or renewal up to today
+    procedure RefreshAllStatistics()
+    var
+        DomainLedgerEntry: Record "Domain Ledger Entry";
+        FirstDate: Date;
+    begin
+        FirstDate := Today;
+        DomainLedgerEntry.SetFilter(TransType, '%1|%2', 'Registration', 'Renewal');
+        DomainLedgerEntry.SetFilter(Created, '<>%1', 0DT);
+        DomainLedgerEntry.SetLoadFields(Created);
+        if DomainLedgerEntry.FindSet() then
+            repeat
+                if DT2Date(DomainLedgerEntry.Created) < FirstDate then
+                    FirstDate := DT2Date(DomainLedgerEntry.Created);
+            until DomainLedgerEntry.Next() = 0;
+        RefreshStatistics(FirstDate, Today);
+    end;
+
     local procedure TallyTransType(TransTypeFilter: Text; FromDateTime: DateTime; ToDateTime: DateTime; var CountDict: Dictionary of [Text, Integer]; var RoidList: List of [Code[50]])
     var
         DomainLedgerEntry: Record "Domain Ledger Entry";
@@ -60,10 +78,11 @@ codeunit 58174 "Domain Deletion Report Mgt"
         DomainClient.Reset();
         if DomainClient.FindSet() then
             repeat
+                // Set, not Add: Roid can repeat in Domain Client
                 if DomainClient.Name <> '' then
-                    RoidToName.Add(DomainClient.Roid, DomainClient.Name)
+                    RoidToName.Set(DomainClient.Roid, DomainClient.Name)
                 else
-                    RoidToName.Add(DomainClient.Roid, DomainClient.Roid);
+                    RoidToName.Set(DomainClient.Roid, DomainClient.Roid);
             until DomainClient.Next() = 0;
     end;
 
