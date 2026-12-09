@@ -9,6 +9,7 @@ Table 70081 "Procurement Category"
         field(1; "Code"; Code[50])
         {
             NotBlank = true;
+            caption = 'Budget Code';
         }
         field(2; Description; Text[250])
         {
