@@ -38,6 +38,7 @@ Table 70081 "Procurement Category"
         }
         field(7; "Responsibility Center Type"; Option)
         {
+
             DataClassification = ToBeClassified;
             Description = 'Linked to Operating Unit field in the Responsibility Center Table';
             OptionCaption = ' ,Directorate,Department/Center,Division/Section,Region,Constituency,Branch,Board,Company-Level';

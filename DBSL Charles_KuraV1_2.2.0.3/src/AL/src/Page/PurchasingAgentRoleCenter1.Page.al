@@ -402,6 +402,7 @@ Page 70119 "Purchasing Agent Role Center1"
                 action("Procurement Laws & Regulation")
                 {
                     ApplicationArea = Basic;
+                    caption = 'Procurement Policies and Procedures';
                     RunObject = Page "Procurement Law & Regulation";
                     ToolTip = 'Executes the Procurement Laws & Regulation action.';
                 }
