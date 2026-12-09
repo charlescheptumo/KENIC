@@ -1,4 +1,4 @@
-pageextension 50158 "Extends Salespersons/Purchaser" extends "Salespersons/Purchasers"
+pageextension 50157 "Extends Salespersons/Purchaser" extends "Salespersons/Purchasers"
 {
     layout
     {

@@ -1,9 +1,6 @@
-namespace KENIC.KENIC;
-
-using Microsoft.CRM.Team;
-
 pageextension 50158 "Extends Salesperson/Purchaser " extends "Salesperson/Purchaser Card"
 {
+    Caption = 'Procurement Team Member Card';
     layout
     {
         modify("Commission %")
