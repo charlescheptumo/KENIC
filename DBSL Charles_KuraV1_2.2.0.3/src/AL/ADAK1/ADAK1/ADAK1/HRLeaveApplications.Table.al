@@ -964,7 +964,9 @@ Editable=true;
     var
         HRSetupRec: Record "Human Resources Setup";
         HoursPerDay: Decimal;
+        EffectiveEnd: Time;
         EndBeforeStartErr: Label 'End Time must be later than Start Time.';
+        AfterClosingErr: Label 'Start Time must be before 4:00 PM (closing time).';
     begin
         if ("Start Time" = 0T) or ("End Time" = 0T) then begin
             if "Time Based Days" <> 0 then
@@ -982,7 +984,13 @@ Editable=true;
             if HRSetupRec."Working Hours" > 0 then
                 HoursPerDay := HRSetupRec."Working Hours";
 
-        "Leave Hours" := Round(("End Time" - "Start Time") / 3600000, 0.01);
+        if "Start Time" >= 160000T then
+            Error(AfterClosingErr);
+        // Hours stop at 4:00 PM closing
+        EffectiveEnd := "End Time";
+        if EffectiveEnd > 160000T then
+            EffectiveEnd := 160000T;
+        "Leave Hours" := Round((EffectiveEnd - "Start Time") / 3600000, 0.01);
         if "Leave Hours" >= HoursPerDay then
             "Time Based Days" := 1
         else
