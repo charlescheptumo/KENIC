@@ -255,8 +255,8 @@ Table 69205 "HR Leave Applications"
                 */
 
 
-                // Part-day leave ending before 4:00 PM closing: back the same day
-                if ("Time Based Days" <> 0) and ("End Time" <> 0T) and ("End Time" < 160000T) then
+                // Part-day leave ending before 5:00 PM closing: back the same day
+                if ("Time Based Days" <> 0) and ("End Time" <> 0T) and ("End Time" < 170000T) then
                     "Return Date" := "Start Date";
 
                 //Check Leave Planner
@@ -966,7 +966,7 @@ Editable=true;
         HoursPerDay: Decimal;
         EffectiveEnd: Time;
         EndBeforeStartErr: Label 'End Time must be later than Start Time.';
-        AfterClosingErr: Label 'Start Time must be before 4:00 PM (closing time).';
+        AfterClosingErr: Label 'Start Time must be before 5:00 PM (closing time).';
     begin
         if ("Start Time" = 0T) or ("End Time" = 0T) then begin
             if "Time Based Days" <> 0 then
@@ -984,12 +984,12 @@ Editable=true;
             if HRSetupRec."Working Hours" > 0 then
                 HoursPerDay := HRSetupRec."Working Hours";
 
-        if "Start Time" >= 160000T then
+        if "Start Time" >= 170000T then
             Error(AfterClosingErr);
-        // Hours stop at 4:00 PM closing
+        // Hours stop at 5:00 PM closing
         EffectiveEnd := "End Time";
-        if EffectiveEnd > 160000T then
-            EffectiveEnd := 160000T;
+        if EffectiveEnd > 170000T then
+            EffectiveEnd := 170000T;
         "Leave Hours" := Round((EffectiveEnd - "Start Time") / 3600000, 0.01);
         if "Leave Hours" >= HoursPerDay then
             "Time Based Days" := 1
