@@ -114,6 +114,10 @@ Table 69615 "Recruitment Plan Position"
 
     fieldgroups
     {
+        // Columns shown when picking a Position ID
+        fieldgroup(DropDown; "Position ID", "Job Title/Designation", Department)
+        {
+        }
     }
 
     var

@@ -109,6 +109,8 @@ Table 69619 "Recruitment Requisition Header"
                 //         RecruitmentReqResponsibility.Insert();
                 //     until RecruitmentReqResponsibility.Next() = 0;
                 // end;
+
+                FillTimelineFromFunctionalPlan();
             end;
         }
         field(6; "Requester ID"; Code[30])
@@ -467,6 +469,39 @@ Table 69619 "Recruitment Requisition Header"
         FinancialYearCode.Reset();
         FinancialYearCode.FindLast;
         "Finacial Year Code" := FinancialYearCode.Code;
+    end;
+
+    // Timeline comes from the functional plan line for this position (functional plan linked to this annual plan)
+    local procedure FillTimelineFromFunctionalPlan()
+    var
+        FunctionalPlan: Record "Recruitment Plan";
+        FunctionalLine: Record "Recruitment Planning Line";
+    begin
+        if ("Recruitment Plan ID" = '') or ("Position ID" = '') then
+            exit;
+
+        FunctionalPlan.SetRange("Annual Recruitment Plan No.", "Recruitment Plan ID");
+        if FunctionalPlan.FindSet() then
+            repeat
+                FunctionalLine.SetRange("Recruitment Plan ID", FunctionalPlan."Document No.");
+                FunctionalLine.SetRange("Position ID", "Position ID");
+                if FunctionalLine.FindFirst() then begin
+                    case FunctionalLine."Recruitment Cycle Type" of
+                        FunctionalLine."Recruitment Cycle Type"::" Standard":
+                            "Recruitment Cycle Type" := "Recruitment Cycle Type"::Standard;
+                        FunctionalLine."Recruitment Cycle Type"::" Expedited ":
+                            "Recruitment Cycle Type" := "Recruitment Cycle Type"::Expedited;
+                    end;
+                    "Recruitment Lead Time" := FunctionalLine."Recruitment Lead Time";
+                    "Planned Recruitment Start Date" := FunctionalLine."Planned Start Date";
+                    "Planned Recruitment End Date" := FunctionalLine."Planned End Date";
+                    "Planned Employment Start Date" := FunctionalLine."Planned Employment Start Date";
+                    "Planned Employment End Date" := FunctionalLine."Planned Employment End Date";
+                    if Format(FunctionalLine."Contract Duration") <> '' then
+                        "Contract Duration" := FunctionalLine."Contract Duration";
+                    exit;
+                end;
+            until FunctionalPlan.Next() = 0;
     end;
 
     var
