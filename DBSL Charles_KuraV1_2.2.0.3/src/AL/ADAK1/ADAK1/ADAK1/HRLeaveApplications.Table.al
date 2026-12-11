@@ -223,7 +223,7 @@ Table 69205 "HR Leave Applications"
                 HumanResSetup.Get();
                 HumanResSetup.TestField(HumanResSetup."Base Calender Code");
                 NonWorkingDay := false;
-                if "Start Date" <> 0D then begin
+                if ("Start Date" <> 0D) and ("Return Date" <> 0D) then begin // no Return Date yet when Days Applied is 0
                     while NonWorkingDay = false
                       do begin
                         NonWorkingDay := CheckDateStatusNew(HumanResSetup."Base Calender Code", "Return Date");
