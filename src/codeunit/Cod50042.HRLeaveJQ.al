@@ -16,7 +16,7 @@ codeunit 69210 "HR Auto Approve Leave JQ"
             repeat
                 if Emp.Get(LeaveApp."Employee No") then
                     if Emp."Company E-Mail" <> '' then begin
-                        if LeaveApp."Approved days" = 0 then
+                        if (LeaveApp."Approved days" = 0) and (LeaveApp."Time Based Days" = 0) then
                             LeaveApp."Approved days" := LeaveApp."Days Applied";
                         LeaveApp.Status := LeaveApp.Status::Released;
                         LeaveApp.Modify(true);

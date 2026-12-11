@@ -101,7 +101,7 @@ Table 69205 "HR Leave Applications"
         }
         field(4; "Days Applied"; Decimal)
         {
-            DecimalPlaces = 0 : 0;
+            DecimalPlaces = 0 : 2;
 
             trigger OnValidate()
             begin
@@ -211,7 +211,7 @@ Table 69205 "HR Leave Applications"
                             end;
 
                             NextWorkingDate := CalcDate('1D', NextWorkingDate);
-                        until NoOfWorkingDays = "Days Applied";
+                        until NoOfWorkingDays >= "Days Applied"; // >= so part days (e.g. 0.5) don't loop forever
                         "End Date" := NextWorkingDate - 1;
                         "Return Date" := NextWorkingDate;
                     end;
@@ -671,6 +671,36 @@ Editable=true;
             CalcFormula = exist("Leave Recall" where("Application No" = field("Application Code"), "Employee No" = field("Employee No"), Posted = const(true)));
             FieldClass = FlowField;
         }
+        field(70040; "Start Time"; Time)
+        {
+            Caption = 'Start Time';
+
+            trigger OnValidate()
+            begin
+                CalcTimeBasedDays();
+            end;
+        }
+        field(70041; "End Time"; Time)
+        {
+            Caption = 'End Time';
+
+            trigger OnValidate()
+            begin
+                CalcTimeBasedDays();
+            end;
+        }
+        field(70042; "Leave Hours"; Decimal)
+        {
+            Caption = 'Leave Hours';
+            DecimalPlaces = 0 : 2;
+            Editable = false;
+        }
+        field(70043; "Time Based Days"; Decimal)
+        {
+            Caption = 'Time Based Days';
+            DecimalPlaces = 0 : 2;
+            Editable = false;
+        }
 
     }
 
@@ -916,6 +946,47 @@ Editable=true;
         Text006: label 'The selected releiver %1 is on leave from %2 to %3, please select another releiver';
 
 
+    // Part-day leave: hours / HR Setup "Working Hours" (default 8) = days
+    local procedure CalcTimeBasedDays()
+    var
+        HRSetupRec: Record "Human Resources Setup";
+        HoursPerDay: Decimal;
+        EndBeforeStartErr: Label 'End Time must be later than Start Time.';
+    begin
+        if ("Start Time" = 0T) or ("End Time" = 0T) then begin
+            if "Time Based Days" <> 0 then
+                Validate("Days Applied", 0);
+            "Leave Hours" := 0;
+            "Time Based Days" := 0;
+            exit;
+        end;
+        TestField("Start Date");
+        if "End Time" <= "Start Time" then
+            Error(EndBeforeStartErr);
+
+        HoursPerDay := 8;
+        if HRSetupRec.Get() then
+            if HRSetupRec."Working Hours" > 0 then
+                HoursPerDay := HRSetupRec."Working Hours";
+
+        "Leave Hours" := Round(("End Time" - "Start Time") / 3600000, 0.01);
+        if "Leave Hours" >= HoursPerDay then
+            "Time Based Days" := 1
+        else
+            "Time Based Days" := Round("Leave Hours" / HoursPerDay, 0.01);
+
+        Validate("Days Applied", "Time Based Days");
+        Validate("Start Date");
+    end;
+
+    // Days to deduct on posting: time-based days if set, else approved days
+    procedure GetDaysToPost(): Decimal
+    begin
+        if "Time Based Days" <> 0 then
+            exit("Time Based Days");
+        exit("Approved days");
+    end;
+
     procedure DetermineLeaveReturnDate(var fBeginDate: Date; var fDays: Decimal) fReturnDate: Date
     begin
         varDaysApplied := fDays;
@@ -1089,9 +1160,11 @@ Editable=true;
     begin
         if Status <> status::Released then error('Leave Must Be fully Approved!');
         IF Posted = TRUE THEN ERROR('Leave Already posted');
-        if "Approved days" = 0 then
-            "Approved days" := "Days Applied";
-        TestField("Approved days");
+        if "Time Based Days" = 0 then begin
+            if "Approved days" = 0 then
+                "Approved days" := "Days Applied";
+            TestField("Approved days");
+        end;
 
         HRSetup.Reset;
         if HRSetup.Find('-') then begin
@@ -1139,7 +1212,7 @@ Editable=true;
             // //------------------------------------------------------------
             LeaveGjline."Leave Period Start Date" := HRSetup."Leave Posting Period[FROM]";
             LeaveGjline."Leave Period End Date" := HRSetup."Leave Posting Period[TO]";
-            LeaveGjline."No. of Days" := -"Approved days";
+            LeaveGjline."No. of Days" := -GetDaysToPost();
             if LeaveGjline."No. of Days" <> 0 then
                 LeaveGjline.Insert(true);
             //Post JournaERROR('tumefika');

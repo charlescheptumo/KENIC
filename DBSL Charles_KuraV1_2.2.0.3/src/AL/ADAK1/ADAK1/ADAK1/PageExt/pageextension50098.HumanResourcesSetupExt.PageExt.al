@@ -132,6 +132,12 @@ PageExtension 50098 "Human Resources Setup Ext" extends "Human Resources Setup"
                 ApplicationArea = Basic;
                 ToolTip = 'Specifies the value of the Leave Batch field.';
             }
+            field("Working Hours"; Rec."Working Hours")
+            {
+                ApplicationArea = Basic;
+                Caption = 'Working Hours per Day';
+                ToolTip = 'Used to convert part-day leave hours into days. Blank = 8.';
+            }
             field("Leave Posting Period[FROM]"; Rec."Leave Posting Period[FROM]")
             {
                 ApplicationArea = Basic;

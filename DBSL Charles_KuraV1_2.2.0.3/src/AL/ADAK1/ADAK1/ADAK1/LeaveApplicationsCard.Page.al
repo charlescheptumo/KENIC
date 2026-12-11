@@ -161,6 +161,28 @@ Page 69207 "Leave Applications Card"
                     Importance = Promoted;
                     ToolTip = 'Specifies the value of the Start Date field.';
                 }
+                field("Start Time"; Rec."Start Time")
+                {
+                    ApplicationArea = Basic;
+                    Editable = "Start DateEditable";
+                    ToolTip = 'For part of a day only. Fill Start Time and End Time; days are worked out from the hours.';
+                }
+                field("End Time"; Rec."End Time")
+                {
+                    ApplicationArea = Basic;
+                    Editable = "Start DateEditable";
+                    ToolTip = 'For part of a day only. Fill Start Time and End Time; days are worked out from the hours.';
+                }
+                field("Leave Hours"; Rec."Leave Hours")
+                {
+                    ApplicationArea = Basic;
+                    ToolTip = 'Specifies the hours between Start Time and End Time.';
+                }
+                field("Time Based Days"; Rec."Time Based Days")
+                {
+                    ApplicationArea = Basic;
+                    ToolTip = 'Specifies the days deducted for part-day leave (Leave Hours / Working Hours per Day).';
+                }
                 field("End Date"; Rec."End Date")
                 {
                     ApplicationArea = Basic;

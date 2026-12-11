@@ -14308,6 +14308,29 @@ Codeunit 50012 "HRPortal"
 
 
 
+    // Portal: set start/end time (HH:MM) on an open leave application; days come from the hours
+    procedure fnSetLeaveTime(employeeNo: Code[20]; leaveNo: Code[50]; startTime: Text; endTime: Text) status: Text
+    var
+        LeaveApp: Record "HR Leave Applications";
+        StartT: Time;
+        EndT: Time;
+    begin
+        LeaveApp.SetRange("Application Code", leaveNo);
+        LeaveApp.SetRange("Employee No", employeeNo);
+        LeaveApp.SetRange(Status, LeaveApp.Status::Open);
+        if not LeaveApp.FindFirst() then
+            exit('danger*Leave application not found or not open');
+        if not Evaluate(StartT, startTime) then
+            exit('danger*Invalid start time. Use HH:MM, e.g. 08:00');
+        if not Evaluate(EndT, endTime) then
+            exit('danger*Invalid end time. Use HH:MM, e.g. 12:00');
+
+        LeaveApp."Start Time" := StartT;
+        LeaveApp.Validate("End Time", EndT);
+        LeaveApp.Modify(true);
+        exit('success*Leave time saved*' + Format(LeaveApp."Days Applied") + '*' + Format(LeaveApp."Return Date"));
+    end;
+
     procedure FnCreateLeaveApplication(leaveNo: Code[20]; employeeNo: Code[20]; leaveType: Code[20]; annualLeaveType: Integer; days: Integer; startDate: DateTime; reliever: Code[20]; phone: Text; email: Text; examDetails: Text; examDate: DateTime; userId: Text) status: Text
     var
         tbl_leaveApplications: Record "HR Leave Applications";

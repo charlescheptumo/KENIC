@@ -63,9 +63,11 @@ Codeunit 69010 "HR Leave Jnl.-Post"
     begin
         //if Status <> status::Released then error('Leave Must Be fully Approved!');
         IF LeaveApp.Posted = TRUE THEN ERROR('Leave Already posted');
-        if LeaveApp."Approved days" = 0 then
-            LeaveApp."Approved days" := LeaveApp."Days Applied";
-        LeaveApp.TestField("Approved days");
+        if LeaveApp."Time Based Days" = 0 then begin
+            if LeaveApp."Approved days" = 0 then
+                LeaveApp."Approved days" := LeaveApp."Days Applied";
+            LeaveApp.TestField("Approved days");
+        end;
 
         HRSetup.Reset;
         if HRSetup.Find('-') then begin
@@ -114,7 +116,7 @@ Codeunit 69010 "HR Leave Jnl.-Post"
             LeaveGjline."Leave Period Start Date" := HRSetup."Leave Posting Period[FROM]";
             LeaveGjline."Leave Period End Date" := HRSetup."Leave Posting Period[TO]";
             // LeaveGjline."No. of Days" := -1 * (LeaveApp."Approved days");
-            LeaveGjline."No. of Days" := 1 * (LeaveApp."Approved days");
+            LeaveGjline."No. of Days" := LeaveApp.GetDaysToPost();
             if LeaveGjline."No. of Days" <> 0 then
                 LeaveGjline.Insert(true);
             //Post JournaERROR('tumefika');
