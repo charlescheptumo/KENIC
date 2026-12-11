@@ -108,7 +108,20 @@ Page 57033 "Imprest Memo"
                     ApplicationArea = Basic;
                     Caption = 'Destination Narations';
                     Editable = not OpenApprovalEntriesExist;
+                    Visible = false; // replaced by Country and City
                     ToolTip = 'Specifies the value of the Destination Narations field.';
+                }
+                field("Country/Region Code"; Rec."Country/Region Code")
+                {
+                    ApplicationArea = Basic;
+                    Editable = not OpenApprovalEntriesExist;
+                    ToolTip = 'Specifies the country of travel.';
+                }
+                field(City; Rec.City)
+                {
+                    ApplicationArea = Basic;
+                    Editable = not OpenApprovalEntriesExist;
+                    ToolTip = 'Specifies the city of travel.';
                 }
                 field(HOD; Rec.HOD)
                 {
@@ -131,6 +144,12 @@ Page 57033 "Imprest Memo"
                     Visible = true;
                     ToolTip = 'Specifies the value of the Travel Date field.';
                 }
+                field("Return Date"; Rec."Return Date")
+                {
+                    ApplicationArea = Basic;
+                    Editable = not OpenApprovalEntriesExist;
+                    ToolTip = 'Specifies the return date. No. of Nights is worked out from Travel Date and Return Date.';
+                }
                 field("Per Diem through Payroll"; Rec."Per Diem through Payroll")
                 {
                     ApplicationArea = Basic;
@@ -144,7 +163,9 @@ Page 57033 "Imprest Memo"
                 field("No. of days"; Rec."No. of days")
                 {
                     ApplicationArea = Basic;
-                    ToolTip = 'Specifies the value of the No. of days field.';
+                    Caption = 'No. of Nights';
+                    Editable = false;
+                    ToolTip = 'Specifies the number of nights (Return Date - Travel Date).';
                     //  Numeric = true;
                 }
                 field("End Date"; Rec."End Date")
