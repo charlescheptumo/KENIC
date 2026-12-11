@@ -29,6 +29,13 @@ table 79627 "Position Benefit"
             Caption = 'Description';
             DataClassification = ToBeClassified;
         }
+        field(5; "Benefit Timeline"; Option)
+        {
+            Caption = 'Benefit Timeline';
+            DataClassification = ToBeClassified;
+            OptionCaption = 'Before Probation,After Probation';
+            OptionMembers = "Before Probation","After Probation";
+        }
     }
 
     keys
