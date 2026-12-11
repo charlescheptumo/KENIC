@@ -16,6 +16,7 @@ Page 75028 "Procurement Categories"
                 field("Code"; Rec.Code)
                 {
                     ApplicationArea = Basic;
+                    caption = 'Budget Code';
                     ToolTip = 'Specifies the value of the Code field.';
                 }
                 field(Description; Rec.Description)
@@ -46,11 +47,13 @@ Page 75028 "Procurement Categories"
                 field("Responsibility Center Type"; Rec."Responsibility Center Type")
                 {
                     ApplicationArea = Basic;
+                    visible = false;
                     ToolTip = 'Specifies the value of the Responsibility Center Type field.';
                 }
                 field("Responsibility Center Code"; Rec."Responsibility Center Code")
                 {
                     ApplicationArea = Basic;
+                    visible = false;
                     ToolTip = 'Specifies the value of the Responsibility Center Code field.';
                 }
                 field("Category Type"; Rec."Category Type")

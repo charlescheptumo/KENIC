@@ -5,6 +5,7 @@ Page 75006 "Procurement Law & Regulation"
     ApplicationArea = Basic;
     CardPageID = "Law & Regulation Card";
     PageType = List;
+    Caption = 'Procurement Policy And Procedures';
     SourceTable = "Procurement Law & Regulation";
     UsageCategory = Administration;
 

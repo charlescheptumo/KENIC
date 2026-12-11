@@ -67,6 +67,7 @@ Page 75012 "Procurement Plan Entry"
                 field("Solicitation Type"; Rec."Solicitation Type")
                 {
                     ApplicationArea = Basic;
+                    Caption = 'Procurement Method';
                     ToolTip = 'Specifies the value of the Solicitation Type field.';
                 }
                 field("Procurement Method"; Rec."Procurement Method")
@@ -77,6 +78,7 @@ Page 75012 "Procurement Plan Entry"
                 field("Preference/Reservation Code"; Rec."Preference/Reservation Code")
                 {
                     ApplicationArea = Basic;
+                    Visible = false;
                     ToolTip = 'Specifies the value of the Preference/Reservation Code field.';
                 }
                 field("Funding Source ID"; Rec."Funding Source ID")
@@ -97,6 +99,7 @@ Page 75012 "Procurement Plan Entry"
                 field("Invitation Notice Type"; Rec."Invitation Notice Type")
                 {
                     ApplicationArea = Basic;
+                    Visible = false;
                     ToolTip = 'Specifies the value of the Invitation Notice Type field.';
                 }
                 field("Planning Date"; Rec."Planning Date")
@@ -155,7 +158,7 @@ Page 75012 "Procurement Plan Entry"
                     ApplicationArea = Basic;
                     ToolTip = 'Specifies the value of the Estimated Cost of Project field.';
                 }
-                field("Accumulated Total Budget";Rec."Accumulated Total Budget")
+                field("Accumulated Total Budget"; Rec."Accumulated Total Budget")
                 {
                     ApplicationArea = Basic;
                     ToolTip = 'Specifies the value of the Accumulated Total Budget field.';
@@ -165,42 +168,42 @@ Page 75012 "Procurement Plan Entry"
                 {
                     ToolTip = 'Specifies the value of the Available Procurement Budget field.';
                 }
-                field("Q1 Quantity";Rec."Q1 Quantity")
+                field("Q1 Quantity"; Rec."Q1 Quantity")
                 {
                     ApplicationArea = Basic;
                     ToolTip = 'Specifies the value of the Q1 Quantity field.';
                 }
-                field("Q1 Amount";Rec."Q1 Amount")
+                field("Q1 Amount"; Rec."Q1 Amount")
                 {
                     ApplicationArea = Basic;
                     ToolTip = 'Specifies the value of the Q1 Amount field.';
                 }
-                field("Q2 Quantity";Rec."Q2 Quantity")
+                field("Q2 Quantity"; Rec."Q2 Quantity")
                 {
                     ApplicationArea = Basic;
                     ToolTip = 'Specifies the value of the Q2 Quantity field.';
                 }
-                field("Q2 Amount";Rec."Q2 Amount")
+                field("Q2 Amount"; Rec."Q2 Amount")
                 {
                     ApplicationArea = Basic;
                     ToolTip = 'Specifies the value of the Q2 Amount field.';
                 }
-                field("Q3 Quantity";Rec."Q3 Quantity")
+                field("Q3 Quantity"; Rec."Q3 Quantity")
                 {
                     ApplicationArea = Basic;
                     ToolTip = 'Specifies the value of the Q3 Quantity field.';
                 }
-                field("Q3 Amount";Rec."Q3 Amount")
+                field("Q3 Amount"; Rec."Q3 Amount")
                 {
                     ApplicationArea = Basic;
                     ToolTip = 'Specifies the value of the Q3 Amount field.';
                 }
-                field("Q4 Quantity";Rec."Q4 Quantity")
+                field("Q4 Quantity"; Rec."Q4 Quantity")
                 {
                     ApplicationArea = Basic;
                     ToolTip = 'Specifies the value of the Q4 Quantity field.';
                 }
-                field("Q4 Amount";Rec."Q4 Amount")
+                field("Q4 Amount"; Rec."Q4 Amount")
                 {
                     ApplicationArea = Basic;
                     ToolTip = 'Specifies the value of the Q4 Amount field.';
@@ -234,6 +237,7 @@ Page 75012 "Procurement Plan Entry"
                 field(Directorate; Rec.Directorate)
                 {
                     ApplicationArea = Basic;
+                    visible = false;
                     ToolTip = 'Specifies the value of the Directorate field.';
                 }
                 field(Department; Rec.Department)
@@ -246,6 +250,7 @@ Page 75012 "Procurement Plan Entry"
                 field(County; Rec.County)
                 {
                     ApplicationArea = Basic;
+                    visible = false;
                     ToolTip = 'Specifies the value of the County field.';
                 }
                 // field("Road No."; Rec."Road No.")
@@ -279,11 +284,13 @@ Page 75012 "Procurement Plan Entry"
                 field("Total PRN Commitments"; Rec."Total PRN Commitments")
                 {
                     ApplicationArea = Basic;
+                    visible = false;
                     ToolTip = 'Specifies the value of the Total PRN Commitments field.';
                 }
                 field("Total PO Commitments"; Rec."Total PO Commitments")
                 {
                     ApplicationArea = Basic;
+                    visible = false;
                     ToolTip = 'Specifies the value of the Total PO Commitments field.';
                 }
                 field("Dimension Set ID"; Rec."Dimension Set ID")
@@ -374,6 +381,7 @@ Page 75012 "Procurement Plan Entry"
                     ApplicationArea = Basic;
                     Caption = ' KICD Budget Code';
                     ToolTip = 'Specifies the value of the  KICD Budget Code field.';
+                    Visible = false;
                 }
                 field("Project Type"; Rec."Project Type")
                 {
@@ -652,15 +660,15 @@ Page 75012 "Procurement Plan Entry"
         end;
 
         Rec."Available Procurement Budget" := Rec."Line Budget Cost" - (rec."Total Contract Commitments" + Rec."Total Actual Costs");
-        
+
     end;
 
     var
         ChangeExchangeRate: Page "Change Exchange Rate";
         ProcurementPlanNo: Code[20];
-       // [InDataSet]
+        // [InDataSet]
         ProcurementPlanNoVisible: Boolean;
-       // [InDataSet]
+        // [InDataSet]
         ProcurementPlanLineNoVisible: Boolean;
         gl: Record "G/L Budget Entry";
         GLSelect: Page "Select Procurement Line1";

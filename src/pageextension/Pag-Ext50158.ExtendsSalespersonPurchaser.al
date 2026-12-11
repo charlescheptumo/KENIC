@@ -1,0 +1,24 @@
+pageextension 50158 "Extends Salesperson/Purchaser " extends "Salesperson/Purchaser Card"
+{
+    Caption = 'Procurement Team Member Card';
+    layout
+    {
+        modify("Commission %")
+        {
+            Visible = false;
+        }
+        Modify("Job Title")
+        {
+            Visible = false;
+        }
+        modify("Global Dimension 1 Code")
+        {
+            Visible = false;
+        }
+        modify("Global Dimension 2 Code")
+        {
+            Visible = false;
+        }
+
+    }
+}

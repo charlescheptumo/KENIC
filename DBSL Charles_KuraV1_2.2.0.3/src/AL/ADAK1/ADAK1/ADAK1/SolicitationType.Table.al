@@ -11,8 +11,8 @@ Table 70094 "Solicitation Type"
         field(2; "Default Procurement Method"; Option)
         {
             DataClassification = ToBeClassified;
-            OptionCaption = ',Open Tender,RFQ,RFP,Two-Stage Tender,Design Competition Tender,Restricted Tender,Direct Procurement,Low Value Procurement,Force Account,Framework Agreement,Reverse Auction';
-            OptionMembers = ,"Open Tender",RFQ,RFP,"Two-Stage Tender","Design Competition Tender","Restricted Tender","Direct Procurement","Low Value Procurement","Force Account","Framework Agreement","Reverse Auction";
+            OptionCaption = ',Open Bid,RFQ,RFP,Two-Stage Tender,Design Competition Tender,Restricted Tender,Direct Procurement,Small Value Procurement,Force Account,Framework Agreement,Reverse Auction, Swiss Challenge';
+            OptionMembers = ,"Open Bid",RFQ,RFP,"Two-Stage Tender","Design Competition Tender","Restricted Tender","Direct Procurement","Small Value Procurement","Force Account","Framework Agreement","Reverse Auction"," Swiss Challenge";
         }
         field(3; Description; Text[50])
         {

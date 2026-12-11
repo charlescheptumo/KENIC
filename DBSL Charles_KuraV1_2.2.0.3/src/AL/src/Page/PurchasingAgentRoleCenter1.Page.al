@@ -365,7 +365,7 @@ Page 70119 "Purchasing Agent Role Center1"
         }
         area(sections)
         {
-            group("Procurement Set-ups")
+            group("Procurement Set-Ups")
             {
                 action("Procurement Setup")
                 {
@@ -376,6 +376,7 @@ Page 70119 "Purchasing Agent Role Center1"
                 action("Procurement Officers")
                 {
                     ApplicationArea = Basic;
+                    caption = 'Procurement Team Members';
                     RunObject = Page "Salespersons/Purchasers";
                     ToolTip = 'Executes the Procurement Officers action.';
                 }
@@ -394,12 +395,14 @@ Page 70119 "Purchasing Agent Role Center1"
                 action("Solicitation Type")
                 {
                     ApplicationArea = Basic;
+                    Caption = 'Procurement Methods';
                     RunObject = Page "Solicitation Type";
                     ToolTip = 'Executes the Solicitation Type action.';
                 }
                 action("Procurement Laws & Regulation")
                 {
                     ApplicationArea = Basic;
+                    caption = 'Procurement Policies and Procedures';
                     RunObject = Page "Procurement Law & Regulation";
                     ToolTip = 'Executes the Procurement Laws & Regulation action.';
                 }
