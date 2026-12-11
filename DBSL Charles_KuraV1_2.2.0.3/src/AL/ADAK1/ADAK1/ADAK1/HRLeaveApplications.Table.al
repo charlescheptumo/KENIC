@@ -6,7 +6,7 @@ Table 69205 "HR Leave Applications"
 
     fields
     {
-        field(1; "Application Code"; Code[20])
+        field(1; "Application Code"; Code[60])
         {
 
             trigger OnValidate()
