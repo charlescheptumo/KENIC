@@ -107,6 +107,7 @@ Page 69207 "Leave Applications Card"
                 field("Annual Leave Type"; Rec."Annual Leave Type")
                 {
                     ApplicationArea = Basic;
+                    Visible = false; // only Annual leave is used
                     ToolTip = 'Specifies the value of the Annual Leave Type field.';
                 }
                 field("Days Applied"; Rec."Days Applied")
