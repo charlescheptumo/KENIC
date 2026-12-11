@@ -170,7 +170,7 @@ Page 69207 "Leave Applications Card"
 
                     trigger OnValidate()
                     begin
-                        IsTimeBased := Rec."Time Based Days" <> 0;
+                        ShowReturnTime := (Rec."Return Time" <> 0T) and (Rec."Return Date" = Rec."Start Date");
                         CurrPage.Update();
                     end;
                 }
@@ -182,7 +182,7 @@ Page 69207 "Leave Applications Card"
 
                     trigger OnValidate()
                     begin
-                        IsTimeBased := Rec."Time Based Days" <> 0;
+                        ShowReturnTime := (Rec."Return Time" <> 0T) and (Rec."Return Date" = Rec."Start Date");
                         CurrPage.Update();
                     end;
                 }
@@ -210,7 +210,7 @@ Page 69207 "Leave Applications Card"
                 field("Return Time"; Rec."Return Time")
                 {
                     ApplicationArea = Basic;
-                    Visible = IsTimeBased;
+                    Visible = ShowReturnTime; // only when back the same day
                     ToolTip = 'Specifies the time the employee is back, for part-day leave.';
                 }
 
@@ -756,7 +756,7 @@ Page 69207 "Leave Applications Card"
     trigger OnAfterGetCurrRecord()
     begin
         SetControlAppearance();
-        IsTimeBased := Rec."Time Based Days" <> 0;
+        ShowReturnTime := (Rec."Return Time" <> 0T) and (Rec."Return Date" = Rec."Start Date");
     end;
 
     trigger OnNewRecord(BelowxRec: Boolean)
@@ -778,6 +778,7 @@ Page 69207 "Leave Applications Card"
 
         Updatecontrols;
         SetControlAppearance();
+        ShowReturnTime := (Rec."Return Time" <> 0T) and (Rec."Return Date" = Rec."Start Date");
     end;
 
     trigger OnInit()
@@ -815,7 +816,7 @@ Page 69207 "Leave Applications Card"
     var
         //ApprovalsMgmt: Codeunit "Approvals Mgmt.";
         OpenApprovalEntriesExist: Boolean;
-        IsTimeBased: Boolean;
+        ShowReturnTime: Boolean;
         HREmp: Record Employee;
 
         EmpJobDesc: Text[50];
