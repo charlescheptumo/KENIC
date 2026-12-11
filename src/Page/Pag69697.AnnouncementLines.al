@@ -75,6 +75,7 @@ Page 69697 "Announcement Lines"
                 {
                     ApplicationArea = Basic;
                     ToolTip = 'Specifies the value of the Line Budget Cost (LCY) field.';
+                    Visible = false;
                 }
             }
         }
