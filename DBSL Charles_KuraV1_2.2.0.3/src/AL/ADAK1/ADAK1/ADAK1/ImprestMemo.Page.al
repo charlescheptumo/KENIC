@@ -29,6 +29,7 @@ Page 57033 "Imprest Memo"
                     ApplicationArea = Basic;
                     Editable = not OpenApprovalEntriesExist;
                     ToolTip = 'Specifies the value of the Date field.';
+                    Caption = 'Travel Date';
                 }
                 field(Project; Rec.Project)
                 {
@@ -50,6 +51,7 @@ Page 57033 "Imprest Memo"
                     ApplicationArea = Basic;
                     Editable = not OpenApprovalEntriesExist;
                     ToolTip = 'Specifies the value of the Subject field.';
+                    Caption = 'Name of Conference/Meeting';
                 }
                 field(Objective; ObjText)
                 {
@@ -59,6 +61,7 @@ Page 57033 "Imprest Memo"
                     MultiLine = true;
                     ShowMandatory = true;
                     ToolTip = 'Specifies the value of the ObjText field.';
+                    Caption = 'Purpose';
 
                     trigger OnValidate()
                     begin

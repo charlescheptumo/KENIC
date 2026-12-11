@@ -2084,7 +2084,11 @@ Table 57000 "payments"
             DataClassification = CustomerContent;
             Editable = false;
         }
-
+        field(70219; "Fuel Type"; text[20])
+        {
+            // On a Staff Claim: the mileage form it was created from.
+            TableRelation = "Fuel Type";
+        }
 
     }
 

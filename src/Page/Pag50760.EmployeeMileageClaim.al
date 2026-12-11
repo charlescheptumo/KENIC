@@ -80,6 +80,12 @@ page 50760 "Employee Mileage Claim"
                     Editable = IsOpen;
                     ShowMandatory = true;
                 }
+                field("Fuel Type"; Rec."Fuel Type")
+                {
+                    ApplicationArea = Basic;
+                    Editable = IsOpen;
+                    ShowMandatory = true;
+                }
                 field("Vehicle Engine CC"; Rec."Vehicle Engine CC")
                 {
                     ApplicationArea = Basic;
