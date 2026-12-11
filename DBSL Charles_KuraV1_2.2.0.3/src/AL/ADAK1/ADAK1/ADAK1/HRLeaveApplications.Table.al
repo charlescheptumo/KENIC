@@ -255,6 +255,10 @@ Table 69205 "HR Leave Applications"
                 */
 
 
+                // Part-day leave ending before 4:00 PM closing: back the same day
+                if ("Time Based Days" <> 0) and ("End Time" <> 0T) and ("End Time" < 160000T) then
+                    "Return Date" := "Start Date";
+
                 //Check Leave Planner
                 LeavePlanDetailedLines.Reset();
                 LeavePlanDetailedLines.SetRange("Employee No.", "Employee No");
