@@ -2084,6 +2084,17 @@ Table 57000 "payments"
             DataClassification = CustomerContent;
             Editable = false;
         }
+        field(70219; "Mileage through Payroll"; Boolean)
+        {
+            // Paid as a payroll earning (Per Diem Setup "Mileage Earning") instead of a Staff Claim.
+            Caption = 'Mileage through Payroll';
+            DataClassification = CustomerContent;
+
+            trigger OnValidate()
+            begin
+                TestField(Status, Status::Open);
+            end;
+        }
 
 
     }

@@ -40,6 +40,17 @@ codeunit 50760 "Mileage Claim Mgt."
             exit;
         if Rec."Staff Claim No." <> '' then
             exit;
+        if Rec."Mileage through Payroll" then begin
+            // Paid by the Payroll Run as an earning, so no Staff Claim
+            if Rec."Mileage Rate" = 0 then
+                Error(RateMissingErr, Rec."No.");
+            Rec.CalcFields("Total Amount");
+            if Rec."Total Amount" <= 0 then
+                Error(NothingToPayErr, Rec."No.");
+            NotifyEmployee(Rec);
+            Rec.Status := Rec.Status::Closed;
+            exit;
+        end;
         CreateStaffClaim(Rec);
         NotifyEmployee(Rec);
         // The Staff Claim is what gets paid; closing the form keeps it out of Approved Staff Claims.
@@ -108,6 +119,7 @@ codeunit 50760 "Mileage Claim Mgt."
         Email: Codeunit Email;
         ToAddress: Text;
         Body: Text;
+        PaymentTxt: Text;
     begin
         // Email to the employee; the approval still goes through if there is no address.
         if not Employee.Get(MileageClaim."Account No.") then
@@ -119,13 +131,16 @@ codeunit 50760 "Mileage Claim Mgt."
             exit;
 
         MileageClaim.CalcFields("Total Amount");
+        PaymentTxt := 'Staff Claim <b>' + MileageClaim."Staff Claim No." + '</b> has been created for payment.<br><br>';
+        if MileageClaim."Mileage through Payroll" then
+            PaymentTxt := 'It will be paid through payroll.<br><br>';
         Body := 'Dear ' + MileageClaim."Account Name" + ',<br><br>' +
                 'Your Employee Mileage Reimbursement Form <b>' + MileageClaim."No." + '</b>' +
                 ' for the period ' + Format(MileageClaim."Mileage Period From") + ' to ' + Format(MileageClaim."Mileage Period To") +
                 ' has been approved.<br><br>' +
                 'Approved amount: <b>KES ' + Format(MileageClaim."Total Amount", 0, '<Precision,2:2><Standard Format,0>') + '</b>' +
                 ' (Mileage Rate KES ' + Format(MileageClaim."Mileage Rate", 0, '<Precision,2:2><Standard Format,0>') + ' per km).<br>' +
-                'Staff Claim <b>' + MileageClaim."Staff Claim No." + '</b> has been created for payment.<br><br>' +
+                PaymentTxt +
                 'Regards,<br>' + CompanyName();
         EmailMessage.Create(ToAddress, StrSubstNo(EmailSubjectTxt, MileageClaim."No."), Body, true);
         // Was: always Email.Enqueue, which schedules a background task. Users whose licence or

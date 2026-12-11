@@ -89,6 +89,11 @@ table 50650 "Per Diem Setup"
             MinValue = 0;
             MaxValue = 100;
         }
+        field(15; "Mileage Earning"; Code[20])
+        {
+            Caption = 'Staff Mileage Earning';
+            TableRelation = EarningsX;
+        }
     }
 
     keys

@@ -50,6 +50,11 @@ page 50650 "Per Diem Setup"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the deduction code used to recover per diems already paid by the bank before the pay date (for example PD-REC).';
                 }
+                field("Mileage Earning"; Rec."Mileage Earning")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Earning used to pay mileage claims marked Mileage through Payroll.';
+                }
             }
             group(Board)
             {

@@ -25,6 +25,7 @@ Report 69004 "Payroll Run"
                 CompRec.TestField(CompRec."Tax Relief Code");
                 Employee.CalcFields(Employee.Branch, Employee.Paypoint, Employee."Staffing Group", Employee.Department, Insurance, IsInsuarence);
                 PerDiemMgt.ProcessEmployeePerDiems(Employee."No.", Month);
+                PerDiemMgt.ProcessEmployeeMileage(Employee."No.", Month);
 
                 Deductions.Reset;
                 Deductions.SetRange(Deductions.Code, CompRec."NSSF Tier II Code");
