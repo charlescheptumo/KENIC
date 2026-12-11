@@ -255,9 +255,14 @@ Table 69205 "HR Leave Applications"
                 */
 
 
-                // Part-day leave ending before 5:00 PM closing: back the same day
-                if ("Time Based Days" <> 0) and ("End Time" <> 0T) and ("End Time" < 170000T) then
-                    "Return Date" := "Start Date";
+                // Part-day leave: back the same day at End Time if before 5:00 PM closing, else next working day at 8:00 AM
+                "Return Time" := 0T;
+                if ("Time Based Days" <> 0) and ("End Time" <> 0T) then
+                    if "End Time" < 170000T then begin
+                        "Return Date" := "Start Date";
+                        "Return Time" := "End Time";
+                    end else
+                        "Return Time" := 080000T;
 
                 //Check Leave Planner
                 LeavePlanDetailedLines.Reset();
@@ -705,6 +710,11 @@ Editable=true;
             DecimalPlaces = 0 : 2;
             Editable = false;
         }
+        field(70044; "Return Time"; Time)
+        {
+            Caption = 'Return Time';
+            Editable = false;
+        }
 
     }
 
@@ -973,6 +983,7 @@ Editable=true;
                 Validate("Days Applied", 0);
             "Leave Hours" := 0;
             "Time Based Days" := 0;
+            "Return Time" := 0T;
             exit;
         end;
         TestField("Start Date");

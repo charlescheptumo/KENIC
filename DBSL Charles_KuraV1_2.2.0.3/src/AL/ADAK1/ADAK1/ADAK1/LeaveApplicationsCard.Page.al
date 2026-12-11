@@ -167,12 +167,24 @@ Page 69207 "Leave Applications Card"
                     ApplicationArea = Basic;
                     Editable = "Start DateEditable";
                     ToolTip = 'For part of a day only. Fill Start Time and End Time; days are worked out from the hours.';
+
+                    trigger OnValidate()
+                    begin
+                        IsTimeBased := Rec."Time Based Days" <> 0;
+                        CurrPage.Update();
+                    end;
                 }
                 field("End Time"; Rec."End Time")
                 {
                     ApplicationArea = Basic;
                     Editable = "Start DateEditable";
                     ToolTip = 'For part of a day only. Fill Start Time and End Time; days are worked out from the hours.';
+
+                    trigger OnValidate()
+                    begin
+                        IsTimeBased := Rec."Time Based Days" <> 0;
+                        CurrPage.Update();
+                    end;
                 }
                 field("Leave Hours"; Rec."Leave Hours")
                 {
@@ -194,6 +206,12 @@ Page 69207 "Leave Applications Card"
                     ApplicationArea = Basic;
                     Editable = false;
                     ToolTip = 'Specifies the value of the Return Date field.';
+                }
+                field("Return Time"; Rec."Return Time")
+                {
+                    ApplicationArea = Basic;
+                    Visible = IsTimeBased;
+                    ToolTip = 'Specifies the time the employee is back, for part-day leave.';
                 }
 
                 field(Designation; Rec.Designation)
@@ -738,6 +756,7 @@ Page 69207 "Leave Applications Card"
     trigger OnAfterGetCurrRecord()
     begin
         SetControlAppearance();
+        IsTimeBased := Rec."Time Based Days" <> 0;
     end;
 
     trigger OnNewRecord(BelowxRec: Boolean)
@@ -796,6 +815,7 @@ Page 69207 "Leave Applications Card"
     var
         //ApprovalsMgmt: Codeunit "Approvals Mgmt.";
         OpenApprovalEntriesExist: Boolean;
+        IsTimeBased: Boolean;
         HREmp: Record Employee;
 
         EmpJobDesc: Text[50];
