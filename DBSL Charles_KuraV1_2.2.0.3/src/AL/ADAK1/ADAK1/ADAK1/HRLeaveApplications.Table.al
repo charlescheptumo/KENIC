@@ -740,10 +740,7 @@ Editable=true;
         UserSetup: Record "User Setup";
         HrLeaveApplication: Record "HR Leave Applications";
         HRSetup: Record "Human Resources Setup";
-        UseUserSetup: Boolean;
     begin
-        // TEMP: skip User Setup for logins longer than 50 chars (testing only)
-        UseUserSetup := StrLen(UserId) <= MaxStrLen(UserSetup."User ID");
         /* IF ("Requester ID"<>'KEMRI\ERPPORTAL') THEN BEGIN
              HrLeaveApplication.RESET;
              HrLeaveApplication.SETRANGE(HrLeaveApplication.Posted,FALSE);
@@ -774,8 +771,7 @@ Editable=true;
             rec."Application Code" := NoSeriesMgt.GetNextNo(HRSetup."Leave Application Nos.", WorkDate(), true);
         end;
         //GET APPLICANT DETAILS FROM HR EMPLOYEES TABLE AND COPY THEM TO THE LEAVE APPLICATION TABLE
-        if UseUserSetup then // TEMP
-            UserSetup.Get(UserId);
+        UserSetup.Get(UserId);
         if UserSetup."Portal User" = false then begin
             "User ID" := UserId;
             HREmp.Reset;
@@ -832,7 +828,6 @@ Editable=true;
             // Picture:=HREmp.Image;
 
         end else begin
-            if UseUserSetup then // TEMP
             if UserSetup.Get(UserId) then begin
                 if not UserSetup."Portal User" then begin
                     Error('User id' + ' ' + '[' + UserId + ']' + ' has not been assigned to any employee. Please consult the HR officer for assistance')
@@ -841,7 +836,6 @@ Editable=true;
         end;
         //GET LEAVE APPROVER DETAILS FROM USER SETUP TABLE COPY THEM TO THE LEAVE APPLICATION TABLE
         UserSetup.Reset;
-        if UseUserSetup then // TEMP
         if UserSetup.Get(UserId) then begin
             // if not UserSetup."Portal User" then begin
             //     UserSetup.TestField(UserSetup."Approver ID");
@@ -855,9 +849,6 @@ Editable=true;
         //POPULATE FIELDS
         "Application Date" := Today;
         UserSetup.Reset;
-        if not UseUserSetup then // TEMP
-            "Requester ID" := UserId;
-        if UseUserSetup then // TEMP
         if UserSetup.Get(UserId) then begin
 
             "Requester ID" := UserId;
