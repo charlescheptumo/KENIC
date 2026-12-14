@@ -538,11 +538,21 @@ codeunit 50015 "EssQueries"
         if tbl_hrLeaveApplications.FindSet(true) then begin
 
             data := Format(tbl_hrLeaveApplications."Application Code") + '*' + tbl_hrLeaveApplications."Leave Type" + '*' + format(tbl_hrLeaveApplications."Days Applied") + '*' + format(tbl_hrLeaveApplications."Start Date") + '*' + format(tbl_hrLeaveApplications."Return Date") + '*' + Format(tbl_hrLeaveApplications.Status) + '*' + Format(tbl_hrLeaveApplications.Posted) + '*' + Format(tbl_hrLeaveApplications."Date of Exam") + '*' + Format(tbl_hrLeaveApplications."Details of Examination") + '*' + Format(tbl_hrLeaveApplications."E-mail Address") + '*' + Format(tbl_hrLeaveApplications."Cell Phone Number") + '*' + Format(tbl_hrLeaveApplications."Annual Leave Type") + '*' + Format(tbl_hrLeaveApplications.Reliever);
+            // part-day details for the portal: [13] Start Time, [14] End Time (HH:mm), [15] Leave Hours, [16] Time Based Days, [17] Return Time, [18] End Date
+            data += '*' + LeaveTimeText(tbl_hrLeaveApplications."Start Time") + '*' + LeaveTimeText(tbl_hrLeaveApplications."End Time") + '*' + Format(tbl_hrLeaveApplications."Leave Hours", 0, 9) + '*' + Format(tbl_hrLeaveApplications."Time Based Days", 0, 9) + '*' + LeaveTimeText(tbl_hrLeaveApplications."Return Time") + '*' + Format(tbl_hrLeaveApplications."End Date");
 
         end;
 
         EXIT(data);
 
+    end;
+
+    // HH:mm (24h) for the portal, blank when no time is set
+    local procedure LeaveTimeText(LeaveTime: Time): Text
+    begin
+        if LeaveTime = 0T then
+            exit('');
+        exit(Format(LeaveTime, 0, '<Hours24,2><Filler Character,0>:<Minutes,2>'));
     end;
 
     procedure fnGetLeaveApplicationsDetails1(leaveNo: Code[20]) data: Text

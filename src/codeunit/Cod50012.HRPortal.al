@@ -14407,6 +14407,159 @@ Codeunit 50012 "HRPortal"
         end;
     end;
 
+    // Leave application from the ESS portal (replaces FnCreateLeaveApplication on the portal).
+    // Full days: days > 0 and partDay = false.
+    // Part of a day: partDay = true with startTime and endTime as HH:mm (24h). Hours and days are
+    // worked out by the table (CalcTimeBasedDays: hours / HR Setup "Working Hours", 5:00 PM closing).
+    // Returns success*message*ApplicationCode*ReturnDate*LeaveHours*DaysApplied
+    procedure FnCreateLeaveApplicationV2(leaveNo: Code[20]; employeeNo: Code[20]; leaveType: Code[20]; days: Decimal; startDate: DateTime; partDay: Boolean; startTime: Text; endTime: Text; reliever: Code[20]; phone: Text; email: Text; examDetails: Text; examDate: DateTime; userId: Text) status: Text
+    var
+        LeaveApp: Record "HR Leave Applications";
+        StartT: Time;
+        EndT: Time;
+        IsNew: Boolean;
+    begin
+        if partDay then begin
+            if not Evaluate(StartT, startTime) then
+                exit('danger*Please enter a valid start time');
+            if not Evaluate(EndT, endTime) then
+                exit('danger*Please enter a valid end time');
+            if (StartT = 0T) or (EndT = 0T) then
+                exit('danger*Please enter both the start time and the end time');
+            if EndT <= StartT then
+                exit('danger*End time must be later than start time');
+        end else
+            if days <= 0 then
+                exit('danger*Please provide a valid number of days applied');
+
+        if leaveNo = '' then begin
+            LeaveApp.Reset();
+            LeaveApp.SetRange(Status, LeaveApp.Status::Open);
+            LeaveApp.SetRange("Employee No", employeeNo);
+            if LeaveApp.FindFirst() then
+                exit('danger*You already have an open leave application number ' + LeaveApp."Application Code" + '. Kindly use it.');
+            LeaveApp.Init();
+            LeaveApp."Employee No" := employeeNo;
+            LeaveApp.Validate("Employee No");
+            IsNew := true;
+        end else begin
+            LeaveApp.Reset();
+            LeaveApp.SetRange("Application Code", leaveNo);
+            LeaveApp.SetRange("Employee No", employeeNo);
+            if not LeaveApp.FindFirst() then
+                exit('danger*Leave application ' + leaveNo + ' was not found');
+            LeaveApp."Employee No" := employeeNo;
+            LeaveApp.Validate("Employee No");
+        end;
+
+        LeaveApp."Leave Type" := leaveType;
+        LeaveApp."Annual Leave Type" := LeaveApp."Annual Leave Type"::" ";
+
+        // clear any earlier part-day details before working out the new ones
+        LeaveApp."Start Time" := 0T;
+        LeaveApp."End Time" := 0T;
+        LeaveApp."Leave Hours" := 0;
+        LeaveApp."Time Based Days" := 0;
+        LeaveApp."Return Time" := 0T;
+
+        LeaveApp."Start Date" := DT2Date(startDate);
+        if partDay then begin
+            LeaveApp."Days Applied" := 0;
+            LeaveApp."Start Time" := StartT;
+            LeaveApp.Validate("End Time", EndT); // sets Leave Hours, Days Applied, Return Date and Return Time
+        end else begin
+            LeaveApp."Days Applied" := days;
+            LeaveApp.Validate("Start Date");
+        end;
+
+        LeaveApp.Reliever := reliever;
+        LeaveApp.Validate(Reliever);
+        LeaveApp."Cell Phone Number" := phone;
+        LeaveApp."E-mail Address" := email;
+        LeaveApp."Date of Exam" := DT2Date(examDate);
+        LeaveApp."Details of Examination" := examDetails;
+
+        if IsNew then begin
+            if not LeaveApp.Insert(true) then
+                exit('danger*The leave application was unsuccessful. Kindly try again later');
+        end else
+            if not LeaveApp.Modify(true) then
+                exit('danger*The leave application was unsuccessful. Kindly try again later');
+
+        status := 'success*The leave application was successful*' + LeaveApp."Application Code" + '*' + Format(LeaveApp."Return Date") + '*' + Format(LeaveApp."Leave Hours", 0, 9) + '*' + Format(LeaveApp."Days Applied", 0, 9);
+    end;
+
+    // Public holidays (Base Calendar Changes that are not weekly recurring) between the leave start date
+    // and the day before the return date.
+    // Returns: <1 if the leave type counts holidays as leave days, else 0>::::dd/MM/yyyy|Weekday|Description::::...
+    procedure FnGetLeaveHolidays(leaveNo: Code[20]) data: Text
+    var
+        LeaveApp: Record "HR Leave Applications";
+        LeaveTypeRec: Record "HR Leave Types";
+        HRSetupRec: Record "Human Resources Setup";
+        BaseCalChange: Record "Base Calendar Change";
+        FromDate: Date;
+        ToDate: Date;
+        CheckDate: Date;
+        IsHoliday: Boolean;
+        HolidayName: Text;
+        Counted: Text;
+    begin
+        data := '';
+        if not LeaveApp.Get(leaveNo) then
+            exit(data);
+        if LeaveApp."Start Date" = 0D then
+            exit(data);
+        if not HRSetupRec.Get() then
+            exit(data);
+        if HRSetupRec."Base Calender Code" = '' then
+            exit(data);
+
+        FromDate := LeaveApp."Start Date";
+        if LeaveApp."Return Date" > FromDate then
+            ToDate := LeaveApp."Return Date" - 1
+        else
+            if LeaveApp."End Date" >= FromDate then
+                ToDate := LeaveApp."End Date"
+            else
+                ToDate := FromDate;
+
+        Counted := '0';
+        if LeaveTypeRec.Get(LeaveApp."Leave Type") then
+            if LeaveTypeRec."Inclusive of Holidays" then
+                Counted := '1';
+        data := Counted;
+
+        CheckDate := FromDate;
+        while CheckDate <= ToDate do begin
+            IsHoliday := false;
+            HolidayName := '';
+            BaseCalChange.Reset();
+            BaseCalChange.SetRange("Base Calendar Code", HRSetupRec."Base Calender Code");
+            BaseCalChange.SetRange(Nonworking, true);
+            if BaseCalChange.FindSet() then
+                repeat
+                    case BaseCalChange."Recurring System" of
+                        BaseCalChange."Recurring System"::" ":
+                            if BaseCalChange.Date = CheckDate then
+                                IsHoliday := true;
+                        BaseCalChange."Recurring System"::"Annual Recurring":
+                            if (Date2DMY(BaseCalChange.Date, 1) = Date2DMY(CheckDate, 1)) and
+                               (Date2DMY(BaseCalChange.Date, 2) = Date2DMY(CheckDate, 2)) then
+                                IsHoliday := true;
+                    end;
+                    if IsHoliday and (HolidayName = '') then
+                        HolidayName := BaseCalChange.Description;
+                until (BaseCalChange.Next() = 0) or IsHoliday;
+            if IsHoliday then begin
+                if HolidayName = '' then
+                    HolidayName := 'Public holiday';
+                data += '::::' + Format(CheckDate, 0, '<Day,2>/<Month,2>/<Year4>') + '|' + Format(CheckDate, 0, '<Weekday Text>') + '|' + HolidayName;
+            end;
+            CheckDate := CheckDate + 1;
+        end;
+    end;
+
     procedure createLeaveRecallHeader(employeeNo: Code[20]; applicationNo: Code[20]) status: Text
     var
         LeaveRecall: Record "Leave Recall";
