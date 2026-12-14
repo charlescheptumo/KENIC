@@ -2084,7 +2084,12 @@ Table 57000 "payments"
             DataClassification = CustomerContent;
             Editable = false;
         }
-
+        field(70219; "Fuel Type"; Text[20])
+        {
+            Caption = 'Fuel Type';
+            DataClassification = CustomerContent;
+            TableRelation = "Fuel Type";
+        }
 
     }
 
