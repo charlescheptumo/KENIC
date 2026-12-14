@@ -515,6 +515,12 @@ Table 80060 "PC Objective"
                                                   "Theme ID" = field("Theme ID"),
                                                   "Objective ID" = field("Objective ID"));
         }
+        field(82; Timeline; Option)
+        {
+            Caption = 'Timeline';
+            OptionCaption = 'Q1,Q2,Q3,Q4';
+            OptionMembers = Q1,Q2,Q3,Q4;
+        }
     }
 
     keys
@@ -574,6 +580,10 @@ Table 80060 "PC Objective"
             "Theme ID" := StratInit."Theme ID";
             "Objective ID" := StratInit."Objective ID";
             "Strategy ID" := StratInit."Strategy ID";
+            // Timeline and Perspective (strategic theme) come from the Strategic Plan activity
+            Timeline := StratInit.Timeline;
+            if StratInit."Theme ID" <> '' then
+                "Framework Perspective" := StratInit."Theme ID";
         end;
     end;
 

@@ -191,6 +191,8 @@ Page 80417 "Functional AWP Card"
                                 WPLines."Desired Perfomance Direction" := StrategicInt."Desired Perfomance Direction";
                                 WPLines."Strategy Framework" := StrategicInt."Strategy Framework";
                                 WPLines."Framework Perspective" := StrategicInt."Framework Perspective";
+                                WPLines.Timeline := StrategicInt.Timeline;
+                                WPLines."Theme ID" := StrategicInt."Theme ID";
                                 WPLines."Source Of Fund" := StrategicInt."Source Of Fund";
                                 WPLines.Outcome := StrategicInt.Outcomes;
                                 WPlanLines."Objective ID" := StrategicInt."Objective ID";
@@ -287,6 +289,8 @@ Page 80417 "Functional AWP Card"
                                 WPLines."Desired Perfomance Direction" := StrategicInt."Desired Perfomance Direction";
                                 WPLines."Strategy Framework" := StrategicInt."Strategy Framework";
                                 WPLines."Framework Perspective" := StrategicInt."Framework Perspective";
+                                WPLines.Timeline := StrategicInt.Timeline;
+                                WPLines."Theme ID" := StrategicInt."Theme ID";
                                 WPLines."Source Of Fund" := StrategicInt."Source Of Fund";
                             end;
                             WPLines."Year Reporting Code" := Rec."Year Reporting Code";

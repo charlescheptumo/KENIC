@@ -23,6 +23,11 @@ Page 80030 "Strategic Initiatives"
                     Caption = 'Key Result Area';
                     ToolTip = 'Specifies the value of the Key Result Area field.';
                 }
+                field("Theme Description"; Rec."Theme Description")
+                {
+                    ApplicationArea = Basic;
+                    ToolTip = 'Specifies the description of the theme.';
+                }
                 field("Goal ID"; Rec."Goal ID")
                 {
                     ApplicationArea = Basic;

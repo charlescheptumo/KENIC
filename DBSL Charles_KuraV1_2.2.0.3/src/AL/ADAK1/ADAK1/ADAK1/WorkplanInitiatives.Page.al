@@ -30,6 +30,11 @@ Page 80054 "Workplan Initiatives"
                     ToolTip = 'Specifies the value of Activity Description';
                     Visible = false;
                 }
+                field(Timeline; Rec.Timeline)
+                {
+                    ApplicationArea = Basic;
+                    ToolTip = 'Specifies the quarter, from the Strategic Plan activity.';
+                }
                 field("Primary Directorate"; Rec."Primary Directorate")
                 {
                     ApplicationArea = Basic;
@@ -179,8 +184,8 @@ Page 80054 "Workplan Initiatives"
                 field("Framework Perspective"; Rec."Framework Perspective")
                 {
                     ApplicationArea = Basic;
-                    ToolTip = 'Specifies the value of the Framework Perspective field.';
-                    Visible = false;
+                    Caption = 'Perspective';
+                    ToolTip = 'Specifies the perspective (strategic theme), from the Strategic Plan activity.';
                 }
                 field("Individual Achieved Targets"; Rec."Individual Achieved Targets")
                 {

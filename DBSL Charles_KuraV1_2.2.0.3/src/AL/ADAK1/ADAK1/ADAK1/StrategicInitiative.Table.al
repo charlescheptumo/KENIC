@@ -226,6 +226,14 @@ Table 80015 "Strategic Initiative"
             OptionCaption = 'Q1,Q2,Q3,Q4';
             OptionMembers = Q1,Q2,Q3,Q4;
         }
+        field(32; "Theme Description"; Text[255])
+        {
+            Caption = 'Theme Description';
+            FieldClass = FlowField;
+            CalcFormula = lookup("Strategic Theme".Description where("Strategic Plan ID" = field("Strategic Plan ID"),
+                                                                     "Theme ID" = field("Theme ID")));
+            Editable = false;
+        }
 
     }
 

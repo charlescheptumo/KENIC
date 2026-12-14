@@ -54,6 +54,16 @@ Page 80035 "Strategy Workplan Lines"
                     ToolTip = 'Specifies the value of the Framework Perspective field.';
                     visible = false;
                 }
+                field(Timeline; Rec.Timeline)
+                {
+                    ApplicationArea = Basic;
+                    ToolTip = 'Specifies the quarter, from the Strategic Plan activity.';
+                }
+                field("Theme ID"; Rec."Theme ID")
+                {
+                    ApplicationArea = Basic;
+                    ToolTip = 'Specifies the perspective (strategic theme), from the Strategic Plan activity.';
+                }
                 field("Perfomance Indicator"; Rec."Perfomance Indicator")
                 {
                     ApplicationArea = Basic;

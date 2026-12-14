@@ -41,6 +41,11 @@ Page 80408 "Staff Workplan Initiatives"
                     Caption = 'Activity';
                     ToolTip = 'Specifies the activity.';
                 }
+                field(Timeline; Rec.Timeline)
+                {
+                    ApplicationArea = Basic;
+                    ToolTip = 'Specifies the quarter, from the Strategic Plan activity.';
+                }
                 field("Start Date"; Rec."Start Date")
                 {
                     ApplicationArea = Basic;

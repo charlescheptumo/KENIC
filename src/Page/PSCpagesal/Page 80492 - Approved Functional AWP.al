@@ -166,6 +166,8 @@ page 80492 "Approved Functional AWP"
                                 WPLines."Desired Perfomance Direction" := StrategicInt."Desired Perfomance Direction";
                                 WPLines."Strategy Framework" := StrategicInt."Strategy Framework";
                                 WPLines."Framework Perspective" := StrategicInt."Framework Perspective";
+                                WPLines.Timeline := StrategicInt.Timeline;
+                                WPLines."Theme ID" := StrategicInt."Theme ID";
                                 WPLines."Source Of Fund" := StrategicInt."Source Of Fund";
                             END;
                             WPLines."Year Reporting Code" := Rec."Year Reporting Code";
@@ -252,6 +254,8 @@ page 80492 "Approved Functional AWP"
                                 WPLines."Desired Perfomance Direction" := StrategicInt."Desired Perfomance Direction";
                                 WPLines."Strategy Framework" := StrategicInt."Strategy Framework";
                                 WPLines."Framework Perspective" := StrategicInt."Framework Perspective";
+                                WPLines.Timeline := StrategicInt.Timeline;
+                                WPLines."Theme ID" := StrategicInt."Theme ID";
                                 WPLines."Source Of Fund" := StrategicInt."Source Of Fund";
                             END;
                             WPLines."Year Reporting Code" := Rec."Year Reporting Code";

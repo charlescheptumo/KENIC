@@ -263,6 +263,17 @@ Table 80020 "Strategy Workplan Lines"
             DataClassification = ToBeClassified;
         }
 
+        field(66; Timeline; Option)
+        {
+            Caption = 'Timeline';
+            OptionCaption = 'Q1,Q2,Q3,Q4';
+            OptionMembers = Q1,Q2,Q3,Q4;
+        }
+        field(67; "Theme ID"; Code[50])
+        {
+            Caption = 'Perspective';
+            TableRelation = "Strategic Theme"."Theme ID" where("Strategic Plan ID" = field("Strategy Plan ID"));
+        }
     }
 
     keys

@@ -331,6 +331,8 @@ Codeunit 57007 "Strategic Planning"
                 StrategyWorkplanLines1."Desired Perfomance Direction" := StrategyWorkplanLines."Desired Perfomance Direction";
                 StrategyWorkplanLines1."Strategy Framework" := StrategyWorkplanLines."Strategy Framework";
                 StrategyWorkplanLines1."Framework Perspective" := StrategyWorkplanLines."Framework Perspective";
+                StrategyWorkplanLines1.Timeline := StrategyWorkplanLines.Timeline;
+                StrategyWorkplanLines1."Theme ID" := StrategyWorkplanLines."Theme ID";
                 StrategyWorkplanLines1."Key Performance Indicator" := StrategyWorkplanLines."Key Performance Indicator";
                 StrategyWorkplanLines1."Assigned Weight(%)" := StrategyWorkplanLines."Assigned Weight(%)";
                 StrategyWorkplanLines1."Annual Budget" := StrategyWorkplanLines."Annual Budget";

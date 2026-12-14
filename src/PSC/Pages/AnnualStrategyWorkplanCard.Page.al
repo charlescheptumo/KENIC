@@ -186,6 +186,8 @@ Page 99405 "Annual Strategy Workplan Card1"
                                 WPLines."Desired Perfomance Direction" := StrategicInt."Desired Perfomance Direction";
                                 WPLines."Strategy Framework" := StrategicInt."Strategy Framework";
                                 WPLines."Framework Perspective" := StrategicInt."Framework Perspective";
+                                WPLines.Timeline := StrategicInt.Timeline;
+                                WPLines."Theme ID" := StrategicInt."Theme ID";
                                 WPLines."Source Of Fund" := StrategicInt."Source Of Fund";
                             end;
                             WPLines.Insert(true);

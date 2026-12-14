@@ -175,6 +175,8 @@ page 80509 "Corporate Revision Workplan"
                                 WPLines."Desired Perfomance Direction" := StrategicInt."Desired Perfomance Direction";
                                 WPLines."Strategy Framework" := StrategicInt."Strategy Framework";
                                 WPLines."Framework Perspective" := StrategicInt."Framework Perspective";
+                                WPLines.Timeline := StrategicInt.Timeline;
+                                WPLines."Theme ID" := StrategicInt."Theme ID";
                                 WPLines."Source Of Fund" := StrategicInt."Source Of Fund";
                             END;
                             WPLines.INSERT(TRUE);
