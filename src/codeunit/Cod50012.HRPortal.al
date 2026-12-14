@@ -14489,6 +14489,85 @@ Codeunit 50012 "HRPortal"
         status := 'success*The leave application was successful*' + LeaveApp."Application Code" + '*' + Format(LeaveApp."Return Date") + '*' + Format(LeaveApp."Leave Hours", 0, 9) + '*' + Format(LeaveApp."Days Applied", 0, 9);
     end;
 
+    // Full-day leave from the portal: number of days between the start date and the return date
+    // (return date = first day back at work). Counts the same way as "Start Date" on HR Leave Applications:
+    // working days, plus holidays / Saturdays / Sundays when the leave type includes them.
+    // Returns success*Days or danger*message
+    procedure FnCalcLeaveDays(leaveType: Code[20]; startDate: DateTime; returnDate: DateTime) status: Text
+    var
+        HRSetupRec: Record "Human Resources Setup";
+        LeaveTypeRec: Record "HR Leave Types";
+        BaseCalChange: Record "Base Calendar Change";
+        StartD: Date;
+        ReturnD: Date;
+        CheckDate: Date;
+        Days: Decimal;
+    begin
+        StartD := DT2Date(startDate);
+        ReturnD := DT2Date(returnDate);
+        if (StartD = 0D) or (ReturnD = 0D) then
+            exit('danger*Please enter the start date and the return date');
+        if ReturnD <= StartD then
+            exit('danger*The return date must be after the start date');
+        if not LeaveTypeRec.Get(leaveType) then
+            exit('danger*Please select the leave type');
+        if not HRSetupRec.Get() then
+            exit('danger*Human Resources Setup is missing');
+        if HRSetupRec."Base Calender Code" = '' then
+            exit('danger*Base Calender Code must be set in Human Resources Setup');
+        if LeaveDateIsNonWorking(HRSetupRec."Base Calender Code", StartD) then
+            exit('danger*The start date must be a working day');
+
+        CheckDate := StartD;
+        while CheckDate < ReturnD do begin
+            if not LeaveDateIsNonWorking(HRSetupRec."Base Calender Code", CheckDate) then
+                Days += 1;
+            if LeaveTypeRec."Inclusive of Holidays" then begin
+                BaseCalChange.Reset();
+                BaseCalChange.SetRange("Base Calendar Code", HRSetupRec."Base Calender Code");
+                BaseCalChange.SetRange(Date, CheckDate);
+                BaseCalChange.SetRange(Nonworking, true);
+                BaseCalChange.SetRange("Recurring System", BaseCalChange."Recurring System"::"Annual Recurring");
+                if not BaseCalChange.IsEmpty() then
+                    Days += 1;
+            end;
+            if LeaveTypeRec."Inclusive of Saturday" and (Date2DWY(CheckDate, 1) = 6) then
+                Days += 1;
+            if LeaveTypeRec."Inclusive of Sunday" and (Date2DWY(CheckDate, 1) = 7) then
+                Days += 1;
+            CheckDate := CheckDate + 1;
+        end;
+
+        if Days <= 0 then
+            exit('danger*There are no leave days between the start date and the return date');
+        exit('success*' + Format(Days, 0, 9));
+    end;
+
+    // Same rules as CheckDateStatusNew on HR Leave Applications
+    local procedure LeaveDateIsNonWorking(CalendarCode: Code[20]; TargetDate: Date): Boolean
+    var
+        BaseCalChange: Record "Base Calendar Change";
+    begin
+        BaseCalChange.Reset();
+        BaseCalChange.SetRange("Base Calendar Code", CalendarCode);
+        if BaseCalChange.FindSet() then
+            repeat
+                case BaseCalChange."Recurring System" of
+                    BaseCalChange."Recurring System"::" ":
+                        if TargetDate = BaseCalChange.Date then
+                            exit(BaseCalChange.Nonworking);
+                    BaseCalChange."Recurring System"::"Weekly Recurring":
+                        if Date2DWY(TargetDate, 1) = BaseCalChange.Day then
+                            exit(BaseCalChange.Nonworking);
+                    BaseCalChange."Recurring System"::"Annual Recurring":
+                        if (Date2DMY(TargetDate, 2) = Date2DMY(BaseCalChange.Date, 2)) and
+                           (Date2DMY(TargetDate, 1) = Date2DMY(BaseCalChange.Date, 1)) then
+                            exit(BaseCalChange.Nonworking);
+                end;
+            until BaseCalChange.Next() = 0;
+        exit(false);
+    end;
+
     // Public holidays (Base Calendar Changes that are not weekly recurring) between the leave start date
     // and the day before the return date.
     // Returns: <1 if the leave type counts holidays as leave days, else 0>::::dd/MM/yyyy|Weekday|Description::::...

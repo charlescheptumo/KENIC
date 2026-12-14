@@ -740,7 +740,12 @@ Table 57009 "Project Members"
             // "Global Dimension 1 Code" = field("Global Dimension 1 Code"),
 
             trigger OnValidate()
+            var
+                AvailableAmount: Decimal;
             begin
+                // Available = budget - (usage + commitments), the same as on the Imprest Memo and payments.
+                // Was: budget - (usage - commitments) - this line's amount, compared again with this line's
+                // amount, so the amount was counted twice and commitments were added back instead of taken off.
                 TaskRec.Reset;
                 TaskRec.SetRange("Job No.", Job);
                 TaskRec.SetRange("Job Task No.", "Job  Task");
@@ -749,11 +754,12 @@ Table 57009 "Project Members"
                         TaskRec.CalcFields("Schedule (Total Cost)", "Remaining (Total Cost)", "Usage (Total Cost)", Commitments);
                         "Job Task Name" := TaskRec.Description;
                         "Job Task Budget" := TaskRec."Schedule (Total Cost)";
-                        "Job Task Remaining Amount" := TaskRec."Schedule (Total Cost)" - (TaskRec."Usage (Total Cost)" - TaskRec.Commitments) - "Total Entitlement";
+                        AvailableAmount := TaskRec."Schedule (Total Cost)" - (TaskRec."Usage (Total Cost)" + TaskRec.Commitments);
+                        "Job Task Remaining Amount" := AvailableAmount - "Total Entitlement";
                     until TaskRec.Next = 0;
                 end;
-                if ("Total Entitlement" > "Job Task Remaining Amount") then
-                    Error('Applied imprest Memo of Amount (%1) is more than Available Amount (%2)', "Total Entitlement", "Job Task Remaining Amount");
+                if ("Total Entitlement" > AvailableAmount) then
+                    Error('Applied imprest Memo of Amount (%1) is more than Available Amount (%2)', "Total Entitlement", AvailableAmount);
             end;
         }
         field(69025; "Job Name"; Text[250])
