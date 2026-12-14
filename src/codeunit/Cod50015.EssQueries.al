@@ -443,7 +443,9 @@ codeunit 50015 "EssQueries"
         // tbl_imprestMemo.SetRange(Posted, true);
         if tbl_imprestMemo.FindSet(true) Then begin
             repeat
-                data += tbl_imprestMemo."No." + '*' + format(tbl_imprestMemo.Date) + '*' + tbl_imprestMemo.Subject + '*' + format(tbl_imprestMemo."Total Subsistence Allowance") + '*' + Format(tbl_imprestMemo.Status) + '*' + Format(tbl_imprestMemo."Total Subsistence Allowance") + '*' + Format(tbl_imprestMemo."Imprest Naration") + '*' + Format(tbl_imprestMemo."Start Date") + '*' + Format(tbl_imprestMemo."No. of days") + '*' + Format(tbl_imprestMemo.Job) + '*' + Format(tbl_imprestMemo."Job  Task") + '*' + Format(tbl_imprestMemo."Shortcut Dimension 2 Code") + '::::';
+                data += tbl_imprestMemo."No." + '*' + format(tbl_imprestMemo.Date) + '*' + tbl_imprestMemo.Subject + '*' + format(tbl_imprestMemo."Total Subsistence Allowance") + '*' + Format(tbl_imprestMemo.Status) + '*' + Format(tbl_imprestMemo."Total Subsistence Allowance") + '*' + Format(tbl_imprestMemo."Imprest Naration") + '*' + Format(tbl_imprestMemo."Start Date") + '*' + Format(tbl_imprestMemo."No. of days") + '*' + Format(tbl_imprestMemo.Job) + '*' + Format(tbl_imprestMemo."Job  Task") + '*' + Format(tbl_imprestMemo."Shortcut Dimension 2 Code")
+                    // per diem claim request: [12] Country, [13] City, [14] Return Date (dd/MM/yyyy), [15] Accommodation Provided (1/0)
+                    + '*' + tbl_imprestMemo."Country/Region Code" + '*' + tbl_imprestMemo.City + '*' + Format(tbl_imprestMemo."Return Date", 0, '<Day,2>/<Month,2>/<Year4>') + '*' + Format(tbl_imprestMemo."Accommodation Provided", 0, 2) + '::::';
             until tbl_imprestMemo.Next = 0;
         end;
         EXIT(data);
