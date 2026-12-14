@@ -53,6 +53,11 @@ Page 80030 "Strategic Initiatives"
                     ApplicationArea = Basic;
                     ToolTip = 'Specifies the value of the Description field.';
                 }
+                field(Timeline; Rec.Timeline)
+                {
+                    ApplicationArea = Basic;
+                    ToolTip = 'Specifies the value of the Timeline field.';
+                }
                 field("Strategy Framework"; Rec."Strategy Framework")
                 {
                     ApplicationArea = Basic;

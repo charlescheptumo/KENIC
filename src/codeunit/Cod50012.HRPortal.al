@@ -14489,6 +14489,85 @@ Codeunit 50012 "HRPortal"
         status := 'success*The leave application was successful*' + LeaveApp."Application Code" + '*' + Format(LeaveApp."Return Date") + '*' + Format(LeaveApp."Leave Hours", 0, 9) + '*' + Format(LeaveApp."Days Applied", 0, 9);
     end;
 
+    // Full-day leave from the portal: number of days between the start date and the return date
+    // (return date = first day back at work). Counts the same way as "Start Date" on HR Leave Applications:
+    // working days, plus holidays / Saturdays / Sundays when the leave type includes them.
+    // Returns success*Days or danger*message
+    procedure FnCalcLeaveDays(leaveType: Code[20]; startDate: DateTime; returnDate: DateTime) status: Text
+    var
+        HRSetupRec: Record "Human Resources Setup";
+        LeaveTypeRec: Record "HR Leave Types";
+        BaseCalChange: Record "Base Calendar Change";
+        StartD: Date;
+        ReturnD: Date;
+        CheckDate: Date;
+        Days: Decimal;
+    begin
+        StartD := DT2Date(startDate);
+        ReturnD := DT2Date(returnDate);
+        if (StartD = 0D) or (ReturnD = 0D) then
+            exit('danger*Please enter the start date and the return date');
+        if ReturnD <= StartD then
+            exit('danger*The return date must be after the start date');
+        if not LeaveTypeRec.Get(leaveType) then
+            exit('danger*Please select the leave type');
+        if not HRSetupRec.Get() then
+            exit('danger*Human Resources Setup is missing');
+        if HRSetupRec."Base Calender Code" = '' then
+            exit('danger*Base Calender Code must be set in Human Resources Setup');
+        if LeaveDateIsNonWorking(HRSetupRec."Base Calender Code", StartD) then
+            exit('danger*The start date must be a working day');
+
+        CheckDate := StartD;
+        while CheckDate < ReturnD do begin
+            if not LeaveDateIsNonWorking(HRSetupRec."Base Calender Code", CheckDate) then
+                Days += 1;
+            if LeaveTypeRec."Inclusive of Holidays" then begin
+                BaseCalChange.Reset();
+                BaseCalChange.SetRange("Base Calendar Code", HRSetupRec."Base Calender Code");
+                BaseCalChange.SetRange(Date, CheckDate);
+                BaseCalChange.SetRange(Nonworking, true);
+                BaseCalChange.SetRange("Recurring System", BaseCalChange."Recurring System"::"Annual Recurring");
+                if not BaseCalChange.IsEmpty() then
+                    Days += 1;
+            end;
+            if LeaveTypeRec."Inclusive of Saturday" and (Date2DWY(CheckDate, 1) = 6) then
+                Days += 1;
+            if LeaveTypeRec."Inclusive of Sunday" and (Date2DWY(CheckDate, 1) = 7) then
+                Days += 1;
+            CheckDate := CheckDate + 1;
+        end;
+
+        if Days <= 0 then
+            exit('danger*There are no leave days between the start date and the return date');
+        exit('success*' + Format(Days, 0, 9));
+    end;
+
+    // Same rules as CheckDateStatusNew on HR Leave Applications
+    local procedure LeaveDateIsNonWorking(CalendarCode: Code[20]; TargetDate: Date): Boolean
+    var
+        BaseCalChange: Record "Base Calendar Change";
+    begin
+        BaseCalChange.Reset();
+        BaseCalChange.SetRange("Base Calendar Code", CalendarCode);
+        if BaseCalChange.FindSet() then
+            repeat
+                case BaseCalChange."Recurring System" of
+                    BaseCalChange."Recurring System"::" ":
+                        if TargetDate = BaseCalChange.Date then
+                            exit(BaseCalChange.Nonworking);
+                    BaseCalChange."Recurring System"::"Weekly Recurring":
+                        if Date2DWY(TargetDate, 1) = BaseCalChange.Day then
+                            exit(BaseCalChange.Nonworking);
+                    BaseCalChange."Recurring System"::"Annual Recurring":
+                        if (Date2DMY(TargetDate, 2) = Date2DMY(BaseCalChange.Date, 2)) and
+                           (Date2DMY(TargetDate, 1) = Date2DMY(BaseCalChange.Date, 1)) then
+                            exit(BaseCalChange.Nonworking);
+                end;
+            until BaseCalChange.Next() = 0;
+        exit(false);
+    end;
+
     // Public holidays (Base Calendar Changes that are not weekly recurring) between the leave start date
     // and the day before the return date.
     // Returns: <1 if the leave type counts holidays as leave days, else 0>::::dd/MM/yyyy|Weekday|Description::::...
@@ -20594,6 +20673,300 @@ Codeunit 50012 "HRPortal"
     end;
 
 
+
+    // ---------------- Per Diem Claim Request (portal step 1) ----------------
+    // Same as imprestGeneralDetails, with Country and City in place of the destination narration,
+    // Return Date in place of Number of Days (No. of Nights = Return Date - Travel Date) and
+    // Accommodation Provided (per diem on every traveller line becomes 40%).
+    // Returns success*message*MemoNo
+    procedure imprestGeneralDetailsV2(employeeNo: Code[50]; imprestNo: Code[20]; meetingName: Text; purpose: Text; countryCode: Code[10]; city: Text; travelDate: DateTime; returnDate: DateTime; accommodationProvided: Boolean; job: Code[50]; jobTaskNo: Code[50]; fundingSource: Code[100]; costCenter: Code[100]; username: Text) status: Text
+    var
+        PerDiemMemo: Record "Imprest Memo";
+        TravelD: Date;
+        ReturnD: Date;
+        Nights: Decimal;
+        MemoNo: Code[20];
+        Rest: Text;
+    begin
+        TravelD := DT2Date(travelDate);
+        ReturnD := DT2Date(returnDate);
+        if (TravelD = 0D) or (ReturnD = 0D) then
+            exit('danger*Please enter the travel date and the return date');
+        if ReturnD < TravelD then
+            exit('danger*Return date cannot be before the travel date');
+        if countryCode = '' then
+            exit('danger*Please select the country');
+        if city = '' then
+            exit('danger*Please enter the city');
+        Nights := ReturnD - TravelD;
+
+        status := imprestGeneralDetails(employeeNo, imprestNo, meetingName, purpose, '', travelDate, Nights, job, jobTaskNo, '', fundingSource, costCenter, username);
+        if CopyStr(status, 1, 8) <> 'success*' then
+            exit(status);
+
+        MemoNo := imprestNo;
+        if MemoNo = '' then begin
+            Rest := CopyStr(status, 9);
+            MemoNo := CopyStr(CopyStr(Rest, StrPos(Rest, '*') + 1), 1, MaxStrLen(MemoNo));
+        end;
+
+        PerDiemMemo.Reset();
+        PerDiemMemo.SetRange("No.", MemoNo);
+        if not PerDiemMemo.FindFirst() then
+            exit(status);
+        PerDiemMemo.Validate("Country/Region Code", countryCode);
+        PerDiemMemo.Validate(City, CopyStr(city, 1, MaxStrLen(PerDiemMemo.City)));
+        PerDiemMemo.Validate("Return Date", ReturnD);
+        PerDiemMemo.Modify(true);
+        if PerDiemMemo."Accommodation Provided" <> accommodationProvided then begin
+            PerDiemMemo.Validate("Accommodation Provided", accommodationProvided); // recalculates the traveller lines
+            PerDiemMemo.Modify(true);
+        end;
+        exit('success*Your per diem claim request was saved*' + PerDiemMemo."No.");
+    end;
+
+    // Countries for the portal: Code*Name::::
+    procedure fnGetCountries() data: Text
+    var
+        CountryRegion: Record "Country/Region";
+    begin
+        data := '';
+        if CountryRegion.FindSet() then
+            repeat
+                data += CountryRegion.Code + '*' + CountryRegion.Name + '::::';
+            until CountryRegion.Next() = 0;
+    end;
+
+    // ---------------- Employee Mileage Reimbursement (portal) ----------------
+    // The same record the BC page "Employee Mileage Claim" uses: a Staff Claim with "Mileage Claim" = true.
+    // The Mileage Rate is entered by the approver, so trip amounts stay 0 until then.
+
+    // Fuel types for the portal: Code*Description::::
+    procedure fnGetFuelTypes() data: Text
+    var
+        FuelType: Record "Fuel Type";
+    begin
+        data := '';
+        if FuelType.FindSet() then
+            repeat
+                data += FuelType.Code + '*' + FuelType.Description + '::::';
+            until FuelType.Next() = 0;
+    end;
+
+    // Creates (claimNo = '') or updates an open mileage claim. Returns success*message*ClaimNo
+    procedure fnSaveMileageClaim(employeeNo: Code[50]; claimNo: Code[20]; periodFrom: DateTime; periodTo: DateTime; purpose: Text; vehicleModel: Text; engineCC: Integer; vehicleRegNo: Text; fuelType: Text) status: Text
+    var
+        MileageClaim: Record payments;
+        MileageEmployee: Record Employee;
+    begin
+        if not MileageEmployee.Get(employeeNo) then
+            exit('danger*Employee ' + employeeNo + ' was not found');
+        if (DT2Date(periodFrom) = 0D) or (DT2Date(periodTo) = 0D) then
+            exit('danger*Please enter the pay period from and to dates');
+        if DT2Date(periodTo) < DT2Date(periodFrom) then
+            exit('danger*Pay Period To cannot be before Pay Period From');
+        if purpose = '' then
+            exit('danger*Please enter the purpose');
+        if (vehicleModel = '') or (engineCC <= 0) or (vehicleRegNo = '') then
+            exit('danger*Please enter the vehicle model, engine CC and registration number');
+
+        if claimNo = '' then begin
+            MileageClaim.Init();
+            MileageClaim."Document Type" := MileageClaim."Document Type"::"Staff Claims";
+            MileageClaim.Validate("Document Type");
+            MileageClaim."Payment Type" := MileageClaim."Payment Type"::"Staff Claim";
+            MileageClaim.Validate("Payment Type");
+            MileageClaim."Account Type" := MileageClaim."Account Type"::Employee;
+            MileageClaim.Validate("Account Type");
+            MileageClaim."Account No." := employeeNo;
+            MileageClaim.HOD := MileageEmployee.HOD;
+            MileageClaim."Mileage Claim" := true;
+            MileageClaim.Date := Today;
+            if not MileageClaim.Insert(true) then
+                exit('danger*Your mileage claim could not be created');
+            MileageClaim.Validate("Account No.", employeeNo);
+        end else begin
+            if not GetOpenMileageClaim(employeeNo, claimNo, MileageClaim) then
+                exit('danger*Mileage claim ' + claimNo + ' was not found, is not yours or is no longer open');
+        end;
+
+        MileageClaim."Mileage Period From" := DT2Date(periodFrom);
+        MileageClaim.Validate("Mileage Period To", DT2Date(periodTo));
+        MileageClaim."Payment Narration" := CopyStr(purpose, 1, MaxStrLen(MileageClaim."Payment Narration"));
+        MileageClaim."Vehicle Model" := CopyStr(vehicleModel, 1, MaxStrLen(MileageClaim."Vehicle Model"));
+        MileageClaim."Vehicle Engine CC" := engineCC;
+        MileageClaim."Vehicle Reg. No." := CopyStr(UpperCase(vehicleRegNo), 1, MaxStrLen(MileageClaim."Vehicle Reg. No."));
+        MileageClaim."Fuel Type" := CopyStr(fuelType, 1, MaxStrLen(MileageClaim."Fuel Type"));
+        if (MileageClaim."Shortcut Dimension 1 Code" = '') and (MileageEmployee."Global Dimension 1 Code" <> '') then
+            MileageClaim.Validate("Shortcut Dimension 1 Code", MileageEmployee."Global Dimension 1 Code");
+        MileageClaim.Modify(true);
+        exit('success*Your mileage claim was saved*' + MileageClaim."No.");
+    end;
+
+    procedure fnAddMileageTrip(employeeNo: Code[50]; claimNo: Code[20]; tripDate: DateTime; description: Text; startLocation: Text; endLocation: Text; kilometres: Decimal; voteItem: Code[50]) status: Text
+    var
+        MileageClaim: Record payments;
+        Trip: Record "PV Lines";
+    begin
+        if not GetOpenMileageClaim(employeeNo, claimNo, MileageClaim) then
+            exit('danger*Mileage claim ' + claimNo + ' was not found, is not yours or is no longer open');
+        if DT2Date(tripDate) = 0D then
+            exit('danger*Please enter the trip date');
+        if (startLocation = '') or (endLocation = '') then
+            exit('danger*Please enter the start and end locations');
+        if kilometres <= 0 then
+            exit('danger*Please enter the kilometres');
+        if voteItem = '' then
+            exit('danger*Please select the vote item');
+        if description = '' then
+            description := startLocation + ' - ' + endLocation;
+
+        Trip.Init();
+        Trip.No := MileageClaim."No.";
+        Trip.Date := DT2Date(tripDate);
+        Trip."Account Type" := Trip."Account Type"::"G/L Account";
+        Trip.Validate("Type of Expense", voteItem);
+        Trip.Description := CopyStr(description, 1, MaxStrLen(Trip.Description));
+        Trip."Start Location" := CopyStr(startLocation, 1, MaxStrLen(Trip."Start Location"));
+        Trip."End Location" := CopyStr(endLocation, 1, MaxStrLen(Trip."End Location"));
+        Trip.Validate(Kilometres, kilometres);
+        if not Trip.Insert(true) then
+            exit('danger*The trip could not be added');
+        exit('success*The trip was added');
+    end;
+
+    procedure fnRemoveMileageTrip(employeeNo: Code[50]; claimNo: Code[20]; lineNo: Integer) status: Text
+    var
+        MileageClaim: Record payments;
+        Trip: Record "PV Lines";
+    begin
+        if not GetOpenMileageClaim(employeeNo, claimNo, MileageClaim) then
+            exit('danger*Mileage claim ' + claimNo + ' was not found, is not yours or is no longer open');
+        if not Trip.Get(MileageClaim."No.", lineNo) then
+            exit('danger*The trip was not found');
+        Trip.Delete(true);
+        exit('success*The trip was removed');
+    end;
+
+    // My mileage claims: No*Date*PeriodFrom*PeriodTo*VehicleRegNo*TotalAmount*Status*Purpose*StaffClaimNo::::
+    procedure fnGetMileageClaims(employeeNo: Code[50]) data: Text
+    var
+        MileageClaim: Record payments;
+    begin
+        data := '';
+        MileageClaim.Reset();
+        MileageClaim.SetRange("Account No.", employeeNo);
+        MileageClaim.SetRange("Mileage Claim", true);
+        if MileageClaim.FindSet() then
+            repeat
+                MileageClaim.CalcFields("Total Amount");
+                data += MileageClaim."No." + '*' + PortalDate(MileageClaim.Date) + '*' + PortalDate(MileageClaim."Mileage Period From") + '*' + PortalDate(MileageClaim."Mileage Period To") + '*' +
+                    MileageClaim."Vehicle Reg. No." + '*' + Format(MileageClaim."Total Amount", 0, 9) + '*' + Format(MileageClaim.Status) + '*' + MileageClaim."Payment Narration" + '*' + MileageClaim."Staff Claim No." + '::::';
+            until MileageClaim.Next() = 0;
+    end;
+
+    // One claim: No*PeriodFrom*PeriodTo*Purpose*VehicleModel*EngineCC*VehicleRegNo*FuelType*Status*MileageRate*TotalAmount
+    procedure fnGetMileageClaim(employeeNo: Code[50]; claimNo: Code[20]) data: Text
+    var
+        MileageClaim: Record payments;
+    begin
+        data := '';
+        MileageClaim.Reset();
+        MileageClaim.SetRange("No.", claimNo);
+        MileageClaim.SetRange("Account No.", employeeNo);
+        MileageClaim.SetRange("Mileage Claim", true);
+        if not MileageClaim.FindFirst() then
+            exit(data);
+        MileageClaim.CalcFields("Total Amount");
+        data := MileageClaim."No." + '*' + PortalDate(MileageClaim."Mileage Period From") + '*' + PortalDate(MileageClaim."Mileage Period To") + '*' + MileageClaim."Payment Narration" + '*' +
+            MileageClaim."Vehicle Model" + '*' + Format(MileageClaim."Vehicle Engine CC", 0, 9) + '*' + MileageClaim."Vehicle Reg. No." + '*' + MileageClaim."Fuel Type" + '*' +
+            Format(MileageClaim.Status) + '*' + Format(MileageClaim."Mileage Rate", 0, 9) + '*' + Format(MileageClaim."Total Amount", 0, 9);
+    end;
+
+    // Trips: LineNo*Date*Description*StartLocation*EndLocation*Kilometres*Amount*VoteItem::::
+    procedure fnGetMileageTrips(employeeNo: Code[50]; claimNo: Code[20]) data: Text
+    var
+        MileageClaim: Record payments;
+        Trip: Record "PV Lines";
+    begin
+        data := '';
+        MileageClaim.Reset();
+        MileageClaim.SetRange("No.", claimNo);
+        MileageClaim.SetRange("Account No.", employeeNo);
+        MileageClaim.SetRange("Mileage Claim", true);
+        if not MileageClaim.FindFirst() then
+            exit(data);
+        Trip.SetRange(No, MileageClaim."No.");
+        if Trip.FindSet() then
+            repeat
+                data += Format(Trip."Line No", 0, 9) + '*' + PortalDate(Trip.Date) + '*' + Trip.Description + '*' + Trip."Start Location" + '*' + Trip."End Location" + '*' +
+                    Format(Trip.Kilometres, 0, 9) + '*' + Format(Trip.Amount, 0, 9) + '*' + Trip."Type of Expense" + '::::';
+            until Trip.Next() = 0;
+    end;
+
+    // Same checks as the BC mileage form before it is sent for approval
+    procedure fnSendMileageClaimForApproval(employeeNo: Code[50]; claimNo: Code[20]) status: Text
+    var
+        MileageClaim: Record payments;
+        Trip: Record "PV Lines";
+        MileageEmployee: Record Employee;
+        ApprovalsCU: Codeunit "Custom Approvals Codeunit";
+        RecVariant: Variant;
+    begin
+        if not GetOpenMileageClaim(employeeNo, claimNo, MileageClaim) then
+            exit('danger*Mileage claim ' + claimNo + ' was not found, is not yours or is no longer open');
+        if (MileageClaim."Mileage Period From" = 0D) or (MileageClaim."Mileage Period To" = 0D) then
+            exit('danger*Please enter the pay period from and to dates');
+        if (MileageClaim."Vehicle Model" = '') or (MileageClaim."Vehicle Engine CC" = 0) or (MileageClaim."Vehicle Reg. No." = '') then
+            exit('danger*Please enter the vehicle model, engine CC and registration number');
+        if MileageClaim."Payment Narration" = '' then
+            exit('danger*Please enter the purpose');
+        if MileageClaim."Shortcut Dimension 1 Code" = '' then
+            exit('danger*Your employee card has no ' + MileageClaim.FieldCaption("Shortcut Dimension 1 Code") + '. Please contact HR.');
+
+        Trip.SetRange(No, MileageClaim."No.");
+        Trip.SetFilter(Kilometres, '<>%1', 0);
+        if Trip.IsEmpty() then
+            exit('danger*Enter at least one trip with kilometres before sending the mileage claim for approval');
+        if Trip.FindSet() then
+            repeat
+                if Trip."Account No" = '' then
+                    exit('danger*Trip ' + Format(Trip.Date) + ' (' + Trip.Description + ') has no vote item');
+            until Trip.Next() = 0;
+
+        if MileageEmployee.Get(MileageClaim."Account No.") then begin
+            MileageEmployee.CalcFields(Balance);
+            if MileageEmployee.Balance < 0 then
+                exit('danger*You have an outstanding balance of ' + Format(Abs(MileageEmployee.Balance)) + '. Please contact your immediate supervisor.');
+        end;
+
+        RecVariant := MileageClaim;
+        if not ApprovalsCU.CheckApprovalsWorkflowEnabled(RecVariant) then
+            exit('danger*The approval workflow for staff claims is not enabled');
+        ApprovalsCU.OnSendDocForApproval(RecVariant);
+
+        MileageClaim.Get(MileageClaim."No.");
+        if MileageClaim.Status = MileageClaim.Status::Open then
+            exit('warning*Your mileage claim could not be sent for approval. Kindly try again or contact the administrator');
+        exit('success*Your mileage claim was sent for approval');
+    end;
+
+    local procedure GetOpenMileageClaim(employeeNo: Code[50]; claimNo: Code[20]; var MileageClaim: Record payments): Boolean
+    begin
+        MileageClaim.Reset();
+        MileageClaim.SetRange("No.", claimNo);
+        MileageClaim.SetRange("Account No.", employeeNo);
+        MileageClaim.SetRange("Mileage Claim", true);
+        MileageClaim.SetRange(Status, MileageClaim.Status::Open);
+        exit(MileageClaim.FindFirst());
+    end;
+
+    local procedure PortalDate(D: Date): Text
+    begin
+        if D = 0D then
+            exit('');
+        exit(Format(D, 0, '<Day,2>/<Month,2>/<Year4>'));
+    end;
 
     procedure setImprestMemoPerDiem(employeeNo: Code[50]; imprestNo: Code[50]; perDiemThroughPayroll: Boolean; accommodationProvided: Boolean) status: Text
     var
