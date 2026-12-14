@@ -494,7 +494,7 @@ Table 57008 "Imprest Memo"
                   VALIDATE("No. of days");
                 END;
                 */
-
+                CalcNights();
             end;
         }
         field(57021; "End Date"; Date)
@@ -556,7 +556,10 @@ Table 57008 "Imprest Memo"
         }
         field(57023; "Return Date"; Date)
         {
-            Editable = false;
+            trigger OnValidate()
+            begin
+                CalcNights();
+            end;
         }
         field(57024; "Due Date"; Date)
         {
@@ -951,6 +954,25 @@ Table 57008 "Imprest Memo"
                     PerDiemMgt.RecalculateMemoMembers(Rec);
             end;
         }
+        field(70102; "Country/Region Code"; Code[10])
+        {
+            Caption = 'Country';
+            TableRelation = "Country/Region";
+
+            trigger OnValidate()
+            begin
+                UpdateDestinationNarration();
+            end;
+        }
+        field(70103; City; Text[50])
+        {
+            Caption = 'City';
+
+            trigger OnValidate()
+            begin
+                UpdateDestinationNarration();
+            end;
+        }
 
     }
 
@@ -1159,6 +1181,35 @@ Table 57008 "Imprest Memo"
         FleetSetup: Record "Fleet Management Setup";
         DefaultDriver: Code[20];
         i: Integer;
+
+    // Nights = Return Date - Travel Date
+    local procedure CalcNights()
+    var
+        ReturnBeforeTravelErr: Label 'Return Date cannot be before Travel Date.';
+    begin
+        if ("Start Date" = 0D) or ("Return Date" = 0D) then
+            exit;
+        if "Return Date" < "Start Date" then
+            Error(ReturnBeforeTravelErr);
+        "No. of days" := "Return Date" - "Start Date";
+        "End Date" := "Return Date";
+        "Due Date" := CalcDate('2WD', "Return Date");
+    end;
+
+    // Keeps Destination Narations filled as "City, Country" (still used by portal and reports)
+    local procedure UpdateDestinationNarration()
+    var
+        CountryRegion: Record "Country/Region";
+        CountryName: Text;
+    begin
+        CountryName := "Country/Region Code";
+        if CountryRegion.Get("Country/Region Code") then
+            CountryName := CountryRegion.Name;
+        if (City <> '') and (CountryName <> '') then
+            "Imprest Naration" := CopyStr(City + ', ' + CountryName, 1, MaxStrLen("Imprest Naration"))
+        else
+            "Imprest Naration" := CopyStr(City + CountryName, 1, MaxStrLen("Imprest Naration"));
+    end;
 
     local procedure InsertTOR()
     var

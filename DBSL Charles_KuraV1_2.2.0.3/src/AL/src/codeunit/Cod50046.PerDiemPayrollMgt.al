@@ -285,6 +285,46 @@ codeunit 50650 "Per Diem Payroll Mgt."
         RecoverPerDiemAdvances(Employee, PeriodStart);
     end;
 
+    // Mileage claims marked "Mileage through Payroll" are paid once, as the Mileage Earning
+    procedure ProcessEmployeeMileage(EmployeeNo: Code[20]; PeriodStart: Date)
+    var
+        Employee: Record Employee;
+        MileageClaim: Record payments;
+        PaidClaim: Record payments;
+        AssignmentMatrix: Record "Assignment Matrix-X";
+    begin
+        GetSetup();
+        if PerDiemSetup."Mileage Earning" = '' then
+            exit;
+        if not Employee.Get(EmployeeNo) then
+            exit;
+
+        // Remove mileage lines of an earlier run of this period, so a re-run never duplicates
+        AssignmentMatrix.SetRange("Employee No", EmployeeNo);
+        AssignmentMatrix.SetRange("Payroll Period", PeriodStart);
+        AssignmentMatrix.SetRange(Code, PerDiemSetup."Mileage Earning");
+        AssignmentMatrix.SetFilter("Reference No", '<>%1', '');
+        AssignmentMatrix.SetRange(Closed, false);
+        AssignmentMatrix.DeleteAll();
+
+        MileageClaim.SetRange("Payment Type", MileageClaim."Payment Type"::"Staff Claim");
+        MileageClaim.SetRange("Mileage Claim", true);
+        MileageClaim.SetRange("Mileage through Payroll", true);
+        MileageClaim.SetRange("Account No.", EmployeeNo);
+        MileageClaim.SetRange(Status, MileageClaim.Status::Closed);
+        MileageClaim.SetFilter("PD Payroll Period", '%1|%2', 0D, PeriodStart);
+        if MileageClaim.FindSet() then
+            repeat
+                MileageClaim.CalcFields("Total Amount");
+                if MileageClaim."Total Amount" > 0 then begin
+                    InsertAssignmentLine(Employee, AssignmentMatrix.Type::Payment, PerDiemSetup."Mileage Earning", PeriodStart, MileageClaim."No.", MileageClaim."Total Amount");
+                    PaidClaim.Get(MileageClaim."No.");
+                    PaidClaim."PD Payroll Period" := PeriodStart;
+                    PaidClaim.Modify();
+                end;
+            until MileageClaim.Next() = 0;
+    end;
+
     local procedure CanPayInPeriod(Imprest: Record payments; PeriodStart: Date): Boolean
     var
         PayrollPeriod: Record "Payroll PeriodX";

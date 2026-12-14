@@ -70,6 +70,12 @@ page 50760 "Employee Mileage Claim"
                     ApplicationArea = Basic;
                     Editable = false;
                 }
+                field("Mileage through Payroll"; Rec."Mileage through Payroll")
+                {
+                    ApplicationArea = Basic;
+                    Editable = IsOpen;
+                    ToolTip = 'Pay this claim as an earning in the payroll instead of through a Staff Claim.';
+                }
             }
             group(Vehicle)
             {
