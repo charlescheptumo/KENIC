@@ -221,6 +221,11 @@ Table 80015 "Strategic Initiative"
                                                     "Strategy ID" = field("Strategy ID")));
             Editable = false;
         }
+        field(31; "Timeline"; Option)
+        {
+            OptionCaption = 'Q1,Q2,Q3,Q4';
+            OptionMembers = Q1,Q2,Q3,Q4;
+        }
 
     }
 
