@@ -22,6 +22,11 @@ page 79697 "Position Benefits"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the description of the benefit attached to this position.';
                 }
+                field("Benefit Timeline"; Rec."Benefit Timeline")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the category of the benefit.';
+                }
             }
         }
     }
