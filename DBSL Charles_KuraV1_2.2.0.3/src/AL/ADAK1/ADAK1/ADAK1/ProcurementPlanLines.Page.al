@@ -25,6 +25,7 @@ Page 75011 "Procurement Plan Lines"
                 {
                     ApplicationArea = Basic;
                     Editable = true;
+                    caption = 'Budget Code';
                     ToolTip = 'Specifies the value of the Planning Category field.';
                 }
                 field(Description; Rec.Description)
