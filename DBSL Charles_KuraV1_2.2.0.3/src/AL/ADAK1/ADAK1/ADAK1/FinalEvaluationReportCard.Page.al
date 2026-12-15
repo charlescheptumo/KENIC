@@ -285,45 +285,6 @@ Page 75275 "Final Evaluation Report Card"
                     ToolTip = 'Specifies the value of the Bid Notices field.';
                 }
             }
-            {
-                Caption = 'Evaluation Report Details';
-                field("Executive Summary"; Rec."Executive Summary")
-                {
-                    ApplicationArea = Basic;
-                    MultiLine = true;
-                    ToolTip = 'Specifies the value of the Executive Summary field.';
-                }
-                field("Location of Project"; Rec."Location of Project")
-                {
-                    ApplicationArea = Basic;
-                    MultiLine = true;
-                    ToolTip = 'Specifies the value of the Location of Project field.';
-                }
-                field("Extent of Contract"; Rec."Extent of Contract")
-                {
-                    ApplicationArea = Basic;
-                    MultiLine = true;
-                    ToolTip = 'Specifies the value of the Extent of Contract field.';
-                }
-                field("Invitation to Tender"; Rec."Invitation to Tender")
-                {
-                    ApplicationArea = Basic;
-                    MultiLine = true;
-                    ToolTip = 'Specifies the value of the Invitation to Tender field.';
-                }
-                field("Prebid Site Visit & Meeting"; Rec."Prebid Site Visit & Meeting")
-                {
-                    ApplicationArea = Basic;
-                    MultiLine = true;
-                    ToolTip = 'Specifies the value of the Prebid Site Visit & Meeting field.';
-                }
-                field("Bid Notices"; Rec."Bid Notices")
-                {
-                    ApplicationArea = Basic;
-                    MultiLine = true;
-                    ToolTip = 'Specifies the value of the Bid Notices field.';
-                }
-            }
             group(Control78)
             {
                 field("Chairmans Comments"; Rec."Chairmans Comments")
