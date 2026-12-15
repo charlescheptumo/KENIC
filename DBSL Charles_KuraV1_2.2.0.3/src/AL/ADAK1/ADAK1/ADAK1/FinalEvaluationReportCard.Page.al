@@ -238,6 +238,53 @@ Page 75275 "Final Evaluation Report Card"
                 SubPageLink = "Tabulation ID" = field(Code);
             }
             group("Evaluation Report Details")
+
+            {
+                Caption = 'Evaluation Report Details';
+
+                field("Executive Summary"; Rec."Executive Summary")
+                {
+                    ApplicationArea = Basic;
+                    Visible = false;
+                    MultiLine = true;
+                    ToolTip = 'Specifies the value of the Executive Summary field.';
+                }
+                field("Location of Project"; Rec."Location of Project")
+                {
+                    ApplicationArea = Basic;
+                    MultiLine = true;
+                    Visible = false;
+                    ToolTip = 'Specifies the value of the Location of Project field.';
+                }
+                field("Extent of Contract"; Rec."Extent of Contract")
+                {
+                    ApplicationArea = Basic;
+                    MultiLine = true;
+                    Visible = false;
+                    ToolTip = 'Specifies the value of the Extent of Contract field.';
+                }
+                field("Invitation to Tender"; Rec."Invitation to Tender")
+                {
+                    ApplicationArea = Basic;
+                    MultiLine = true;
+                    Visible = false;
+                    ToolTip = 'Specifies the value of the Invitation to Tender field.';
+                }
+                field("Prebid Site Visit & Meeting"; Rec."Prebid Site Visit & Meeting")
+                {
+                    ApplicationArea = Basic;
+                    MultiLine = true;
+                    Visible = false;
+                    ToolTip = 'Specifies the value of the Prebid Site Visit & Meeting field.';
+                }
+                field("Bid Notices"; Rec."Bid Notices")
+                {
+                    ApplicationArea = Basic;
+                    MultiLine = true;
+                    Visible = false;
+                    ToolTip = 'Specifies the value of the Bid Notices field.';
+                }
+            }
             {
                 Caption = 'Evaluation Report Details';
                 field("Executive Summary"; Rec."Executive Summary")
@@ -341,8 +388,8 @@ Page 75275 "Final Evaluation Report Card"
                     Promoted = true;
                     PromotedCategory = Category8;
                     RunObject = Page "Purch. Comment Sheet";
-                    RunPageLink = "No." = field(Code);
-                    ToolTip = 'View or add comments for the record.';
+                                    RunPageLink = "No." = field(Code);
+                                    ToolTip = 'View or add comments for the record.';
                 }
                 action("Attach Executive Summary")
                 {
@@ -716,9 +763,9 @@ Page 75275 "Final Evaluation Report Card"
                     Promoted = true;
                     PromotedCategory = Category4;
                     RunObject = Page "Bid Evaluation Committee";
-                    RunPageLink = "Document No." = field(Code),
+                                    RunPageLink = "Document No." = field(Code),
                                   Type = const("Bid Opening");
-                    ToolTip = 'Executes the Opening Committee Members action.';
+                                    ToolTip = 'Executes the Opening Committee Members action.';
                 }
                 action("Evaluation Committee Members")
                 {
@@ -727,9 +774,9 @@ Page 75275 "Final Evaluation Report Card"
                     Promoted = true;
                     PromotedCategory = Category4;
                     RunObject = Page "Bid Evaluation Committee";
-                    RunPageLink = "Document No." = field(Code),
+                                    RunPageLink = "Document No." = field(Code),
                                   Type = const(Evaluation);
-                    ToolTip = 'Executes the Evaluation Committee Members action.';
+                                    ToolTip = 'Executes the Evaluation Committee Members action.';
                 }
                 action("Suggest E-bids")
                 {
@@ -754,12 +801,12 @@ Page 75275 "Final Evaluation Report Card"
                     Promoted = true;
                     PromotedCategory = Process;
                     RunObject = XMLport "Import Manual Bids";
-                    ToolTip = 'Executes the Import Manual Bids action.';
+                                    ToolTip = 'Executes the Import Manual Bids action.';
                 }
                 action("Proceed To Proffesional Opinion")
                 {
                     ApplicationArea = Suite;
-                    Caption = 'Proceed To Professional Opinion';
+                    Caption = 'Proceed To Procurement advice';
                     Ellipsis = true;
                     Image = PostDocument;
                     Promoted = true;

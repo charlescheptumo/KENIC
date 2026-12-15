@@ -19706,7 +19706,7 @@ Codeunit 70000 "Procurement Processing"
                 CustEmail := PPayableSetup."Default Proc Email Contact";
 
                 CompanyDetails := 'Dear,  ' + RequesterName;
-                SenderMessage := '<BR>You are hereby notified that the Director General has rejected the evaluation report for tender : ' + Format(BidTHeader."Tender Name") + '</BR>';
+                SenderMessage := '<BR>You are hereby notified that the CEO has rejected the evaluation report for tender : ' + Format(BidTHeader."Tender Name") + '</BR>';
                 SenderMessage := SenderMessage + ' ' + '<BR>kindly take note of the following comments: ' + Format(ProfessDGCOmments) + '</BR>';
                 SenderMessage := SenderMessage + ' ' + '<BR>You are therefore required to re-evaluate this tender. ' + '</BR>';
                 SupplierDetails := '<BR>The Re-evaluation will be done on:' + Format(BidTHeader."New Evaluation Date") + ' ' + Format(BidTHeader."New Evaluation Time") + '<BR> at:' + BidTHeader."New Venue" + '</BR>';
