@@ -41,7 +41,7 @@ report 89043 "KENIC Payslip"
                 column(LineNo; Number) { }
                 column(LineText; LineTexts[Number]) { }
                 column(LineAmount; LineAmounts[Number]) { }
-                // B = bold, I = indented, G = gap above, R = rule above amount, L = rule above whole line
+                // B = bold, I = indented, R = rule above amount, L = rule above whole line
                 column(LineStyle; LineStyles[Number]) { }
 
                 trigger OnPreDataItem()
@@ -90,7 +90,7 @@ report 89043 "KENIC Payslip"
             Error(NoPeriodErr);
         PeriodStart := Employee.GetRangeMin("Pay Period Filter");
         PeriodTitle := StrSubstNo(TitleTxt, Format(PeriodStart, 0, '<Month Text>, <Year4>'));
-        PrintedTxt := StrSubstNo(PrintedLbl, Format(Today, 0, '<Day,2>/<Month,2>/<Year,2>'));
+        PrintedTxt := StrSubstNo(CreatedLbl, Format(Today, 0, '<Day,2>/<Month,2>/<Year,2>'));
 
         CompanyInfo.Get();
         CompanyInfo.CalcFields(Picture, Stamp, Signature);
@@ -101,7 +101,10 @@ report 89043 "KENIC Payslip"
     var
         Matrix: Record "Assignment Matrix-X";
         Earning: Record EarningsX;
-        PerDiemDone: List of [Code[50]];
+        PerDiemTotal: Decimal;
+        PerDiemTaxable: Decimal;
+        PerDiemGiven: Decimal;
+        PerDiemRefs: List of [Code[50]];
         GrossPay: Decimal;
         GrossTaxable: Decimal;
         BeforeTaxTotal: Decimal;
@@ -116,7 +119,7 @@ report 89043 "KENIC Payslip"
         Clear(LineStyles);
         LineCount := 0;
 
-        // Earnings: basic pay first, then the rest (per diem as one line per request)
+        // Earnings: basic pay first, then the rest (all per diem in one line)
         Matrix.SetRange("Payroll Period", PeriodStart);
         Matrix.SetRange("Employee No", Employee."No.");
         Matrix.SetRange(Type, Matrix.Type::Payment);
@@ -140,16 +143,22 @@ report 89043 "KENIC Payslip"
                         GrossTaxable += Matrix.Amount;
                     if not Earning."Non-Cash Benefit" then begin
                         GrossPay += Matrix.Amount;
-                        if IsPerDiemCode(Matrix.Code) and (Matrix."Reference No" <> '') then begin
-                            if not PerDiemDone.Contains(Matrix."Reference No") then begin
-                                PerDiemDone.Add(Matrix."Reference No");
-                                AddPerDiemLine(Matrix."Reference No");
-                            end;
+                        if IsPerDiemEarning(Matrix) then begin
+                            if PerDiemTotal = 0 then
+                                AddRow('', '', 'P');
+                            PerDiemTotal += Matrix.Amount;
+                            if Earning.Taxable then
+                                PerDiemTaxable += Matrix.Amount;
+                            if (Matrix."Reference No" <> '') and not PerDiemRefs.Contains(Matrix."Reference No") then
+                                PerDiemRefs.Add(Matrix."Reference No");
                         end else
                             AddLine(Matrix.Description, Matrix.Amount, 'I');
                     end;
                 end;
             until Matrix.Next() = 0;
+
+        if PerDiemTotal <> 0 then
+            SetPerDiemLine(PerDiemTotal, PerDiemTaxable, PerDiemRefs);
 
         AddLine(GrossPayLbl, GrossPay, 'B');
         AddLine(GrossTaxableLbl, GrossTaxable, 'I');
@@ -195,51 +204,44 @@ report 89043 "KENIC Payslip"
         if Matrix.FindSet() then
             repeat
                 if (not Matrix.Paye) and (not IsTaxDeductible(Matrix)) then begin
-                    AddLine(Matrix.Description, -Abs(Matrix.Amount), 'I');
+                    if IsPerDiemRecovery(Matrix) then
+                        PerDiemGiven += Abs(Matrix.Amount)
+                    else
+                        AddLine(Matrix.Description, -Abs(Matrix.Amount), 'I');
                     AfterTaxTotal += Abs(Matrix.Amount);
                 end;
             until Matrix.Next() = 0;
+        if PerDiemGiven <> 0 then
+            AddLine(PerDiemGivenLbl, -PerDiemGiven, 'I');
         AddLine(TotalAfterTaxLbl, -AfterTaxTotal, 'B');
 
         AddLine(NetPayLbl, GrossPay - BeforeTaxTotal - PAYEAmount - AfterTaxTotal, 'BGL');
     end;
 
-    // Per diem shows the number of days and the part above the daily tax-free limit
-    local procedure AddPerDiemLine(ImprestNo: Code[50])
+    // One per diem line: total days of all requests, and the part above the daily tax-free limit
+    local procedure SetPerDiemLine(Total: Decimal; TaxablePart: Decimal; Refs: List of [Code[50]])
     var
-        Matrix: Record "Assignment Matrix-X";
         Imprest: Record payments;
-        Total: Decimal;
-        TaxablePart: Decimal;
-        Effective: Decimal;
+        Ref: Code[50];
         Days: Decimal;
-        LineText: Text;
+        Effective: Decimal;
+        i: Integer;
     begin
-        Matrix.SetRange("Payroll Period", PeriodStart);
-        Matrix.SetRange("Employee No", Employee."No.");
-        Matrix.SetRange(Type, Matrix.Type::Payment);
-        Matrix.SetRange("Reference No", ImprestNo);
-        if Matrix.FindSet() then
-            repeat
-                if IsPerDiemCode(Matrix.Code) then begin
-                    Total += Matrix.Amount;
-                    if Matrix.Code = PerDiemSetup."PD Taxable Earning" then
-                        TaxablePart += Matrix.Amount;
-                end;
-            until Matrix.Next() = 0;
-
-        if Imprest.Get(CopyStr(ImprestNo, 1, MaxStrLen(Imprest."No."))) then
-            Days := Imprest."PD No. of Days";
+        foreach Ref in Refs do
+            if Imprest.Get(CopyStr(Ref, 1, MaxStrLen(Imprest."No."))) then
+                Days += Imprest."PD No. of Days";
         Effective := TaxablePart;
-        if (Effective = 0) and (Days > 0) then
+        if Effective = 0 then
             Effective := Total - Round(PerDiemSetup."Daily Tax-Free Limit" * Days, 1);
         if Effective < 0 then
             Effective := 0;
 
-        LineText := StrSubstNo(PerDiemLbl, Format(Days));
-        if Effective > 0 then
-            LineText += StrSubstNo(EffectiveLbl, FormatAmount(Effective));
-        AddLine(LineText, Total, 'I');
+        for i := 1 to LineCount do
+            if LineStyles[i] = 'P' then begin
+                LineTexts[i] := CopyStr(StrSubstNo(PerDiemLbl, Format(Days), FormatAmount(Effective)), 1, MaxStrLen(LineTexts[i]));
+                LineAmounts[i] := CopyStr(FormatAmount(Total), 1, MaxStrLen(LineAmounts[i]));
+                LineStyles[i] := 'I';
+            end;
     end;
 
     local procedure CalcReliefs(): Decimal
@@ -290,11 +292,23 @@ report 89043 "KENIC Payslip"
         exit(Earning."Earning Type" in [Earning."Earning Type"::"Tax Relief", Earning."Earning Type"::"Insurance Relief", Earning."Earning Type"::"PWD Relief"]);
     end;
 
-    local procedure IsPerDiemCode(EarningCode: Code[20]): Boolean
+    local procedure IsPerDiemEarning(Matrix: Record "Assignment Matrix-X"): Boolean
     begin
-        if EarningCode = '' then
+        if (Matrix.Code <> '') and
+           ((Matrix.Code = PerDiemSetup."PD Non-Taxable Earning") or (Matrix.Code = PerDiemSetup."PD Taxable Earning"))
+        then
+            exit(true);
+        exit(StrPos(UpperCase(Matrix.Description), 'PER DIEM') > 0);
+    end;
+
+    // Advances already paid out show as one "Perdiem given" line; per diem tax keeps its own line
+    local procedure IsPerDiemRecovery(Matrix: Record "Assignment Matrix-X"): Boolean
+    begin
+        if (Matrix.Code <> '') and (Matrix.Code = PerDiemSetup."PD Tax Deduction") then
             exit(false);
-        exit((EarningCode = PerDiemSetup."PD Non-Taxable Earning") or (EarningCode = PerDiemSetup."PD Taxable Earning"));
+        if (Matrix.Code <> '') and (Matrix.Code = PerDiemSetup."PD Advance Deduction") then
+            exit(true);
+        exit(StrPos(UpperCase(Matrix.Description), 'PER DIEM') > 0);
     end;
 
     local procedure IsTaxDeductible(Matrix: Record "Assignment Matrix-X"): Boolean
@@ -320,6 +334,10 @@ report 89043 "KENIC Payslip"
 
     local procedure AddRow(LineText: Text; AmountText: Text; Style: Text)
     begin
+        if StrPos(Style, 'G') > 0 then begin
+            Style := DelChr(Style, '=', 'G');
+            AddRow('', '', '');
+        end;
         if LineCount >= ArrayLen(LineTexts) then
             exit;
         LineCount += 1;
@@ -348,7 +366,7 @@ report 89043 "KENIC Payslip"
         LineStyles: array[100] of Text[10];
         NoPeriodErr: Label 'Enter a Pay Period Filter.';
         TitleTxt: Label 'Pay Slip for Month of %1', Comment = '%1 = month and year';
-        PrintedLbl: Label 'PRINTED: %1', Comment = '%1 = date';
+        CreatedLbl: Label 'CREATED:%1', Comment = '%1 = date';
         GrossPayLbl: Label 'Gross Pay';
         GrossTaxableLbl: Label '-Gross Taxable:';
         BeforeTaxLbl: Label 'Deductions Before Tax:';
@@ -361,6 +379,6 @@ report 89043 "KENIC Payslip"
         AfterTaxLbl: Label 'Deductions After Tax';
         TotalAfterTaxLbl: Label 'Total Deductions After Tax';
         NetPayLbl: Label 'Net Pay';
-        PerDiemLbl: Label 'Per Diem (%1 days)', Comment = '%1 = number of days';
-        EffectiveLbl: Label ' [Effective: %1]', Comment = '%1 = amount above the daily tax-free limit';
+        PerDiemLbl: Label 'Per Diem (%1 days) [Effective: %2]', Comment = '%1 = days, %2 = amount above the daily tax-free limit';
+        PerDiemGivenLbl: Label 'Perdiem given';
 }

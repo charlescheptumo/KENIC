@@ -1,309 +1,309 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
 <AutoRefresh>0</AutoRefresh>
-<DataSources><DataSource Name="DataSource"><ConnectionProperties><DataProvider>SQL</DataProvider><ConnectString /></ConnectionProperties><rd:SecurityType>None</rd:SecurityType><rd:DataSourceID>05167f6b-509b-40aa-ad83-6531eeac633c</rd:DataSourceID></DataSource></DataSources>
+<DataSources><DataSource Name="DataSource"><ConnectionProperties><DataProvider>SQL</DataProvider><ConnectString /></ConnectionProperties><rd:SecurityType>None</rd:SecurityType><rd:DataSourceID>875adf35-db65-4583-afb0-d5a1807caae0</rd:DataSourceID></DataSource></DataSources>
 <DataSets><DataSet Name="DataSet_Result"><Query><DataSourceName>DataSource</DataSourceName><CommandText /></Query><Fields><Field Name="EmployeeNo"><DataField>EmployeeNo</DataField></Field><Field Name="CompanyName"><DataField>CompanyName</DataField></Field><Field Name="CompanyPicture"><DataField>CompanyPicture</DataField></Field><Field Name="CompanyStamp"><DataField>CompanyStamp</DataField></Field><Field Name="CompanySignature"><DataField>CompanySignature</DataField></Field><Field Name="PeriodTitle"><DataField>PeriodTitle</DataField></Field><Field Name="EmpName"><DataField>EmpName</DataField></Field><Field Name="JobTitle"><DataField>JobTitle</DataField></Field><Field Name="DeptRegion"><DataField>DeptRegion</DataField></Field><Field Name="PayMode"><DataField>PayMode</DataField></Field><Field Name="BankName"><DataField>BankName</DataField></Field><Field Name="BankBranch"><DataField>BankBranch</DataField></Field><Field Name="BankAcc"><DataField>BankAcc</DataField></Field><Field Name="IDNo"><DataField>IDNo</DataField></Field><Field Name="PIN"><DataField>PIN</DataField></Field><Field Name="SHIF"><DataField>SHIF</DataField></Field><Field Name="NSSFNo"><DataField>NSSFNo</DataField></Field><Field Name="PrintedTxt"><DataField>PrintedTxt</DataField></Field><Field Name="LineNo"><DataField>LineNo</DataField></Field><Field Name="LineText"><DataField>LineText</DataField></Field><Field Name="LineAmount"><DataField>LineAmount</DataField></Field><Field Name="LineStyle"><DataField>LineStyle</DataField></Field></Fields></DataSet></DataSets>
 <ReportSections><ReportSection>
 <Body><ReportItems><Tablix Name="EmployeeList">
 <TablixBody>
-<TablixColumns><TablixColumn><Width>11.0cm</Width></TablixColumn></TablixColumns>
-<TablixRows><TablixRow><Height>10.4cm</Height><TablixCells><TablixCell><CellContents><Rectangle Name="SlipRect"><ReportItems><Image Name="Image1"><Source>Database</Source><Value>=First(Fields!CompanyPicture.Value, "DataSet_Result")</Value><MIMEType>image/jpeg</MIMEType><Sizing>FitProportional</Sizing>
-<Top>0cm</Top><Left>3.25cm</Left><Height>2.2cm</Height><Width>4.5cm</Width><Style><Border><Style>None</Style></Border></Style></Image><Textbox Name="Textbox2">
-<CanGrow>true</CanGrow>
+<TablixColumns><TablixColumn><Width>9.4cm</Width></TablixColumn></TablixColumns>
+<TablixRows><TablixRow><Height>12.38cm</Height><TablixCells><TablixCell><CellContents><Rectangle Name="SlipRect"><ReportItems><Image Name="Image1"><Source>Database</Source><Value>=First(Fields!CompanyPicture.Value, "DataSet_Result")</Value><MIMEType>image/jpeg</MIMEType><Sizing>FitProportional</Sizing>
+<Top>0cm</Top><Left>2.45cm</Left><Height>2.72cm</Height><Width>4.5cm</Width><Style><Border><Style>None</Style></Border></Style></Image><Textbox Name="Textbox2">
+<CanGrow>false</CanGrow>
 <KeepTogether>true</KeepTogether>
 <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!CompanyName.Value</Value>
-<Style><FontFamily>Times New Roman</FontFamily><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight></Style>
+<Style><FontFamily>Times New Roman</FontFamily><FontSize>9pt</FontSize><FontWeight>Bold</FontWeight></Style>
 </TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
 <rd:DefaultName>Textbox2</rd:DefaultName>
-<Top>2.25cm</Top><Left>0cm</Left><Height>0.5cm</Height><Width>11.0cm</Width>
+<Top>2.95cm</Top><Left>0cm</Left><Height>0.45cm</Height><Width>9.4cm</Width>
 <Style><Border><Style>None</Style></Border><VerticalAlign>Top</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style>
 </Textbox><Textbox Name="Textbox3">
-<CanGrow>true</CanGrow>
+<CanGrow>false</CanGrow>
 <KeepTogether>true</KeepTogether>
 <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!PeriodTitle.Value</Value>
-<Style><FontFamily>Times New Roman</FontFamily><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight></Style>
+<Style><FontFamily>Times New Roman</FontFamily><FontSize>9pt</FontSize><FontWeight>Bold</FontWeight></Style>
 </TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
 <rd:DefaultName>Textbox3</rd:DefaultName>
-<Top>2.9cm</Top><Left>0cm</Left><Height>0.55cm</Height><Width>11.0cm</Width>
-<Style><Border><Style>None</Style></Border><TopBorder><Color>Black</Color><Style>Solid</Style><Width>1pt</Width></TopBorder><VerticalAlign>Top</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style>
+<Top>3.99cm</Top><Left>0cm</Left><Height>0.5cm</Height><Width>9.4cm</Width>
+<Style><Border><Style>None</Style></Border><TopBorder><Color>Black</Color><Style>Solid</Style><Width>1pt</Width></TopBorder><VerticalAlign>Top</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style>
 </Textbox><Textbox Name="Textbox4">
-<CanGrow>true</CanGrow>
+<CanGrow>false</CanGrow>
 <KeepTogether>true</KeepTogether>
 <Paragraphs><Paragraph><TextRuns><TextRun><Value>Name:</Value>
 <Style><FontFamily>Times New Roman</FontFamily><FontSize>9pt</FontSize><FontWeight>Normal</FontWeight></Style>
 </TextRun></TextRuns><Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs>
 <rd:DefaultName>Textbox4</rd:DefaultName>
-<Top>3.7cm</Top><Left>0cm</Left><Height>0.45cm</Height><Width>3.5cm</Width>
+<Top>5.0cm</Top><Left>0cm</Left><Height>0.455cm</Height><Width>2.6cm</Width>
 <Style><Border><Style>None</Style></Border><VerticalAlign>Top</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style>
 </Textbox><Textbox Name="Textbox5">
-<CanGrow>true</CanGrow>
+<CanGrow>false</CanGrow>
 <KeepTogether>true</KeepTogether>
 <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!EmpName.Value</Value>
 <Style><FontFamily>Times New Roman</FontFamily><FontSize>9pt</FontSize><FontWeight>Bold</FontWeight></Style>
 </TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
 <rd:DefaultName>Textbox5</rd:DefaultName>
-<Top>3.7cm</Top><Left>3.5cm</Left><Height>0.45cm</Height><Width>7.5cm</Width>
+<Top>5.0cm</Top><Left>2.6cm</Left><Height>0.455cm</Height><Width>6.800000000000001cm</Width>
 <Style><Border><Style>None</Style></Border><VerticalAlign>Top</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style>
 </Textbox><Textbox Name="Textbox6">
-<CanGrow>true</CanGrow>
+<CanGrow>false</CanGrow>
 <KeepTogether>true</KeepTogether>
 <Paragraphs><Paragraph><TextRuns><TextRun><Value>Job Number:</Value>
 <Style><FontFamily>Times New Roman</FontFamily><FontSize>9pt</FontSize><FontWeight>Normal</FontWeight></Style>
 </TextRun></TextRuns><Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs>
 <rd:DefaultName>Textbox6</rd:DefaultName>
-<Top>4.15cm</Top><Left>0cm</Left><Height>0.45cm</Height><Width>3.5cm</Width>
+<Top>5.455cm</Top><Left>0cm</Left><Height>0.455cm</Height><Width>2.6cm</Width>
 <Style><Border><Style>None</Style></Border><VerticalAlign>Top</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style>
 </Textbox><Textbox Name="Textbox7">
-<CanGrow>true</CanGrow>
+<CanGrow>false</CanGrow>
 <KeepTogether>true</KeepTogether>
 <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!EmployeeNo.Value</Value>
 <Style><FontFamily>Times New Roman</FontFamily><FontSize>9pt</FontSize><FontWeight>Bold</FontWeight></Style>
 </TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
 <rd:DefaultName>Textbox7</rd:DefaultName>
-<Top>4.15cm</Top><Left>3.5cm</Left><Height>0.45cm</Height><Width>7.5cm</Width>
+<Top>5.455cm</Top><Left>2.6cm</Left><Height>0.455cm</Height><Width>6.800000000000001cm</Width>
 <Style><Border><Style>None</Style></Border><VerticalAlign>Top</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style>
 </Textbox><Textbox Name="Textbox8">
-<CanGrow>true</CanGrow>
+<CanGrow>false</CanGrow>
 <KeepTogether>true</KeepTogether>
 <Paragraphs><Paragraph><TextRuns><TextRun><Value>Job Title:</Value>
 <Style><FontFamily>Times New Roman</FontFamily><FontSize>9pt</FontSize><FontWeight>Normal</FontWeight></Style>
 </TextRun></TextRuns><Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs>
 <rd:DefaultName>Textbox8</rd:DefaultName>
-<Top>4.6000000000000005cm</Top><Left>0cm</Left><Height>0.45cm</Height><Width>3.5cm</Width>
+<Top>5.91cm</Top><Left>0cm</Left><Height>0.455cm</Height><Width>2.6cm</Width>
 <Style><Border><Style>None</Style></Border><VerticalAlign>Top</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style>
 </Textbox><Textbox Name="Textbox9">
-<CanGrow>true</CanGrow>
+<CanGrow>false</CanGrow>
 <KeepTogether>true</KeepTogether>
 <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!JobTitle.Value</Value>
 <Style><FontFamily>Times New Roman</FontFamily><FontSize>9pt</FontSize><FontWeight>Bold</FontWeight></Style>
 </TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
 <rd:DefaultName>Textbox9</rd:DefaultName>
-<Top>4.6000000000000005cm</Top><Left>3.5cm</Left><Height>0.45cm</Height><Width>7.5cm</Width>
+<Top>5.91cm</Top><Left>2.6cm</Left><Height>0.455cm</Height><Width>6.800000000000001cm</Width>
 <Style><Border><Style>None</Style></Border><VerticalAlign>Top</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style>
 </Textbox><Textbox Name="Textbox10">
-<CanGrow>true</CanGrow>
+<CanGrow>false</CanGrow>
 <KeepTogether>true</KeepTogether>
 <Paragraphs><Paragraph><TextRuns><TextRun><Value>Dept. / Region:</Value>
 <Style><FontFamily>Times New Roman</FontFamily><FontSize>9pt</FontSize><FontWeight>Normal</FontWeight></Style>
 </TextRun></TextRuns><Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs>
 <rd:DefaultName>Textbox10</rd:DefaultName>
-<Top>5.050000000000001cm</Top><Left>0cm</Left><Height>0.45cm</Height><Width>3.5cm</Width>
+<Top>6.365cm</Top><Left>0cm</Left><Height>0.455cm</Height><Width>2.6cm</Width>
 <Style><Border><Style>None</Style></Border><VerticalAlign>Top</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style>
 </Textbox><Textbox Name="Textbox11">
-<CanGrow>true</CanGrow>
+<CanGrow>false</CanGrow>
 <KeepTogether>true</KeepTogether>
 <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!DeptRegion.Value</Value>
 <Style><FontFamily>Times New Roman</FontFamily><FontSize>9pt</FontSize><FontWeight>Bold</FontWeight></Style>
 </TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
 <rd:DefaultName>Textbox11</rd:DefaultName>
-<Top>5.050000000000001cm</Top><Left>3.5cm</Left><Height>0.45cm</Height><Width>7.5cm</Width>
+<Top>6.365cm</Top><Left>2.6cm</Left><Height>0.455cm</Height><Width>6.800000000000001cm</Width>
 <Style><Border><Style>None</Style></Border><VerticalAlign>Top</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style>
 </Textbox><Textbox Name="Textbox12">
-<CanGrow>true</CanGrow>
+<CanGrow>false</CanGrow>
 <KeepTogether>true</KeepTogether>
 <Paragraphs><Paragraph><TextRuns><TextRun><Value>KES</Value>
 <Style><FontFamily>Times New Roman</FontFamily><FontSize>9pt</FontSize><FontWeight>Bold</FontWeight></Style>
 </TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
 <rd:DefaultName>Textbox12</rd:DefaultName>
-<Top>5.65cm</Top><Left>7.5cm</Left><Height>0.45cm</Height><Width>3.5cm</Width>
+<Top>7.0cm</Top><Left>6.7cm</Left><Height>0.455cm</Height><Width>2.7cm</Width>
 <Style><Border><Style>None</Style></Border><VerticalAlign>Top</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style>
 </Textbox><Tablix Name="LinesTable">
 <TablixBody>
-<TablixColumns><TablixColumn><Width>7.5cm</Width></TablixColumn><TablixColumn><Width>3.5cm</Width></TablixColumn></TablixColumns>
-<TablixRows><TablixRow><Height>0.45cm</Height><TablixCells>
+<TablixColumns><TablixColumn><Width>6.7cm</Width></TablixColumn><TablixColumn><Width>2.7cm</Width></TablixColumn></TablixColumns>
+<TablixRows><TablixRow><Height>0.455cm</Height><TablixCells>
 <TablixCell><CellContents><Textbox Name="LineTextBox">
-<CanGrow>true</CanGrow>
+<CanGrow>false</CanGrow>
 <KeepTogether>true</KeepTogether>
 <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!LineText.Value</Value>
 <Style><FontFamily>Times New Roman</FontFamily><FontSize>9pt</FontSize><FontWeight>=IIF(InStr(Fields!LineStyle.Value,"B")&gt;0,"Bold","Normal")</FontWeight></Style>
 </TextRun></TextRuns><Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs>
 <rd:DefaultName>LineTextBox</rd:DefaultName>
 
-<Style><Border><Style>None</Style></Border><TopBorder><Color>Black</Color><Style>=IIF(InStr(Fields!LineStyle.Value,"L")>0,"Solid","None")</Style><Width>1pt</Width></TopBorder><VerticalAlign>Top</VerticalAlign><PaddingLeft>=IIF(InStr(Fields!LineStyle.Value,"I")>0,"10pt","2pt")</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>=IIF(InStr(Fields!LineStyle.Value,"G")>0,"10pt","1pt")</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style>
+<Style><Border><Style>None</Style></Border><TopBorder><Color>Black</Color><Style>=IIF(InStr(Fields!LineStyle.Value,"L")>0,"Solid","None")</Style><Width>1pt</Width></TopBorder><VerticalAlign>Top</VerticalAlign><PaddingLeft>=IIF(InStr(Fields!LineStyle.Value,"I")>0,"7.5pt","2.5pt")</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style>
 </Textbox></CellContents></TablixCell>
 <TablixCell><CellContents><Textbox Name="LineAmountBox">
-<CanGrow>true</CanGrow>
+<CanGrow>false</CanGrow>
 <KeepTogether>true</KeepTogether>
 <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!LineAmount.Value</Value>
 <Style><FontFamily>Times New Roman</FontFamily><FontSize>9pt</FontSize><FontWeight>=IIF(InStr(Fields!LineStyle.Value,"B")&gt;0,"Bold","Normal")</FontWeight></Style>
 </TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
 <rd:DefaultName>LineAmountBox</rd:DefaultName>
 
-<Style><Border><Style>None</Style></Border><TopBorder><Color>Black</Color><Style>=IIF(InStr(Fields!LineStyle.Value,"L")>0 Or InStr(Fields!LineStyle.Value,"R")>0,"Solid","None")</Style><Width>1pt</Width></TopBorder><VerticalAlign>Top</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>=IIF(InStr(Fields!LineStyle.Value,"G")>0,"10pt","1pt")</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style>
+<Style><Border><Style>None</Style></Border><TopBorder><Color>Black</Color><Style>=IIF(InStr(Fields!LineStyle.Value,"L")>0 Or InStr(Fields!LineStyle.Value,"R")>0,"Solid","None")</Style><Width>1pt</Width></TopBorder><VerticalAlign>Top</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style>
 </Textbox></CellContents></TablixCell>
 </TablixCells></TablixRow></TablixRows>
 </TablixBody>
 <TablixColumnHierarchy><TablixMembers><TablixMember /><TablixMember /></TablixMembers></TablixColumnHierarchy>
 <TablixRowHierarchy><TablixMembers><TablixMember><Group Name="LineDetails" /></TablixMember></TablixMembers></TablixRowHierarchy>
 <Filters><Filter><FilterExpression>=Fields!LineNo.Value</FilterExpression><Operator>GreaterThan</Operator><FilterValues><FilterValue DataType="Integer">0</FilterValue></FilterValues></Filter></Filters>
-<Top>6.1cm</Top><Left>0cm</Left><Height>0.45cm</Height><Width>11.0cm</Width>
+<Top>7.455cm</Top><Left>0cm</Left><Height>0.455cm</Height><Width>9.4cm</Width>
 <Style><Border><Style>None</Style></Border></Style>
 </Tablix><Rectangle Name="PersonalInfo"><ReportItems><Textbox Name="Textbox13">
-<CanGrow>true</CanGrow>
+<CanGrow>false</CanGrow>
 <KeepTogether>true</KeepTogether>
 <Paragraphs><Paragraph><TextRuns><TextRun><Value>PERSONAL INFO.:</Value>
-<Style><FontFamily>Times New Roman</FontFamily><FontSize>8pt</FontSize><FontWeight>Normal</FontWeight></Style>
+<Style><FontFamily>Times New Roman</FontFamily><FontSize>8.5pt</FontSize><FontWeight>Normal</FontWeight></Style>
 </TextRun></TextRuns><Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs>
 <rd:DefaultName>Textbox13</rd:DefaultName>
-<Top>0.05cm</Top><Left>0cm</Left><Height>0.45cm</Height><Width>4cm</Width>
-<Style><Border><Style>None</Style></Border><VerticalAlign>Top</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style>
+<Top>0.02cm</Top><Left>0cm</Left><Height>0.42cm</Height><Width>4cm</Width>
+<Style><Border><Style>None</Style></Border><VerticalAlign>Top</VerticalAlign><PaddingLeft>0.5pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style>
 </Textbox><Textbox Name="Textbox14">
-<CanGrow>true</CanGrow>
+<CanGrow>false</CanGrow>
 <KeepTogether>true</KeepTogether>
 <Paragraphs><Paragraph><TextRuns><TextRun><Value>Payment Mode:</Value>
-<Style><FontFamily>Times New Roman</FontFamily><FontSize>8pt</FontSize><FontWeight>Normal</FontWeight></Style>
+<Style><FontFamily>Times New Roman</FontFamily><FontSize>8.5pt</FontSize><FontWeight>Normal</FontWeight></Style>
 </TextRun></TextRuns><Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs>
 <rd:DefaultName>Textbox14</rd:DefaultName>
-<Top>0.55cm</Top><Left>0cm</Left><Height>0.5cm</Height><Width>1.9cm</Width>
-<Style><Border><Style>None</Style></Border><VerticalAlign>Top</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style>
+<Top>0.51cm</Top><Left>0cm</Left><Height>0.74cm</Height><Width>1.85cm</Width>
+<Style><Border><Style>None</Style></Border><VerticalAlign>Top</VerticalAlign><PaddingLeft>2.5pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>0pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style>
 </Textbox><Textbox Name="Textbox15">
-<CanGrow>true</CanGrow>
+<CanGrow>false</CanGrow>
 <KeepTogether>true</KeepTogether>
 <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!PayMode.Value</Value>
-<Style><FontFamily>Times New Roman</FontFamily><FontSize>8pt</FontSize><FontWeight>Bold</FontWeight></Style>
+<Style><FontFamily>Times New Roman</FontFamily><FontSize>8.5pt</FontSize><FontWeight>Normal</FontWeight></Style>
 </TextRun></TextRuns><Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs>
 <rd:DefaultName>Textbox15</rd:DefaultName>
-<Top>0.55cm</Top><Left>1.9cm</Left><Height>0.5cm</Height><Width>2.9cm</Width>
-<Style><Border><Style>None</Style></Border><VerticalAlign>Top</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style>
+<Top>0.51cm</Top><Left>1.85cm</Left><Height>0.74cm</Height><Width>3.45cm</Width>
+<Style><Border><Style>None</Style></Border><VerticalAlign>Top</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>0pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style>
 </Textbox><Textbox Name="Textbox16">
-<CanGrow>true</CanGrow>
-<KeepTogether>true</KeepTogether>
-<Paragraphs><Paragraph><TextRuns><TextRun><Value>ID:</Value>
-<Style><FontFamily>Times New Roman</FontFamily><FontSize>8pt</FontSize><FontWeight>Normal</FontWeight></Style>
-</TextRun></TextRuns><Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs>
-<rd:DefaultName>Textbox16</rd:DefaultName>
-<Top>0.55cm</Top><Left>7.0cm</Left><Height>0.5cm</Height><Width>1.0cm</Width>
-<Style><Border><Style>None</Style></Border><VerticalAlign>Top</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style>
-</Textbox><Textbox Name="Textbox17">
-<CanGrow>true</CanGrow>
-<KeepTogether>true</KeepTogether>
-<Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!IDNo.Value</Value>
-<Style><FontFamily>Times New Roman</FontFamily><FontSize>8pt</FontSize><FontWeight>Normal</FontWeight></Style>
-</TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
-<rd:DefaultName>Textbox17</rd:DefaultName>
-<Top>0.55cm</Top><Left>8.0cm</Left><Height>0.5cm</Height><Width>3.0cm</Width>
-<Style><Border><Style>None</Style></Border><VerticalAlign>Top</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style>
-</Textbox><Textbox Name="Textbox18">
-<CanGrow>true</CanGrow>
+<CanGrow>false</CanGrow>
 <KeepTogether>true</KeepTogether>
 <Paragraphs><Paragraph><TextRuns><TextRun><Value>Bank Name:</Value>
-<Style><FontFamily>Times New Roman</FontFamily><FontSize>8pt</FontSize><FontWeight>Normal</FontWeight></Style>
+<Style><FontFamily>Times New Roman</FontFamily><FontSize>8.5pt</FontSize><FontWeight>Normal</FontWeight></Style>
 </TextRun></TextRuns><Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs>
-<rd:DefaultName>Textbox18</rd:DefaultName>
-<Top>1.1cm</Top><Left>0cm</Left><Height>0.5cm</Height><Width>1.9cm</Width>
-<Style><Border><Style>None</Style></Border><VerticalAlign>Top</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style>
-</Textbox><Textbox Name="Textbox19">
-<CanGrow>true</CanGrow>
+<rd:DefaultName>Textbox16</rd:DefaultName>
+<Top>1.25cm</Top><Left>0cm</Left><Height>0.74cm</Height><Width>1.85cm</Width>
+<Style><Border><Style>None</Style></Border><VerticalAlign>Top</VerticalAlign><PaddingLeft>2.5pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>0pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style>
+</Textbox><Textbox Name="Textbox17">
+<CanGrow>false</CanGrow>
 <KeepTogether>true</KeepTogether>
 <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!BankName.Value</Value>
-<Style><FontFamily>Times New Roman</FontFamily><FontSize>8pt</FontSize><FontWeight>Bold</FontWeight></Style>
+<Style><FontFamily>Times New Roman</FontFamily><FontSize>8.5pt</FontSize><FontWeight>Normal</FontWeight></Style>
 </TextRun></TextRuns><Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs>
-<rd:DefaultName>Textbox19</rd:DefaultName>
-<Top>1.1cm</Top><Left>1.9cm</Left><Height>0.5cm</Height><Width>2.9cm</Width>
-<Style><Border><Style>None</Style></Border><VerticalAlign>Top</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style>
-</Textbox><Textbox Name="Textbox20">
-<CanGrow>true</CanGrow>
-<KeepTogether>true</KeepTogether>
-<Paragraphs><Paragraph><TextRuns><TextRun><Value>PIN:</Value>
-<Style><FontFamily>Times New Roman</FontFamily><FontSize>8pt</FontSize><FontWeight>Normal</FontWeight></Style>
-</TextRun></TextRuns><Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs>
-<rd:DefaultName>Textbox20</rd:DefaultName>
-<Top>1.1cm</Top><Left>7.0cm</Left><Height>0.5cm</Height><Width>1.0cm</Width>
-<Style><Border><Style>None</Style></Border><VerticalAlign>Top</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style>
-</Textbox><Textbox Name="Textbox21">
-<CanGrow>true</CanGrow>
-<KeepTogether>true</KeepTogether>
-<Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!PIN.Value</Value>
-<Style><FontFamily>Times New Roman</FontFamily><FontSize>8pt</FontSize><FontWeight>Normal</FontWeight></Style>
-</TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
-<rd:DefaultName>Textbox21</rd:DefaultName>
-<Top>1.1cm</Top><Left>8.0cm</Left><Height>0.5cm</Height><Width>3.0cm</Width>
-<Style><Border><Style>None</Style></Border><VerticalAlign>Top</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style>
-</Textbox><Textbox Name="Textbox22">
-<CanGrow>true</CanGrow>
+<rd:DefaultName>Textbox17</rd:DefaultName>
+<Top>1.25cm</Top><Left>1.85cm</Left><Height>0.74cm</Height><Width>3.45cm</Width>
+<Style><Border><Style>None</Style></Border><VerticalAlign>Top</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>0pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style>
+</Textbox><Textbox Name="Textbox18">
+<CanGrow>false</CanGrow>
 <KeepTogether>true</KeepTogether>
 <Paragraphs><Paragraph><TextRuns><TextRun><Value>Bank Branch:</Value>
-<Style><FontFamily>Times New Roman</FontFamily><FontSize>8pt</FontSize><FontWeight>Normal</FontWeight></Style>
+<Style><FontFamily>Times New Roman</FontFamily><FontSize>8.5pt</FontSize><FontWeight>Normal</FontWeight></Style>
 </TextRun></TextRuns><Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs>
-<rd:DefaultName>Textbox22</rd:DefaultName>
-<Top>1.6500000000000001cm</Top><Left>0cm</Left><Height>0.5cm</Height><Width>1.9cm</Width>
-<Style><Border><Style>None</Style></Border><VerticalAlign>Top</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style>
-</Textbox><Textbox Name="Textbox23">
-<CanGrow>true</CanGrow>
+<rd:DefaultName>Textbox18</rd:DefaultName>
+<Top>1.99cm</Top><Left>0cm</Left><Height>0.74cm</Height><Width>1.85cm</Width>
+<Style><Border><Style>None</Style></Border><VerticalAlign>Top</VerticalAlign><PaddingLeft>2.5pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>0pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style>
+</Textbox><Textbox Name="Textbox19">
+<CanGrow>false</CanGrow>
 <KeepTogether>true</KeepTogether>
 <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!BankBranch.Value</Value>
-<Style><FontFamily>Times New Roman</FontFamily><FontSize>8pt</FontSize><FontWeight>Bold</FontWeight></Style>
+<Style><FontFamily>Times New Roman</FontFamily><FontSize>8.5pt</FontSize><FontWeight>Bold</FontWeight></Style>
 </TextRun></TextRuns><Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs>
-<rd:DefaultName>Textbox23</rd:DefaultName>
-<Top>1.6500000000000001cm</Top><Left>1.9cm</Left><Height>0.5cm</Height><Width>2.9cm</Width>
-<Style><Border><Style>None</Style></Border><VerticalAlign>Top</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style>
-</Textbox><Textbox Name="Textbox24">
-<CanGrow>true</CanGrow>
-<KeepTogether>true</KeepTogether>
-<Paragraphs><Paragraph><TextRuns><TextRun><Value>SHIF:</Value>
-<Style><FontFamily>Times New Roman</FontFamily><FontSize>8pt</FontSize><FontWeight>Normal</FontWeight></Style>
-</TextRun></TextRuns><Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs>
-<rd:DefaultName>Textbox24</rd:DefaultName>
-<Top>1.6500000000000001cm</Top><Left>7.0cm</Left><Height>0.5cm</Height><Width>1.0cm</Width>
-<Style><Border><Style>None</Style></Border><VerticalAlign>Top</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style>
-</Textbox><Textbox Name="Textbox25">
-<CanGrow>true</CanGrow>
-<KeepTogether>true</KeepTogether>
-<Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!SHIF.Value</Value>
-<Style><FontFamily>Times New Roman</FontFamily><FontSize>8pt</FontSize><FontWeight>Normal</FontWeight></Style>
-</TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
-<rd:DefaultName>Textbox25</rd:DefaultName>
-<Top>1.6500000000000001cm</Top><Left>8.0cm</Left><Height>0.5cm</Height><Width>3.0cm</Width>
-<Style><Border><Style>None</Style></Border><VerticalAlign>Top</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style>
-</Textbox><Textbox Name="Textbox26">
-<CanGrow>true</CanGrow>
+<rd:DefaultName>Textbox19</rd:DefaultName>
+<Top>1.99cm</Top><Left>1.85cm</Left><Height>0.74cm</Height><Width>3.45cm</Width>
+<Style><Border><Style>None</Style></Border><VerticalAlign>Top</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>0pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style>
+</Textbox><Textbox Name="Textbox20">
+<CanGrow>false</CanGrow>
 <KeepTogether>true</KeepTogether>
 <Paragraphs><Paragraph><TextRuns><TextRun><Value>Bank Acc:</Value>
-<Style><FontFamily>Times New Roman</FontFamily><FontSize>8pt</FontSize><FontWeight>Normal</FontWeight></Style>
+<Style><FontFamily>Times New Roman</FontFamily><FontSize>8.5pt</FontSize><FontWeight>Normal</FontWeight></Style>
 </TextRun></TextRuns><Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs>
-<rd:DefaultName>Textbox26</rd:DefaultName>
-<Top>2.2cm</Top><Left>0cm</Left><Height>0.5cm</Height><Width>1.9cm</Width>
-<Style><Border><Style>None</Style></Border><VerticalAlign>Top</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style>
-</Textbox><Textbox Name="Textbox27">
-<CanGrow>true</CanGrow>
+<rd:DefaultName>Textbox20</rd:DefaultName>
+<Top>2.73cm</Top><Left>0cm</Left><Height>0.45cm</Height><Width>1.85cm</Width>
+<Style><Border><Style>None</Style></Border><VerticalAlign>Top</VerticalAlign><PaddingLeft>2.5pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>0pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style>
+</Textbox><Textbox Name="Textbox21">
+<CanGrow>false</CanGrow>
 <KeepTogether>true</KeepTogether>
 <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!BankAcc.Value</Value>
-<Style><FontFamily>Times New Roman</FontFamily><FontSize>8pt</FontSize><FontWeight>Bold</FontWeight></Style>
+<Style><FontFamily>Times New Roman</FontFamily><FontSize>8.5pt</FontSize><FontWeight>Bold</FontWeight></Style>
 </TextRun></TextRuns><Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs>
+<rd:DefaultName>Textbox21</rd:DefaultName>
+<Top>2.73cm</Top><Left>1.85cm</Left><Height>0.45cm</Height><Width>3.45cm</Width>
+<Style><Border><Style>None</Style></Border><VerticalAlign>Top</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>0pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style>
+</Textbox><Textbox Name="Textbox22">
+<CanGrow>false</CanGrow>
+<KeepTogether>true</KeepTogether>
+<Paragraphs><Paragraph><TextRuns><TextRun><Value>ID:</Value>
+<Style><FontFamily>Times New Roman</FontFamily><FontSize>8.5pt</FontSize><FontWeight>Normal</FontWeight></Style>
+</TextRun></TextRuns><Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs>
+<rd:DefaultName>Textbox22</rd:DefaultName>
+<Top>0.51cm</Top><Left>5.7cm</Left><Height>0.42cm</Height><Width>0.95cm</Width>
+<Style><Border><Style>None</Style></Border><VerticalAlign>Top</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>0pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style>
+</Textbox><Textbox Name="Textbox23">
+<CanGrow>false</CanGrow>
+<KeepTogether>true</KeepTogether>
+<Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!IDNo.Value</Value>
+<Style><FontFamily>Times New Roman</FontFamily><FontSize>8.5pt</FontSize><FontWeight>Normal</FontWeight></Style>
+</TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
+<rd:DefaultName>Textbox23</rd:DefaultName>
+<Top>0.51cm</Top><Left>6.65cm</Left><Height>0.42cm</Height><Width>2.75cm</Width>
+<Style><Border><Style>None</Style></Border><VerticalAlign>Top</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>0pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style>
+</Textbox><Textbox Name="Textbox24">
+<CanGrow>false</CanGrow>
+<KeepTogether>true</KeepTogether>
+<Paragraphs><Paragraph><TextRuns><TextRun><Value>PIN:</Value>
+<Style><FontFamily>Times New Roman</FontFamily><FontSize>8.5pt</FontSize><FontWeight>Normal</FontWeight></Style>
+</TextRun></TextRuns><Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs>
+<rd:DefaultName>Textbox24</rd:DefaultName>
+<Top>0.93cm</Top><Left>5.7cm</Left><Height>0.42cm</Height><Width>0.95cm</Width>
+<Style><Border><Style>None</Style></Border><VerticalAlign>Top</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>0pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style>
+</Textbox><Textbox Name="Textbox25">
+<CanGrow>false</CanGrow>
+<KeepTogether>true</KeepTogether>
+<Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!PIN.Value</Value>
+<Style><FontFamily>Times New Roman</FontFamily><FontSize>8.5pt</FontSize><FontWeight>Normal</FontWeight></Style>
+</TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
+<rd:DefaultName>Textbox25</rd:DefaultName>
+<Top>0.93cm</Top><Left>6.65cm</Left><Height>0.42cm</Height><Width>2.75cm</Width>
+<Style><Border><Style>None</Style></Border><VerticalAlign>Top</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>0pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style>
+</Textbox><Textbox Name="Textbox26">
+<CanGrow>false</CanGrow>
+<KeepTogether>true</KeepTogether>
+<Paragraphs><Paragraph><TextRuns><TextRun><Value>SHIF:</Value>
+<Style><FontFamily>Times New Roman</FontFamily><FontSize>8.5pt</FontSize><FontWeight>Normal</FontWeight></Style>
+</TextRun></TextRuns><Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs>
+<rd:DefaultName>Textbox26</rd:DefaultName>
+<Top>1.35cm</Top><Left>5.7cm</Left><Height>0.74cm</Height><Width>0.95cm</Width>
+<Style><Border><Style>None</Style></Border><VerticalAlign>Top</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>0pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style>
+</Textbox><Textbox Name="Textbox27">
+<CanGrow>false</CanGrow>
+<KeepTogether>true</KeepTogether>
+<Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!SHIF.Value</Value>
+<Style><FontFamily>Times New Roman</FontFamily><FontSize>8.5pt</FontSize><FontWeight>Normal</FontWeight></Style>
+</TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
 <rd:DefaultName>Textbox27</rd:DefaultName>
-<Top>2.2cm</Top><Left>1.9cm</Left><Height>0.5cm</Height><Width>2.9cm</Width>
-<Style><Border><Style>None</Style></Border><VerticalAlign>Top</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style>
+<Top>1.35cm</Top><Left>6.65cm</Left><Height>0.74cm</Height><Width>2.75cm</Width>
+<Style><Border><Style>None</Style></Border><VerticalAlign>Top</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>0pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style>
 </Textbox><Textbox Name="Textbox28">
-<CanGrow>true</CanGrow>
+<CanGrow>false</CanGrow>
 <KeepTogether>true</KeepTogether>
 <Paragraphs><Paragraph><TextRuns><TextRun><Value>NSSF:</Value>
-<Style><FontFamily>Times New Roman</FontFamily><FontSize>8pt</FontSize><FontWeight>Normal</FontWeight></Style>
+<Style><FontFamily>Times New Roman</FontFamily><FontSize>8.5pt</FontSize><FontWeight>Normal</FontWeight></Style>
 </TextRun></TextRuns><Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs>
 <rd:DefaultName>Textbox28</rd:DefaultName>
-<Top>2.2cm</Top><Left>7.0cm</Left><Height>0.5cm</Height><Width>1.0cm</Width>
-<Style><Border><Style>None</Style></Border><VerticalAlign>Top</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style>
+<Top>2.09cm</Top><Left>5.7cm</Left><Height>0.42cm</Height><Width>0.95cm</Width>
+<Style><Border><Style>None</Style></Border><VerticalAlign>Top</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>0pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style>
 </Textbox><Textbox Name="Textbox29">
-<CanGrow>true</CanGrow>
+<CanGrow>false</CanGrow>
 <KeepTogether>true</KeepTogether>
 <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!NSSFNo.Value</Value>
-<Style><FontFamily>Times New Roman</FontFamily><FontSize>8pt</FontSize><FontWeight>Normal</FontWeight></Style>
+<Style><FontFamily>Times New Roman</FontFamily><FontSize>8.5pt</FontSize><FontWeight>Normal</FontWeight></Style>
 </TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
 <rd:DefaultName>Textbox29</rd:DefaultName>
-<Top>2.2cm</Top><Left>8.0cm</Left><Height>0.5cm</Height><Width>3.0cm</Width>
-<Style><Border><Style>None</Style></Border><VerticalAlign>Top</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style>
+<Top>2.09cm</Top><Left>6.65cm</Left><Height>0.42cm</Height><Width>2.75cm</Width>
+<Style><Border><Style>None</Style></Border><VerticalAlign>Top</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>0pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style>
 </Textbox><Image Name="Image30"><Source>Database</Source><Value>=First(Fields!CompanyStamp.Value, "DataSet_Result")</Value><MIMEType>image/bmp</MIMEType><Sizing>FitProportional</Sizing>
-<Top>0.5cm</Top><Left>4.9cm</Left><Height>2.0cm</Height><Width>2.0cm</Width><Style><Border><Style>None</Style></Border></Style></Image><Image Name="Image31"><Source>Database</Source><Value>=First(Fields!CompanySignature.Value, "DataSet_Result")</Value><MIMEType>image/bmp</MIMEType><Sizing>FitProportional</Sizing>
-<Top>0.9cm</Top><Left>5.0cm</Left><Height>1.2cm</Height><Width>1.8cm</Width><Style><Border><Style>None</Style></Border></Style></Image></ReportItems><KeepTogether>true</KeepTogether>
-<Top>6.85cm</Top><Left>0cm</Left><Height>2.85cm</Height><Width>11.0cm</Width>
+<Top>1.5cm</Top><Left>3.65cm</Left><Height>1.7cm</Height><Width>1.7cm</Width><Style><Border><Style>None</Style></Border></Style></Image><Image Name="Image31"><Source>Database</Source><Value>=First(Fields!CompanySignature.Value, "DataSet_Result")</Value><MIMEType>image/bmp</MIMEType><Sizing>FitProportional</Sizing>
+<Top>1.8cm</Top><Left>3.8cm</Left><Height>1.1cm</Height><Width>1.4cm</Width><Style><Border><Style>None</Style></Border></Style></Image></ReportItems><KeepTogether>true</KeepTogether>
+<Top>8.53cm</Top><Left>0cm</Left><Height>3.25cm</Height><Width>9.4cm</Width>
 <Style><Border><Style>None</Style></Border><TopBorder><Color>Black</Color><Style>Solid</Style><Width>1pt</Width></TopBorder><BottomBorder><Color>Black</Color><Style>Solid</Style><Width>1pt</Width></BottomBorder></Style></Rectangle><Textbox Name="Textbox32">
-<CanGrow>true</CanGrow>
+<CanGrow>false</CanGrow>
 <KeepTogether>true</KeepTogether>
 <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!PrintedTxt.Value</Value>
-<Style><FontFamily>Times New Roman</FontFamily><FontSize>8pt</FontSize><FontWeight>Normal</FontWeight></Style>
+<Style><FontFamily>Times New Roman</FontFamily><FontSize>8.5pt</FontSize><FontWeight>Normal</FontWeight></Style>
 </TextRun></TextRuns><Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs>
 <rd:DefaultName>Textbox32</rd:DefaultName>
-<Top>9.8cm</Top><Left>0cm</Left><Height>0.45cm</Height><Width>6cm</Width>
-<Style><Border><Style>None</Style></Border><VerticalAlign>Top</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style>
+<Top>11.879999999999999cm</Top><Left>0cm</Left><Height>0.45cm</Height><Width>6cm</Width>
+<Style><Border><Style>None</Style></Border><VerticalAlign>Top</VerticalAlign><PaddingLeft>0.5pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style>
 </Textbox></ReportItems><KeepTogether>true</KeepTogether><Style><Border><Style>None</Style></Border></Style></Rectangle></CellContents></TablixCell></TablixCells></TablixRow></TablixRows>
 </TablixBody>
 <TablixColumnHierarchy><TablixMembers><TablixMember /></TablixMembers></TablixColumnHierarchy>
@@ -311,14 +311,14 @@
 <Group Name="EmployeeGroup"><GroupExpressions><GroupExpression>=Fields!EmployeeNo.Value</GroupExpression></GroupExpressions><PageBreak><BreakLocation>Between</BreakLocation></PageBreak></Group>
 </TablixMember></TablixMembers></TablixRowHierarchy>
 <DataSetName>DataSet_Result</DataSetName>
-<Top>0cm</Top><Left>0cm</Left><Height>10.4cm</Height><Width>11.0cm</Width>
+<Top>0cm</Top><Left>0cm</Left><Height>12.38cm</Height><Width>9.4cm</Width>
 <Style><Border><Style>None</Style></Border></Style>
-</Tablix></ReportItems><Height>10.4cm</Height><Style /></Body>
-<Width>11.0cm</Width>
-<Page><PageHeight>29.7cm</PageHeight><PageWidth>21cm</PageWidth><LeftMargin>5cm</LeftMargin><RightMargin>5cm</RightMargin><TopMargin>1.5cm</TopMargin><BottomMargin>1cm</BottomMargin><Style /></Page>
+</Tablix></ReportItems><Height>12.38cm</Height><Style /></Body>
+<Width>9.4cm</Width>
+<Page><PageHeight>29.7cm</PageHeight><PageWidth>21cm</PageWidth><LeftMargin>2.3cm</LeftMargin><RightMargin>2cm</RightMargin><TopMargin>1.4cm</TopMargin><BottomMargin>1cm</BottomMargin><Style /></Page>
 </ReportSection></ReportSections>
 <Language>=User!Language</Language>
 <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
 <rd:ReportUnitType>Cm</rd:ReportUnitType>
-<rd:ReportID>cd435652-991d-43fa-a2b7-b7629608b93a</rd:ReportID>
+<rd:ReportID>4589cb7d-8f85-4511-a6da-ab7e64d80b0f</rd:ReportID>
 </Report>
