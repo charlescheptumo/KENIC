@@ -3955,6 +3955,7 @@ permissionset 50000 GeneratedPermission
         table "WP Existing Constituency"=X,
         report "1 Director Page Payslip"=X,
         report "1 Page Payslip"=X,
+        report "KENIC Payslip"=X,
         report "1 Page Payslip Temp"=X,
         report "30% 2nd Quater"=X,
         report "40%"=X,

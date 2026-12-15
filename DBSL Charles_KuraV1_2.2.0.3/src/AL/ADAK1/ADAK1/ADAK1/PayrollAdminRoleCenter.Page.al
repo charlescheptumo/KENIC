@@ -43,6 +43,14 @@ Page 69043 "Payroll Admin Role Center"
             group(Payslip)
             {
                 Caption = 'Payslip';
+                action("KENIC Payslip")
+                {
+                    ApplicationArea = Basic;
+                    Caption = 'KENIC Payslip';
+                    Image = "Report";
+                    RunObject = Report "KENIC Payslip";
+                    ToolTip = 'Prints the KENIC payslip, one page per employee.';
+                }
                 action("1 Page Payslip")
                 {
                     ApplicationArea = Basic;
