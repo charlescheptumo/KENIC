@@ -52,6 +52,7 @@ Page 69083 "HR Admin Role Center"
                     //The property 'PromotedIsBig' can only be set if the property 'Promoted' is set to 'true'
                     //PromotedIsBig = false;
                     // RunObject = Report "New Payslipx";
+                    RunObject = Report "KENIC Payslip";
                 }
                 action("2 Page Payslip")
                 {

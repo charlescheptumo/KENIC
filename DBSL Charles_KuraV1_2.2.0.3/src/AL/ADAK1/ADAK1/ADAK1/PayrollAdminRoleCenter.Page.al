@@ -43,14 +43,6 @@ Page 69043 "Payroll Admin Role Center"
             group(Payslip)
             {
                 Caption = 'Payslip';
-                action("KENIC Payslip")
-                {
-                    ApplicationArea = Basic;
-                    Caption = 'KENIC Payslip';
-                    Image = "Report";
-                    RunObject = Report "KENIC Payslip";
-                    ToolTip = 'Prints the KENIC payslip, one page per employee.';
-                }
                 action("1 Page Payslip")
                 {
                     ApplicationArea = Basic;
@@ -59,8 +51,8 @@ Page 69043 "Payroll Admin Role Center"
 
                     // The property 'PromotedIsBig' can only be set if the property 'Promoted' is set to 'true'
                     // PromotedIsBig = false;
-                    RunObject = Report "1 Page Payslip";
-                    ToolTip = 'Executes the 1 Page Payslip action.';
+                    RunObject = Report "KENIC Payslip";
+                    ToolTip = 'Prints the KENIC payslip, one page per employee.';
                 }
               
                 action("2 Page Payslip")

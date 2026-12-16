@@ -1033,7 +1033,7 @@ Page 69031 "Employee Card-P"
                         CurrentMonth := PayPeriod."Starting Date";
                     EmployeeRec.SetRange(EmployeeRec."No.", Rec."No.");
                     EmployeeRec.SetRange(EmployeeRec."Pay Period Filter", CurrentMonth);
-                    Report.Run(Report::"1 Page Payslip", true, false, EmployeeRec);
+                    Report.Run(Report::"KENIC Payslip", true, false, EmployeeRec);
                 end;
             }
             action("&Employee Statement")

@@ -2040,7 +2040,7 @@ Codeunit 50012 "HRPortal"
         Employee.SetRange("Pay Period Filter", Dt2Date(payPeriod));
         if Employee.FindSet then begin
             RecRef.GetTable(Employee);
-            Report.SaveAs(Report::"1 Page Payslip", '', ReportFormat::Pdf, OutStr, RecRef);
+            Report.SaveAs(Report::"KENIC Payslip", '', ReportFormat::Pdf, OutStr, RecRef);
             FileManagement_lCdu.BLOBExport(TempBlob_lRec, STRSUBSTNO('payslip_%1.Pdf', Employee."No."), TRUE);
             TempBlob_lRec.CreateInstream(InStr, TEXTENCODING::UTF8);
             BaseImage := Base64Convert.ToBase64(InStr);

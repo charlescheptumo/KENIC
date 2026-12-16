@@ -51,7 +51,7 @@ report 50061 "Email All Payslips"
 
                             EmailMessage.Create(Recepient, Subject, Body, true);
                             TempBlob.CreateOutStream(OuStr);
-                            Report.SaveAs(Report::"1 Page Payslip", '', ReportFormat::Pdf, OuStr, RecRef);
+                            Report.SaveAs(Report::"KENIC Payslip", '', ReportFormat::Pdf, OuStr, RecRef);
                             TempBlob.CreateInStream(InStr);
                             Filename := Emp."First Name" + '''s Payslip for ' + Format(PeriodFilter, 0, '<Month Text> <year4>') + '.pdf';
 
