@@ -548,6 +548,37 @@ Page 69043 "Payroll Admin Role Center"
                     ToolTip = 'Posted staff claims that came from mileage forms.';
                 }
             }
+            group("Per Diem Claims")
+            {
+                action("Per Diem Claim Requests")
+                {
+                    ApplicationArea = Basic;
+                    Caption = 'Per Diem Claim Requests';
+                    RunObject = Page "Imprest Memo";
+                    //ToolTip = 'Staff claims (including those created from approved mileage forms) waiting to be paid.';
+                }
+                action("Approved Per Diem Claim Requests")
+                {
+                    ApplicationArea = Basic;
+                    Caption = 'Approved Per Diem Claim Requests';
+                    RunObject = Page "Approved Imprest Memo";
+                    //ToolTip = 'Staff claims (including those created from approved mileage forms) waiting to be paid.';
+                }
+                action("Per Diem Requisitions")
+                {
+                    ApplicationArea = Basic;
+                    Caption = 'Per Diem Requisition';
+                    RunObject = Page "Imprest Requisition";
+                    //ToolTip = 'Staff claims (including those created from approved mileage forms) waiting to be paid.';
+                }
+                action("Approved Per Diem Requisitions")
+                {
+                    ApplicationArea = Basic;
+                    Caption = 'Approved Per Diem Requisition';
+                    RunObject = Page "Approved Imprest Requisition";
+                    //ToolTip = 'Staff claims (including those created from approved mileage forms) waiting to be paid.';
+                }
+            }
             group("Management Approvals")
             {
                 Caption = 'Management Approvals';
