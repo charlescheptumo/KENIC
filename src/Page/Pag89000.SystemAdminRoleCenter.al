@@ -142,6 +142,12 @@ page 89000 "System Admin Role Center"
                     Caption = 'Email Accounts';
                     RunObject = page "Email Accounts";
                 }
+                action(EmailViewPolicies)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Email View Policies';
+                    RunObject = page "Email View Policy List";
+                }
                 action(EmailScenarios)
                 {
                     ApplicationArea = All;
