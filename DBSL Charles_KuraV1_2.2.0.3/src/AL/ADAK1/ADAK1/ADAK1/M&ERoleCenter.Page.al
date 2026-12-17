@@ -392,8 +392,9 @@ Page 59059 "M&E Role Center"
                 {
                     ApplicationArea = Basic, Suite;
                     Caption = 'DG/CEO Annual Workplan';
-                    RunObject = Page "CEO/Corporate PCs";
-                    Visible = FALSE;
+                    //RunObject = Page "CEO/Corporate PCs";
+                    RunObject = Page "CEO/Corporate Workplan";
+                    Visible = True;
                     ToolTip = 'Combine various financial data sources to find out when a cash surplus or deficit might happen or whether you should pay down debt, or borrow to meet upcoming expenses.';
                 }
                 action("Functional Objective Templates")
