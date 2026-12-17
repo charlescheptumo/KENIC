@@ -270,18 +270,21 @@ Table 80090 "Performance Diary Log"
         }
         field(41; "Self Rating"; Decimal)
         {
+            Caption = 'Employee Score (40%)';
             FieldClass = FlowField;
-            CalcFormula = sum("Plog Lines"."Achieved Weight(%)" where("PLog No." = field(No)));
+            CalcFormula = sum("Plog Lines"."Employee Weighted Score" where("PLog No." = field(No)));
             Editable = false;
         }
         field(42; "Supervisor Rating"; Decimal)
         {
+            Caption = 'Supervisor Score (60%)';
             FieldClass = FlowField;
-            CalcFormula = sum("Plog Lines"."Supervisor Score" where("PLog No." = field(No)));
+            CalcFormula = sum("Plog Lines"."Reviewer Weighted Score" where("PLog No." = field(No)));
             Editable = false;
         }
         field(43; "Total Score"; Decimal)
         {
+            Caption = 'Total Score';
             FieldClass = FlowField;
             CalcFormula = sum("Plog Lines"."Final Score" where("PLog No." = field(No)));
             Editable = false;

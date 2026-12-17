@@ -58,6 +58,34 @@ Page 80408 "Staff Workplan Initiatives"
                     Caption = 'Due Date';
                     ToolTip = 'Specifies the Due Date.';
                 }
+                field("Imported Annual Target Qty"; Rec."Imported Annual Target Qty")
+                {
+                    ApplicationArea = Basic;
+                    Caption = 'Agreed Targets';
+                    ToolTip = 'Specifies the agreed target.';
+                }
+                field("Individual Achieved Targets"; Rec."Individual Achieved Targets")
+                {
+                    ApplicationArea = Basic;
+                    Caption = 'Achieved Targets';
+                    ToolTip = 'Specifies the achieved target.';
+                }
+                field("Employee Rating"; Rec."Employee Rating")
+                {
+                    ApplicationArea = Basic;
+                    ToolTip = 'Employee rating from the performance logs.';
+                }
+                field("Supervisor Rating"; Rec."Supervisor Rating")
+                {
+                    ApplicationArea = Basic;
+                    ToolTip = 'Supervisor rating from the performance logs.';
+                }
+                field("Final Score"; Rec."Final Score")
+                {
+                    ApplicationArea = Basic;
+                    Style = Strong;
+                    ToolTip = '40% employee rating plus 60% supervisor rating.';
+                }
             }
         }
     }

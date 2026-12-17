@@ -521,6 +521,33 @@ Table 80060 "PC Objective"
             OptionCaption = 'Q1,Q2,Q3,Q4';
             OptionMembers = Q1,Q2,Q3,Q4;
         }
+        field(83; "Employee Rating"; Decimal)
+        {
+            Caption = 'Employee Rating';
+            CalcFormula = sum("Plog Lines"."Achieved Weight(%)" where("Personal Scorecard ID" = field("Workplan No."),
+                                                                       "Initiative No." = field("Initiative No."),
+                                                                       "Activity Type" = const("Primary Activity")));
+            FieldClass = FlowField;
+            Editable = false;
+        }
+        field(84; "Supervisor Rating"; Decimal)
+        {
+            Caption = 'Supervisor Rating';
+            CalcFormula = sum("Plog Lines"."Supervisor Score" where("Personal Scorecard ID" = field("Workplan No."),
+                                                                     "Initiative No." = field("Initiative No."),
+                                                                     "Activity Type" = const("Primary Activity")));
+            FieldClass = FlowField;
+            Editable = false;
+        }
+        field(85; "Final Score"; Decimal)
+        {
+            Caption = 'Final Score';
+            CalcFormula = sum("Plog Lines"."Final Score" where("Personal Scorecard ID" = field("Workplan No."),
+                                                                "Initiative No." = field("Initiative No."),
+                                                                "Activity Type" = const("Primary Activity")));
+            FieldClass = FlowField;
+            Editable = false;
+        }
     }
 
     keys

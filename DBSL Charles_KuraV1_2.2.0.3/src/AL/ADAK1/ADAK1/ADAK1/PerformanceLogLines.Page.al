@@ -82,6 +82,16 @@ Page 80199 "Performance Log Lines"
                     Caption = 'Reviewer''s Rating';
                     ToolTip = 'Reviewer rating in points, cannot exceed the objective weight.';
                 }
+                field("Employee Weighted Score"; Rec."Employee Weighted Score")
+                {
+                    ApplicationArea = Basic;
+                    ToolTip = '40% of the employee rating.';
+                }
+                field("Reviewer Weighted Score"; Rec."Reviewer Weighted Score")
+                {
+                    ApplicationArea = Basic;
+                    ToolTip = '60% of the reviewer rating.';
+                }
                 field("Final Score"; Rec."Final Score")
                 {
                     ApplicationArea = Basic;
@@ -144,6 +154,7 @@ Page 80199 "Performance Log Lines"
                         TotalWeight := Rec."Weight %";
 
                     Rec."Achieved Weight(%)" := TotalWeight;
+                    Rec.CalcFinalScore();
                     Rec.Modify;
                     Message('Updated Successfully');
                 end;
