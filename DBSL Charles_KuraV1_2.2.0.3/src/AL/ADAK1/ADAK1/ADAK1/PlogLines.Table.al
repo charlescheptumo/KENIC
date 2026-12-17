@@ -247,6 +247,18 @@ Table 80191 "Plog Lines"
             DataClassification = ToBeClassified;
             Editable = false;
         }
+        field(48; "Employee Weighted Score"; Decimal)
+        {
+            Caption = 'Employee Score (40%)';
+            DataClassification = ToBeClassified;
+            Editable = false;
+        }
+        field(49; "Reviewer Weighted Score"; Decimal)
+        {
+            Caption = 'Supervisor Score (60%)';
+            DataClassification = ToBeClassified;
+            Editable = false;
+        }
 
     }
 
@@ -263,7 +275,9 @@ Table 80191 "Plog Lines"
     }
     procedure CalcFinalScore()
     begin
-        "Final Score" := Round(0.4 * "Achieved Weight(%)" + 0.6 * "Supervisor Score", 0.01);
+        "Employee Weighted Score" := Round(0.4 * "Achieved Weight(%)", 0.01);
+        "Reviewer Weighted Score" := Round(0.6 * "Supervisor Score", 0.01);
+        "Final Score" := "Employee Weighted Score" + "Reviewer Weighted Score";
     end;
 
     procedure GetKeyResultArea(): Text[255]

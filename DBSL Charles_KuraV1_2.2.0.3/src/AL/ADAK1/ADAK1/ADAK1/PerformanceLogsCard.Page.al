@@ -167,6 +167,26 @@ Page 80186 "Performance Logs Card"
                     ToolTip = 'Specifies the value of the Approval Status field.';
                 }
             }
+            group(Scores)
+            {
+                Caption = 'Scores';
+                field("Self Rating"; Rec."Self Rating")
+                {
+                    ApplicationArea = Basic;
+                    ToolTip = 'Total of 40% employee scores on the lines.';
+                }
+                field("Supervisor Rating"; Rec."Supervisor Rating")
+                {
+                    ApplicationArea = Basic;
+                    ToolTip = 'Total of 60% supervisor scores on the lines.';
+                }
+                field("Total Score"; Rec."Total Score")
+                {
+                    ApplicationArea = Basic;
+                    Style = Strong;
+                    ToolTip = 'Employee score plus supervisor score.';
+                }
+            }
             part(Control25; "Performance Log Lines")
             {
                 SubPageLink = "PLog No." = field(No),
